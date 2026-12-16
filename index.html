@@ -256,6 +256,27 @@
       .sample p { color: var(--muted); font-size: 0.97rem; }
       .sample .shows { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 0.92rem; }
       .sample .shows strong { color: var(--accent); }
+      .live-demo {
+        background:
+          radial-gradient(560px 300px at 100% 0%, rgba(59,130,246,0.24), transparent 60%),
+          linear-gradient(150deg, var(--navy), var(--navy-deep));
+        color: var(--navy-ink); border: 1px solid rgba(59,130,246,0.38);
+        border-radius: var(--radius); padding: 30px 32px; margin-bottom: 22px;
+        display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+        box-shadow: 0 18px 44px rgba(20,24,29,0.18);
+      }
+      .live-demo .live-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px;
+      }
+      .live-demo .live-tag::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--amber); box-shadow: 0 0 0 4px rgba(59,130,246,0.22);
+      }
+      .live-demo h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: 10px; }
+      .live-demo p { color: #d6dde8; font-size: 1rem; max-width: 62ch; }
+      .live-demo .btn { white-space: nowrap; }
 
       /* ---------- Credentials ---------- */
       .cred-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: stretch; }
@@ -331,6 +352,8 @@
         .hero { padding: 48px 0 56px; }
         section.block { padding-top: 56px; }
         .cards, .sample-grid { grid-template-columns: 1fr; }
+        .live-demo { grid-template-columns: 1fr; padding: 26px 24px; gap: 22px; }
+        .live-demo .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
         .cta-row .btn-amber, .cta-row .btn-ghost { flex: 1 1 auto; justify-content: center; }
         .job { padding-left: 36px; }
         .card, .sample, .cred { padding: 24px 22px; }
@@ -354,6 +377,7 @@
           <a href="#experience">Experience</a>
           <a href="#samples">Work samples</a>
           <a href="#credentials">Credentials</a>
+          <a href="https://qa.nalarlab.loc.cc/">QA Playground</a>
           <a class="nav-cta" href="Yanuar_Ramadhan_CV.pdf" download>Download CV</a>
         </nav>
       </div>
@@ -551,6 +575,17 @@
             <h2>How the judgement looks on paper</h2>
             <p>Four sample artefacts that show the method behind the labels.</p>
           </div>
+          <article class="live-demo">
+            <div>
+              <p class="live-tag">Interactive · qa.nalarlab.loc.cc</p>
+              <h3>Live demo — Rubric Scorer</h3>
+              <p>Try the interactive AI evaluation playground: score synthetic AI responses against a weighted rubric, write a justification, then compare with a reference assessment.</p>
+            </div>
+            <a class="btn btn-amber" href="https://qa.nalarlab.loc.cc/">
+              Open qa.nalarlab.loc.cc
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
           <div class="samples-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
             <p><strong>Synthetic samples.</strong> <span>Every sample below was created for this portfolio to demonstrate method. None of it is client data, and no confidential project material is shown.</span></p>

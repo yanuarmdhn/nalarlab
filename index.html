@@ -88,9 +88,58 @@
       .nav-links a:hover, .nav-links a:focus-visible { color: var(--navy-ink); background: rgba(255,255,255,0.08); }
       .nav-links a.nav-cta { background: #2563eb; color: var(--amber-ink); }
       .nav-links a.nav-cta:hover { background: #1d4ed8; color: var(--amber-ink); }
-      @media (max-width: 720px) {
-        .nav-links a:not(.nav-cta) { display: none; }
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
+      /* Mobile hamburger menu (CSS-only, no JavaScript) */
+      .mobile-menu { display: none; }
+      @media (max-width: 720px) {
+        .nav-links { display: none; }
+        .mobile-menu { display: block; }
+        .menu-btn {
+          list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+          width: 48px; height: 48px; border-radius: 12px;
+          border: 1px solid rgba(244,247,252,0.32);
+          display: grid; place-items: center;
+          transition: background .15s ease, border-color .15s ease;
+        }
+        .menu-btn::-webkit-details-marker { display: none; }
+        .menu-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(147,197,253,0.7); }
+        .menu-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+        .menu-icon { display: flex; flex-direction: column; gap: 5px; width: 22px; }
+        .menu-icon span {
+          display: block; height: 2px; border-radius: 2px; background: var(--navy-ink);
+          transition: transform .2s ease, opacity .15s ease;
+        }
+        .mobile-menu[open] .menu-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .mobile-menu[open] .menu-icon span:nth-child(2) { opacity: 0; }
+        .mobile-menu[open] .menu-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .mobile-panel {
+          position: absolute; top: 100%; left: 0; right: 0;
+          background: var(--navy-deep);
+          border-bottom: 1px solid rgba(59, 130, 246, 0.32);
+          box-shadow: 0 24px 44px rgba(0,0,0,0.36);
+          padding: 10px 18px 18px;
+        }
+        .mobile-panel a {
+          display: flex; align-items: center; justify-content: space-between; gap: 12px;
+          min-height: 52px; padding: 13px 14px;
+          font-size: 1.02rem; font-weight: 600; color: var(--navy-ink);
+          text-decoration: none; border-radius: 12px;
+          border-top: 1px dashed rgba(244,247,252,0.16);
+        }
+        .mobile-panel a:first-child { border-top: 0; }
+        .mobile-panel a:hover, .mobile-panel a:focus-visible { background: rgba(255,255,255,0.08); color: #93c5fd; }
+        .mobile-panel a .ext { color: #60a5fa; font-size: 0.95rem; }
+        .mobile-panel a.mobile-cta {
+          justify-content: center; margin-top: 12px; border-top: 0;
+          background: #2563eb; color: var(--amber-ink); border-radius: 999px;
+          font-weight: 700; min-height: 54px;
+        }
+        .mobile-panel a.mobile-cta:hover, .mobile-panel a.mobile-cta:focus-visible { background: #1d4ed8; color: var(--amber-ink); }
+      }
+      section.block, .contact { scroll-margin-top: 72px; }
 
       /* ---------- Hero ---------- */
       .hero {
@@ -380,6 +429,20 @@
           <a href="https://qa.nalarlab.loc.cc/">QA Playground</a>
           <a class="nav-cta" href="Yanuar_Ramadhan_CV.pdf" download>Download CV</a>
         </nav>
+        <details class="mobile-menu">
+          <summary class="menu-btn">
+            <span class="visually-hidden">Menu</span>
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <nav class="mobile-panel" aria-label="Site menu">
+            <a href="#expertise">Expertise</a>
+            <a href="#experience">Experience</a>
+            <a href="#samples">Work samples</a>
+            <a href="https://qa.nalarlab.loc.cc/">QA Playground <span class="ext" aria-hidden="true">&#8599;</span></a>
+            <a href="#credentials">Credentials</a>
+            <a class="mobile-cta" href="Yanuar_Ramadhan_CV.pdf" download>Download CV</a>
+          </nav>
+        </details>
       </div>
     </header>
 

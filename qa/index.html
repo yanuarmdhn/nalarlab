@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer and side-by-side comparison demos on synthetic samples. A learning project by Yanuar Ramadhan." />
+    <meta name="description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, and transcript checker demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <link rel="icon" href="data:," />
     <title>nalarqa — AI Evaluation &amp; QA Playground</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -533,6 +533,65 @@
         .pref-options label, .pref-options .opt { min-height: 56px; }
       }
 
+      /* transcript checker */
+      .tc { margin-top: clamp(40px, 7vw, 64px); }
+      .tc .card { margin-top: 24px; }
+      .transcript-block { margin-top: 22px; }
+      .transcript-block:first-of-type { margin-top: 4px; }
+      .transcript-text {
+        margin: 0; font-size: 17px; line-height: 1.85;
+        background: var(--panel-3); border: 1px solid var(--line-soft);
+        border-radius: 12px; padding: 18px 20px;
+      }
+      .transcript-text.reference-text { color: var(--muted); }
+      .transcript-text.reference-text b { color: var(--text); font-weight: 600; }
+      .asr-words { line-height: 2.15; }
+      .asr-word {
+        font: inherit; color: var(--text); cursor: pointer;
+        background: transparent; border: 1px solid transparent; border-radius: 7px;
+        padding: 2px 5px; margin: 0 1px; min-height: 36px;
+        transition: background .14s ease, border-color .14s ease, color .14s ease;
+      }
+      .asr-word:hover { border-color: rgba(59,130,246,.55); background: rgba(59,130,246,.08); }
+      .asr-word.marked {
+        background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600;
+        box-shadow: 0 6px 18px rgba(59,130,246,.32);
+      }
+      .asr-word:disabled { cursor: default; opacity: 1; }
+      .asr-word.correct { background: rgba(62,207,142,.18); border-color: rgba(62,207,142,.65); color: var(--green); font-weight: 600; box-shadow: none; }
+      .asr-word.false-alarm { background: rgba(242,125,114,.16); border-color: rgba(242,125,114,.65); color: var(--red); font-weight: 600; box-shadow: none; }
+      .asr-word.missed {
+        background: rgba(245,184,76,.12); border-color: rgba(245,184,76,.55); color: var(--amber);
+        font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+      }
+      .tc-legend { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+      .tc-legend li { display: inline-flex; align-items: center; gap: 8px; }
+      .tc-legend .swatch { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+      .tc-legend .sw-marked { background: var(--blue); border-color: var(--blue); }
+      .tc-legend .sw-correct { background: rgba(62,207,142,.2); border-color: rgba(62,207,142,.65); }
+      .tc-legend .sw-false { background: rgba(242,125,114,.18); border-color: rgba(242,125,114,.65); }
+      .tc-legend .sw-missed { background: rgba(245,184,76,.14); border-color: rgba(245,184,76,.6); }
+      .mark-count {
+        margin: 18px 0 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; color: var(--faint);
+      }
+      .mark-count b { color: var(--blue-bright); font-weight: 600; }
+      .tc-stats { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .tc-stats li { background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px; padding: 15px 17px; }
+      .tc-stats .stat-num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 28px; font-weight: 600; line-height: 1.1; }
+      .tc-stats .stat-label { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+      .tc-stats li.stat-found .stat-num { color: var(--green); }
+      .tc-stats li.stat-false .stat-num { color: var(--red); }
+      .tc-stats li.stat-wer .stat-num { color: var(--amber); }
+      .wer-note { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 64ch; }
+      .wer-note b { color: var(--text); font-weight: 600; }
+      @media (max-width: 640px) {
+        .tc-stats { grid-template-columns: 1fr; }
+        .transcript-text { font-size: 16px; padding: 15px 14px; }
+        .asr-word { padding: 2px 4px; }
+      }
+
       /* coming soon */
       .soon { margin-top: clamp(36px, 6vw, 56px); }
       .soon h2 { margin: 0; font-size: clamp(22px, 3.4vw, 28px); font-weight: 600; letter-spacing: -.015em; }
@@ -635,7 +694,7 @@
 
       <main>
         <section class="intro">
-          <span class="status"><span class="pulse" aria-hidden="true"></span>Demo 01 · Rubric scorer &nbsp;·&nbsp; Demo 02 · Side-by-side</span>
+          <span class="status"><span class="pulse" aria-hidden="true"></span>Demo 01 · Rubric scorer &nbsp;·&nbsp; Demo 02 · Side-by-side &nbsp;·&nbsp; Demo 03 · Transcript checker</span>
           <h1>nalar<span class="qa">qa</span></h1>
           <p class="subtitle">AI Evaluation &amp; QA Playground</p>
           <p class="lede">
@@ -643,7 +702,9 @@
             standard, with evidence. Pick a sample from the bank of five below, score the
             response, write your justification, then compare your call with the reference
             assessment. Below it, Demo 02 asks the other classic evaluation question:
-            which of two responses is better, and why? A learning project by <strong>Yanuar Ramadhan</strong>.
+            which of two responses is better, and why? Demo 03 turns to speech:
+            spot the errors a machine transcript made against what was actually said.
+            A learning project by <strong>Yanuar Ramadhan</strong>.
           </p>
           <p class="synthetic-note">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -651,9 +712,9 @@
               <path d="M10 9v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               <circle cx="10" cy="6" r="1.15" fill="currentColor"/>
             </svg>
-            <span><b>Synthetic samples. Not client data.</b> All prompts and responses in
-            both demos were written for this playground, each with deliberately planted flaws —
-            no real conversations, no client material.</span>
+            <span><b>Synthetic samples. Not client data.</b> All prompts, responses, and
+            transcripts in the three demos were written for this playground, each with
+            deliberately planted flaws — no real conversations, no client material.</span>
           </p>
           <ol class="steps">
             <li><b>1</b>Pick &amp; read a sample</li>
@@ -995,19 +1056,87 @@
           </section>
         </section>
 
-        <section class="soon" aria-labelledby="soon-heading">
-          <h2 id="soon-heading">More demos in the playground</h2>
-          <p class="soon-lede">One more evaluation exercise is on the way, on synthetic samples like these.</p>
-          <div class="soon-grid single">
-            <article class="soon-card">
-              <span class="num" aria-hidden="true">03</span>
-              <div>
-                <h3>Transcript checker</h3>
-                <p>Mark the errors in a sample transcript and watch the error rate compute itself.</p>
-                <span class="tag">Coming soon</span>
-              </div>
-            </article>
+        <section class="sbs tc" aria-labelledby="tc-heading">
+          <div class="sbs-head">
+            <h2 id="tc-heading"><span class="demo-num">Demo 03</span>Transcript checker</h2>
+            <p class="sbs-lede">
+              Speech evaluation starts with a simple question: did the machine write down
+              what was actually said? Compare the ASR output against the reference,
+              click every word you believe is an error, then check your marks and see
+              the word error rate. <strong>Synthetic samples. Not client data.</strong>
+            </p>
           </div>
+
+          <section class="card" aria-labelledby="transcript-heading">
+            <div class="card-head">
+              <span id="transcript-heading">Transcript 001 of 5</span>
+              <span class="head-note" id="tc-language">Synthetic · Indonesian · station announcement</span>
+            </div>
+            <div class="sample-nav" aria-label="Transcript bank navigation">
+              <span class="sample-counter" id="tc-counter" aria-live="polite"><b>001</b> / 005</span>
+              <button type="button" class="btn btn-ghost" id="prev-tc-btn">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 2.5 4.5 8 10 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Previous transcript
+              </button>
+              <button type="button" class="btn btn-ghost" id="next-tc-btn">
+                Next transcript
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-primary" id="random-tc-btn">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h3.2c3.8 0 4.6 10 8.4 10H17M3 15h3.2c1.9 0 3-2.4 4.2-5M17 5h-2.4c-1.5 0-2.5 1.5-3.5 3.4M14.5 2.8 17.2 5l-2.7 2.2M14.5 12.8l2.7 2.2-2.7 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Random transcript
+              </button>
+              <span class="sample-dots" id="tc-dots" aria-label="Jump to a transcript"></span>
+            </div>
+            <div class="card-body">
+              <div class="transcript-block">
+                <p class="turn-label"><span class="who">Reference</span> transcript — what was actually said</p>
+                <p class="transcript-text reference-text" id="tc-reference"></p>
+              </div>
+
+              <div class="transcript-block">
+                <p class="turn-label"><span class="who">ASR output</span> machine transcript — click the words that are errors</p>
+                <p class="transcript-text asr-words" id="tc-asr" aria-label="ASR output words. Activate a word to mark or unmark it as an error."></p>
+                <ul class="tc-legend" aria-label="Marking legend">
+                  <li><span class="swatch sw-marked" aria-hidden="true"></span>Your mark</li>
+                  <li><span class="swatch sw-correct" aria-hidden="true"></span>Correct mark</li>
+                  <li><span class="swatch sw-false" aria-hidden="true"></span>False alarm</li>
+                  <li><span class="swatch sw-missed" aria-hidden="true"></span>Missed error</li>
+                </ul>
+                <p class="mark-count" id="tc-mark-count" aria-live="polite"><b>0</b> words marked</p>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="btn btn-primary" id="tc-check-btn" aria-expanded="false" aria-controls="tc-result" aria-describedby="tc-check-hint" disabled>
+                  Check my marks
+                </button>
+                <button type="button" class="btn btn-ghost" id="tc-reset-btn">Reset marks</button>
+              </div>
+              <p class="reveal-hint" id="tc-check-hint" aria-live="polite">Before checking: mark at least one word you believe is an error.</p>
+
+              <section class="reference" id="tc-result" hidden aria-labelledby="tc-result-heading">
+                <h3 id="tc-result-heading">Result</h3>
+                <p class="match-banner" id="tc-banner" aria-live="polite"></p>
+                <ul class="tc-stats">
+                  <li class="stat-found">
+                    <div class="stat-num" id="tc-stat-found">—</div>
+                    <div class="stat-label">Errors found, of the planted errors</div>
+                  </li>
+                  <li class="stat-false">
+                    <div class="stat-num" id="tc-stat-false">—</div>
+                    <div class="stat-label">False alarms — correct words you marked</div>
+                  </li>
+                  <li class="stat-wer">
+                    <div class="stat-num" id="tc-stat-wer">—</div>
+                    <div class="stat-label">Word error rate (WER) of this ASR output</div>
+                  </li>
+                </ul>
+                <p class="wer-note" id="tc-wer-note"></p>
+                <ul class="flaws" id="tc-errors"></ul>
+                <p class="ref-just" id="tc-note"></p>
+              </section>
+            </div>
+          </section>
         </section>
       </main>
 
@@ -1622,6 +1751,252 @@
         });
 
         loadPair(0, false);
+      })();
+    </script>
+    <script>
+      (function () {
+        var transcripts = [
+          {
+            id: "001",
+            language: "Indonesian · station announcement",
+            reference: "Pengumuman untuk penumpang, kereta menuju Bekasi akan berangkat pukul lima belas lewat tiga puluh menit dari peron dua.",
+            asr: "Pengumuman untuk penumpang, kereta menuju Bekasi akan berangkat pukul lima puluh lewat tiga belas menit dari peron tiga.",
+            referenceWords: 18,
+            errors: [
+              { index: 10, html: "<b><q>puluh</q> should be <q>belas</q>.</b> The announcement said <q>lima belas</q> (fifteen), not <q>lima puluh</q> (fifty) \u2014 the departure hour itself is wrong." },
+              { index: 13, html: "<b><q>belas</q> should be <q>puluh</q>.</b> It said <q>tiga puluh menit</q> (thirty minutes), not <q>tiga belas</q> (thirteen). The two number words were swapped, moving the train from 15:30 to 50:13." },
+              { index: 17, html: "<b><q>tiga</q> should be <q>dua</q>.</b> The train leaves from platform two, not platform three \u2014 one wrong word sends passengers to the wrong platform." }
+            ],
+            note: "Numbers are where ASR errors hurt most. Every word here is a real Indonesian word and the sentence reads smoothly, so only a word-by-word check against the reference catches that the time and platform are both wrong."
+          },
+          {
+            id: "002",
+            language: "English · meeting update",
+            reference: "The meeting has been moved to Thursday afternoon, so please update your calendar and bring the printed report.",
+            asr: "The meeting has been moved to Tuesday afternoon, so please update your calendar and bring the printed reports online.",
+            referenceWords: 18,
+            errors: [
+              { index: 6, html: "<b><q>Tuesday</q> should be <q>Thursday</q>.</b> The meeting moved to Thursday afternoon. A wrong day is the single most damaging error in this transcript." },
+              { index: 17, html: "<b><q>reports</q> should be <q>report</q>.</b> One printed report was asked for, not several. Small, but a transcript checker still counts it." },
+              { index: 18, html: "<b><q>online</q> is an extra word.</b> Nothing was said about anything being online \u2014 the machine inserted a word that changes what people are asked to bring." }
+            ],
+            note: "This output mixes all three common error shapes a checker looks for: a substitution that changes the meaning (Tuesday), a small grammatical slip (reports), and an inserted word that was never said (online)."
+          },
+          {
+            id: "003",
+            language: "Indonesian · delivery plan",
+            reference: "Besok pagi kami akan mengantar paket ke kantor cabang di Jakarta Timur sebelum jam sembilan.",
+            asr: "Besok pagi kami akan mengambil paket ke kantor cabang di Jakarta Barat sebelum jam sembilan pagi.",
+            referenceWords: 15,
+            errors: [
+              { index: 4, html: "<b><q>mengambil</q> should be <q>mengantar</q>.</b> The package is being delivered, not picked up \u2014 the verb reverses the whole task." },
+              { index: 11, html: "<b><q>Barat</q> should be <q>Timur</q>.</b> The branch office is in East Jakarta, not West Jakarta. Place names are classic ASR traps because both options sound plausible." },
+              { index: 15, html: "<b>The final <q>pagi</q> is an extra word.</b> The sentence ended at <q>jam sembilan</q> (nine o\u2019clock). The machine repeated <q>pagi</q> from the start of the sentence." }
+            ],
+            note: "Two of these errors are opposites \u2014 deliver versus pick up, east versus west. ASR systems often land on a real, related word, which is exactly why a human checker compares against the reference instead of judging whether the output merely sounds reasonable."
+          },
+          {
+            id: "004",
+            language: "English · airport announcement",
+            reference: "Flight GA four zero two to Surabaya departs from gate twelve at six forty five in the evening.",
+            asr: "Flight GA four zero two to Semarang departs from gate twenty at six forty five in the morning.",
+            referenceWords: 18,
+            errors: [
+              { index: 6, html: "<b><q>Semarang</q> should be <q>Surabaya</q>.</b> The flight goes to Surabaya. Two Indonesian city names, one wrong destination." },
+              { index: 10, html: "<b><q>twenty</q> should be <q>twelve</q>.</b> The gate is twelve, not twenty \u2014 a number error that sends passengers across the terminal." },
+              { index: 17, html: "<b><q>morning</q> should be <q>evening</q>.</b> The flight leaves at 6:45 in the evening. The time looks right until the last word flips it by twelve hours." }
+            ],
+            note: "Announcements pack their meaning into names, numbers, and times \u2014 and those are precisely the words ASR gets wrong. A checker reads those slots first, then sweeps the rest of the sentence."
+          },
+          {
+            id: "005",
+            language: "Indonesian · school message",
+            reference: "Ibu Sari meminta tolong agar berkas pendaftaran dikirim ke alamat email sekolah paling lambat hari Jumat.",
+            asr: "Ibu Tari meminta tolong agar berkas pendaftaran dikirim ke alamat email kantor paling lambat hari Senin sore.",
+            referenceWords: 16,
+            errors: [
+              { index: 1, html: "<b><q>Tari</q> should be <q>Sari</q>.</b> The request came from Ibu Sari. Names differ by one sound and are among the most frequent ASR substitutions." },
+              { index: 11, html: "<b><q>kantor</q> should be <q>sekolah</q>.</b> The documents go to the school\u2019s email address, not the office\u2019s." },
+              { index: 15, html: "<b><q>Senin</q> should be <q>Jumat</q>.</b> The deadline is Friday, not Monday \u2014 four days of difference hidden in one word." },
+              { index: 16, html: "<b><q>sore</q> is an extra word.</b> No time of day was mentioned; the sentence ended at the day of the week." }
+            ],
+            note: "Four errors in sixteen words is a 25% word error rate \u2014 a transcript this noisy would be sent back, not shipped. Notice the pattern: a name, a place, and a deadline, the three details a reader actually acts on."
+          }
+        ];
+
+        var heading = document.getElementById("transcript-heading");
+        var counter = document.getElementById("tc-counter");
+        var referenceEl = document.getElementById("tc-reference");
+        var asrEl = document.getElementById("tc-asr");
+        var markCountEl = document.getElementById("tc-mark-count");
+        var checkBtn = document.getElementById("tc-check-btn");
+        var checkHint = document.getElementById("tc-check-hint");
+        var resetBtn = document.getElementById("tc-reset-btn");
+        var resultEl = document.getElementById("tc-result");
+        var bannerEl = document.getElementById("tc-banner");
+        var statFound = document.getElementById("tc-stat-found");
+        var statFalse = document.getElementById("tc-stat-false");
+        var statWer = document.getElementById("tc-stat-wer");
+        var werNote = document.getElementById("tc-wer-note");
+        var errorsEl = document.getElementById("tc-errors");
+        var noteEl = document.getElementById("tc-note");
+        var dotsEl = document.getElementById("tc-dots");
+        var current = 0;
+        var marked = {};
+        var checked = false;
+        var wordButtons = [];
+
+        function markedCount() {
+          return Object.keys(marked).length;
+        }
+
+        function update() {
+          var count = markedCount();
+          markCountEl.innerHTML = "<b>" + count + "</b> " + (count === 1 ? "word" : "words") + " marked";
+          checkBtn.disabled = count === 0 || checked;
+          if (checked) {
+            checkHint.textContent = "Marks checked. Reset to try again, or move to another transcript.";
+            checkHint.classList.add("ready");
+          } else if (count === 0) {
+            checkHint.textContent = "Before checking: mark at least one word you believe is an error.";
+            checkHint.classList.remove("ready");
+          } else {
+            checkHint.textContent = count + " " + (count === 1 ? "word" : "words") + " marked — ready to check. Mark every word you suspect first; you cannot add marks after checking.";
+            checkHint.classList.add("ready");
+          }
+        }
+
+        function renderWords(task) {
+          asrEl.innerHTML = "";
+          wordButtons = task.asr.split(" ").map(function (word, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "asr-word";
+            btn.textContent = word;
+            btn.setAttribute("aria-pressed", "false");
+            btn.setAttribute("aria-label", "Mark \u201c" + word + "\u201d as an error");
+            btn.addEventListener("click", function () {
+              if (checked) return;
+              if (marked[i]) {
+                delete marked[i];
+                btn.classList.remove("marked");
+                btn.setAttribute("aria-pressed", "false");
+              } else {
+                marked[i] = true;
+                btn.classList.add("marked");
+                btn.setAttribute("aria-pressed", "true");
+              }
+              update();
+            });
+            asrEl.appendChild(btn);
+            asrEl.appendChild(document.createTextNode(" "));
+            return btn;
+          });
+        }
+
+        function check() {
+          var task = transcripts[current];
+          if (markedCount() === 0 || checked) return;
+          checked = true;
+          var errorIndices = {};
+          task.errors.forEach(function (e) { errorIndices[e.index] = true; });
+
+          var found = 0;
+          var falseAlarms = 0;
+          wordButtons.forEach(function (btn, i) {
+            var isError = !!errorIndices[i];
+            var isMarked = !!marked[i];
+            btn.classList.remove("marked");
+            btn.disabled = true;
+            if (isError && isMarked) { btn.classList.add("correct"); found++; }
+            else if (!isError && isMarked) { btn.classList.add("false-alarm"); falseAlarms++; }
+            else if (isError && !isMarked) { btn.classList.add("missed"); }
+            btn.setAttribute("aria-label",
+              "\u201c" + btn.textContent + "\u201d: " +
+              (isError && isMarked ? "correctly marked as an error" :
+               !isError && isMarked ? "false alarm, this word was correct" :
+               isError ? "missed error" : "correct word"));
+          });
+
+          var total = task.errors.length;
+          var wer = (total / task.referenceWords) * 100;
+          var werText = (Math.round(wer * 10) / 10).toString().replace(/\.0$/, "") + "%";
+
+          var perfect = found === total && falseAlarms === 0;
+          bannerEl.className = "match-banner " + (perfect ? "matched" : "different");
+          bannerEl.innerHTML = perfect
+            ? "<b>Perfect check.</b> You found all " + total + " planted errors with no false alarms."
+            : "<b>Checked.</b> You found " + found + " of " + total + " planted errors" +
+              (falseAlarms ? ", with " + falseAlarms + " false " + (falseAlarms === 1 ? "alarm" : "alarms") : "") +
+              ". Green marks were right, red marks were false alarms, and amber underlined words are errors you missed.";
+
+          statFound.textContent = found + " / " + total;
+          statFalse.textContent = falseAlarms;
+          statWer.textContent = werText;
+          werNote.innerHTML = "<b>How the WER is computed:</b> " + total + " word " +
+            (total === 1 ? "error" : "errors") + " \u00f7 " + task.referenceWords +
+            " words in the reference transcript = " + werText +
+            ". WER counts substitutions and extra (inserted) words against the reference length; lower is better, and 0% means a perfect transcript.";
+          errorsEl.innerHTML = task.errors.map(function (e) {
+            var wasFound = !!marked[e.index];
+            return '<li><span class="mark ' + (wasFound ? "good" : "bad") + '" aria-hidden="true">' +
+              (wasFound ? "\u2713" : "\u2715") + "</span><span>" + e.html +
+              (wasFound ? " <b>You caught this one.</b>" : " <b>You missed this one.</b>") + "</span></li>";
+          }).join("");
+          noteEl.innerHTML = "<b>Why it matters:</b> " + task.note;
+
+          resultEl.hidden = false;
+          checkBtn.setAttribute("aria-expanded", "true");
+          update();
+          resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function resetMarks() {
+          marked = {};
+          checked = false;
+          resultEl.hidden = true;
+          checkBtn.setAttribute("aria-expanded", "false");
+          renderWords(transcripts[current]);
+          update();
+        }
+
+        var dotButtons = transcripts.map(function (task, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", "Go to transcript " + task.id);
+          btn.addEventListener("click", function () { loadTranscript(i, true); });
+          dotsEl.appendChild(btn);
+          return btn;
+        });
+
+        function loadTranscript(index, scroll) {
+          current = ((index % transcripts.length) + transcripts.length) % transcripts.length;
+          var task = transcripts[current];
+          heading.textContent = "Transcript " + task.id + " of " + transcripts.length;
+          document.getElementById("tc-language").textContent = "Synthetic · " + task.language;
+          counter.innerHTML = "<b>" + task.id + "</b> / 00" + transcripts.length;
+          referenceEl.textContent = task.reference;
+          dotButtons.forEach(function (btn, i) {
+            if (i === current) btn.setAttribute("aria-current", "true");
+            else btn.removeAttribute("aria-current");
+          });
+          resetMarks();
+          if (scroll) {
+            document.querySelector(".tc .sample-nav").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+
+        checkBtn.addEventListener("click", check);
+        resetBtn.addEventListener("click", resetMarks);
+        document.getElementById("prev-tc-btn").addEventListener("click", function () { loadTranscript(current - 1, true); });
+        document.getElementById("next-tc-btn").addEventListener("click", function () { loadTranscript(current + 1, true); });
+        document.getElementById("random-tc-btn").addEventListener("click", function () {
+          var next = current;
+          while (next === current) next = Math.floor(Math.random() * transcripts.length);
+          loadTranscript(next, true);
+        });
+
+        loadTranscript(0, false);
       })();
     </script>
   </body>

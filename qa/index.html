@@ -29,7 +29,8 @@
         --amber: #f5b84c;
         --red: #f27d72;
       }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body { overflow-x: clip; }
       body {
         margin: 0;
         min-height: 100svh;
@@ -79,8 +80,49 @@
       }
       .topbar a:hover { color: var(--blue-bright); text-decoration: underline; text-underline-offset: 3px; }
 
+      /* sticky demo navigation */
+      .demo-nav {
+        position: sticky; top: 10px; z-index: 30;
+        margin-top: 14px;
+        display: flex; align-items: center; gap: 6px;
+        background: rgba(27,33,41,.92);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.38);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .demo-nav a {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 42px; padding: 8px 16px; border-radius: 999px;
+        text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted);
+        white-space: nowrap;
+        transition: background .15s ease, color .15s ease;
+      }
+      .demo-nav a:hover { color: var(--text); background: rgba(59,130,246,.12); }
+      .demo-nav a .dn-num {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; font-weight: 600; color: var(--blue-bright);
+      }
+      .demo-nav a.active { background: var(--blue); color: #fff; }
+      .demo-nav a.active .dn-num { color: rgba(255,255,255,.85); }
+      .demo-nav .dn-short { display: none; }
+      .demo-nav .dn-portfolio { margin-left: auto; color: var(--faint); font-size: 13.5px; }
+      .demo-nav .dn-portfolio:hover { color: var(--blue-bright); }
+      .demo { scroll-margin-top: 84px; }
+      .to-top {
+        position: fixed; right: 18px; z-index: 25;
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 46px; height: 46px; border-radius: 50%;
+        display: none; place-items: center;
+        background: rgba(27,33,41,.94); border: 1px solid var(--line); color: var(--muted);
+        box-shadow: 0 14px 36px rgba(0,0,0,.45);
+        transition: color .15s ease, border-color .15s ease;
+      }
+      .to-top.show { display: grid; }
+      .to-top:hover { color: var(--blue-bright); border-color: rgba(59,130,246,.55); }
+
       /* intro */
-      .intro { padding: clamp(30px, 6vw, 54px) 0 clamp(26px, 5vw, 40px); max-width: 780px; }
+      .intro { padding: clamp(22px, 4vw, 36px) 0 clamp(20px, 3.5vw, 30px); max-width: 780px; }
       .status {
         display: inline-flex; align-items: center; gap: 9px;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -104,35 +146,35 @@
         * { transition: none !important; }
       }
       h1 {
-        margin: 20px 0 0;
-        font-size: clamp(46px, 8vw, 76px);
+        margin: 0;
+        font-size: clamp(40px, 6vw, 60px);
         line-height: .98; letter-spacing: -.035em; font-weight: 700;
       }
       h1 .qa { color: var(--blue); }
       .subtitle {
-        margin: 14px 0 0;
-        font-size: clamp(20px, 3.2vw, 28px);
+        margin: 8px 0 0;
+        font-size: clamp(19px, 2.8vw, 25px);
         line-height: 1.25; font-weight: 500; letter-spacing: -.01em;
       }
-      .lede { margin: 14px 0 0; font-size: 16.5px; line-height: 1.65; color: var(--muted); max-width: 62ch; }
+      .lede { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
       .lede strong { color: var(--text); font-weight: 600; }
       .synthetic-note {
-        margin-top: 22px;
-        display: flex; gap: 12px; align-items: flex-start;
+        margin-top: 16px;
+        display: flex; gap: 10px; align-items: center;
         border: 1px solid rgba(59,130,246,.4);
         background: var(--blue-dim);
-        border-radius: 12px;
-        padding: 14px 16px;
-        font-size: 15px; line-height: 1.55;
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 13.5px; line-height: 1.45;
       }
-      .synthetic-note svg { flex: none; margin-top: 2px; color: var(--blue-bright); }
+      .synthetic-note svg { flex: none; color: var(--blue-bright); }
       .synthetic-note b { font-weight: 600; }
       .synthetic-note span { color: var(--muted); }
       .steps {
-        margin: 22px 0 0; padding: 0; list-style: none;
-        display: flex; flex-wrap: wrap; gap: 8px 22px;
+        margin: 16px 0 0; padding: 0; list-style: none;
+        display: flex; flex-wrap: wrap; gap: 6px 20px;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12.5px; color: var(--faint);
+        font-size: 12px; color: var(--faint);
       }
       .steps b { color: var(--blue-bright); font-weight: 600; margin-right: 6px; }
 
@@ -385,7 +427,7 @@
       .ref-just b { color: var(--text); font-weight: 600; }
 
       /* result sidebar */
-      .result { position: sticky; top: 24px; }
+      .result { position: sticky; top: 84px; }
       .score-row { display: flex; align-items: baseline; gap: 10px; }
       .score-big {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -460,6 +502,8 @@
       .sbs-lede { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 62ch; }
       .sbs-lede strong { color: var(--text); font-weight: 600; }
       .sbs .card { margin-top: 24px; }
+      .demo-01 .workbench { margin-top: 24px; }
+      .demo-01 .sbs-lede { margin-top: 8px; }
       .pair-grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
       .pair-response {
         background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
@@ -640,6 +684,8 @@
         body { padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         .score-bar {
           display: flex; align-items: center; gap: 14px;
+          opacity: 0; pointer-events: none; transform: translateY(10px);
+          transition: opacity .22s ease, transform .22s ease;
           position: fixed; left: 12px; right: 12px; z-index: 10;
           bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
           background: rgba(27,33,41,.94);
@@ -659,8 +705,32 @@
           font-family: "IBM Plex Mono", ui-monospace, monospace;
           font-size: 11.5px; color: var(--faint); margin-top: 3px; white-space: nowrap;
         }
+        .score-bar.sb-visible { opacity: 1; pointer-events: auto; transform: none; }
+        .to-top { bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 14px; }
       }
       @media (max-width: 640px) {
+        .wrap { padding-top: 16px; }
+        .topbar { padding-bottom: 12px; }
+        .topbar a { display: none; }
+        .demo-nav { top: 8px; gap: 2px; padding: 5px; margin-top: 12px; }
+        .demo-nav a { padding: 7px 8px; font-size: 12.5px; min-height: 40px; gap: 5px; flex: 0 1 auto; min-width: 0; }
+        .demo-nav a .dn-num { font-size: 11px; }
+        .demo-nav .dn-long { display: none; }
+        .demo-nav .dn-short { display: inline; }
+        .demo-nav .dn-portfolio { font-size: 12.5px; padding: 7px 7px; }
+        .demo { scroll-margin-top: 72px; }
+        .intro { padding: 18px 0 16px; }
+        h1 { font-size: 36px; }
+        .subtitle { font-size: 18.5px; margin-top: 6px; }
+        .lede { font-size: 15px; line-height: 1.55; margin-top: 8px; }
+        .steps { display: none; }
+        .synthetic-note { border-radius: 14px; align-items: center; margin-top: 12px; padding: 8px 14px; font-size: 13px; }
+        .sbs-head h2 { font-size: 25px; }
+        .sbs-head h2 .demo-num { display: inline-block; margin: 0 10px 0 0; font-size: 12px; vertical-align: 3px; }
+        .sbs-lede { font-size: 15px; line-height: 1.55; }
+        .demo-01 .workbench { margin-top: 16px; }
+        .demo-01 .card-head { padding: 12px 16px; }
+        .demo-01 .card-head .head-note { display: none; }
         .soon-grid { grid-template-columns: 1fr; }
         .scale { gap: 6px; }
         .scale label { min-height: 52px; }
@@ -669,10 +739,10 @@
         .scale .opt .w { display: none; }
         .scale .opt .n { font-size: 17px; }
         .actions .btn { flex: 1 1 100%; }
-        .sample-nav { padding: 12px 16px; gap: 8px; }
-        .sample-counter { flex: 1 1 100%; margin-right: 0; }
-        .sample-nav .btn { flex: 1 1 auto; padding: 9px 10px; }
-        .sample-dots { flex: 1 1 100%; justify-content: center; margin-left: 0; }
+        .sample-nav { padding: 10px 14px; gap: 8px; }
+        .sample-counter { flex: 0 0 auto; margin-right: 0; order: 1; }
+        .sample-dots { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; order: 2; }
+        .sample-nav .btn { flex: 1 1 auto; padding: 8px 6px; font-size: 12.5px; order: 3; min-height: 40px; }
         .score-big { font-size: 56px; }
         .verdict { margin-left: 0; }
         .score-row { flex-wrap: wrap; }
@@ -681,7 +751,7 @@
   </head>
   <body>
     <div class="backdrop" aria-hidden="true"></div>
-    <div class="wrap">
+    <div class="wrap" id="top">
       <header class="topbar">
         <span class="host"><span class="dot" aria-hidden="true"></span><b><span class="qa">qa</span>.nalarlab.loc.cc</b></span>
         <a href="https://nalarlab.loc.cc/">
@@ -692,19 +762,23 @@
         </a>
       </header>
 
+      <nav class="demo-nav" aria-label="Jump to a demo">
+        <a href="#demo-01" data-demo-link="demo-01"><span class="dn-num">01</span><span class="dn-long">Rubric scorer</span><span class="dn-short">Rubric</span></a>
+        <a href="#demo-02" data-demo-link="demo-02"><span class="dn-num">02</span><span class="dn-long">Side-by-side</span><span class="dn-short">Compare</span></a>
+        <a href="#demo-03" data-demo-link="demo-03"><span class="dn-num">03</span><span class="dn-long">Transcript checker</span><span class="dn-short">Transcript</span></a>
+        <a class="dn-portfolio" href="https://nalarlab.loc.cc/">Portfolio
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+
       <main>
         <section class="intro">
-          <span class="status"><span class="pulse" aria-hidden="true"></span>Demo 01 · Rubric scorer &nbsp;·&nbsp; Demo 02 · Side-by-side &nbsp;·&nbsp; Demo 03 · Transcript checker</span>
           <h1>nalar<span class="qa">qa</span></h1>
           <p class="subtitle">AI Evaluation &amp; QA Playground</p>
           <p class="lede">
             This is how AI answers get judged: criterion by criterion, against a clear
-            standard, with evidence. Pick a sample from the bank of five below, score the
-            response, write your justification, then compare your call with the reference
-            assessment. Below it, Demo 02 asks the other classic evaluation question:
-            which of two responses is better, and why? Demo 03 turns to speech:
-            spot the errors a machine transcript made against what was actually said.
-            A learning project by <strong>Yanuar Ramadhan</strong>.
+            standard, with evidence. Score a response, pick the better of two, and spot
+            transcript errors — three hands-on demos by <strong>Yanuar Ramadhan</strong>.
           </p>
           <p class="synthetic-note">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -712,9 +786,7 @@
               <path d="M10 9v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               <circle cx="10" cy="6" r="1.15" fill="currentColor"/>
             </svg>
-            <span><b>Synthetic samples. Not client data.</b> All prompts, responses, and
-            transcripts in the three demos were written for this playground, each with
-            deliberately planted flaws — no real conversations, no client material.</span>
+            <span><b>Synthetic samples. Not client data</b> — flaws planted on purpose.</span>
           </p>
           <ol class="steps">
             <li><b>1</b>Pick &amp; read a sample</li>
@@ -723,6 +795,14 @@
             <li><b>4</b>Reveal the reference</li>
           </ol>
         </section>
+
+        <section class="demo demo-01" id="demo-01" aria-labelledby="demo-01-heading">
+          <div class="sbs-head">
+            <h2 id="demo-01-heading"><span class="demo-num">Demo 01</span>Rubric scorer</h2>
+            <p class="sbs-lede">
+              Score five weighted criteria, justify with evidence, reveal the reference.
+            </p>
+          </div>
 
         <div class="workbench">
           <div class="main-col">
@@ -763,7 +843,7 @@
               </div>
             </section>
 
-            <section class="card" aria-labelledby="rubric-heading">
+            <section class="card" id="rubric-card" aria-labelledby="rubric-heading">
               <div class="card-head">
                 <span id="rubric-heading">Rubric</span>
                 <span class="head-note">1 = poor · 5 = excellent</span>
@@ -953,8 +1033,9 @@
             </div>
           </aside>
         </div>
+        </section>
 
-        <section class="sbs" aria-labelledby="sbs-heading">
+        <section class="demo sbs" id="demo-02" aria-labelledby="sbs-heading">
           <div class="sbs-head">
             <h2 id="sbs-heading"><span class="demo-num">Demo 02</span>Side-by-side comparison</h2>
             <p class="sbs-lede">
@@ -1056,7 +1137,7 @@
           </section>
         </section>
 
-        <section class="sbs tc" aria-labelledby="tc-heading">
+        <section class="demo sbs tc" id="demo-03" aria-labelledby="tc-heading">
           <div class="sbs-head">
             <h2 id="tc-heading"><span class="demo-num">Demo 03</span>Transcript checker</h2>
             <p class="sbs-lede">
@@ -1146,10 +1227,14 @@
       </footer>
     </div>
 
-    <div class="score-bar" aria-hidden="true">
+    <a class="to-top" id="to-top" href="#top" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div class="score-bar" id="score-bar" aria-hidden="true">
       <span class="sb-score"><span id="sb-score">—</span><small> / 100</small></span>
       <span class="sb-meta">
-        <span class="sb-verdict" id="sb-verdict">0 of 5 criteria scored</span>
+        <span class="sb-verdict" id="sb-verdict">Not scored yet</span>
         <span class="sb-progress" id="sb-progress">0 of 5 criteria scored</span>
       </span>
     </div>
@@ -1343,7 +1428,7 @@
             verdictEl.textContent = "";
             verdictEl.className = "verdict";
             verdictEl.style.display = "none";
-            sbVerdict.textContent = count + " of " + criteria.length + " criteria scored";
+            sbVerdict.textContent = count === 0 ? "Not scored yet" : "Scoring in progress";
             pointsSoFar.textContent = "";
             summaryEl.innerHTML = count === 0
               ? "<b>No scores yet.</b> Score all five criteria to see the weighted total, verdict, and main issue."
@@ -1997,6 +2082,54 @@
         });
 
         loadTranscript(0, false);
+      })();
+    </script>
+    <script>
+      (function () {
+        /* sticky demo nav: highlight the demo currently in view */
+        var links = {};
+        document.querySelectorAll("[data-demo-link]").forEach(function (a) {
+          links[a.getAttribute("data-demo-link")] = a;
+        });
+        function setActive(id) {
+          Object.keys(links).forEach(function (key) {
+            var on = key === id;
+            links[key].classList.toggle("active", on);
+            if (on) links[key].setAttribute("aria-current", "true");
+            else links[key].removeAttribute("aria-current");
+          });
+        }
+        if ("IntersectionObserver" in window) {
+          var navObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) setActive(entry.target.id);
+            });
+          }, { rootMargin: "-35% 0px -55% 0px" });
+          ["demo-01", "demo-02", "demo-03"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) navObserver.observe(el);
+          });
+
+          /* mobile score-bar: only while the rubric itself is on screen */
+          var scoreBar = document.getElementById("score-bar");
+          var rubric = document.getElementById("rubric-card");
+          if (scoreBar && rubric) {
+            var barObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                scoreBar.classList.toggle("sb-visible", entry.isIntersecting);
+              });
+            }, { rootMargin: "-15% 0px -15% 0px" });
+            barObserver.observe(rubric);
+          }
+        }
+
+        /* back-to-top appears once the visitor has scrolled a screenful */
+        var toTop = document.getElementById("to-top");
+        function onScroll() {
+          toTop.classList.toggle("show", window.scrollY > 700);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
       })();
     </script>
   </body>

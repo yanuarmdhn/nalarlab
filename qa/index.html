@@ -8,12 +8,27 @@
     <script>
       (function () {
         var theme = "dark";
+        var cookieTheme = null;
         try {
-          var stored = window.localStorage.getItem("nalarlab-theme");
-          if (stored === "light" || stored === "dark") theme = stored;
-          else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
-        } catch (e) {
-          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+          var cookies = document.cookie ? document.cookie.split(";") : [];
+          for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.indexOf("nalarlab-theme=") === 0) {
+              cookieTheme = cookie.substring("nalarlab-theme=".length);
+              break;
+            }
+          }
+        } catch (e) {}
+        if (cookieTheme === "light" || cookieTheme === "dark") {
+          theme = cookieTheme;
+        } else {
+          try {
+            var stored = window.localStorage.getItem("nalarlab-theme");
+            if (stored === "light" || stored === "dark") theme = stored;
+            else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+          } catch (e) {
+            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+          }
         }
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("theme-color");
@@ -2461,6 +2476,23 @@
         function storedTheme() {
           try { return window.localStorage.getItem("nalarlab-theme"); } catch (e) { return null; }
         }
+        function cookieTheme() {
+          try {
+            var cookies = document.cookie ? document.cookie.split(";") : [];
+            for (var i = 0; i < cookies.length; i++) {
+              var cookie = cookies[i].trim();
+              if (cookie.indexOf("nalarlab-theme=") === 0) {
+                return cookie.substring("nalarlab-theme=".length);
+              }
+            }
+          } catch (e) {}
+          return null;
+        }
+        function hasExplicitTheme() {
+          var cookie = cookieTheme();
+          var stored = storedTheme();
+          return cookie === "light" || cookie === "dark" || stored === "light" || stored === "dark";
+        }
         function apply(theme, save) {
           document.documentElement.setAttribute("data-theme", theme);
           if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#14181d");
@@ -2473,6 +2505,9 @@
           }
           if (save) {
             try { window.localStorage.setItem("nalarlab-theme", theme); } catch (e) {}
+            try {
+              document.cookie = "nalarlab-theme=" + theme + "; domain=.nalarlab.loc.cc; path=/; max-age=31536000; SameSite=Lax; Secure";
+            } catch (e) {}
           }
         }
         apply(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", false);
@@ -2485,7 +2520,7 @@
         if (window.matchMedia) {
           var mq = window.matchMedia("(prefers-color-scheme: light)");
           var onChange = function (e) {
-            if (storedTheme() !== "light" && storedTheme() !== "dark") apply(e.matches ? "light" : "dark", false);
+            if (!hasExplicitTheme()) apply(e.matches ? "light" : "dark", false);
           };
           if (mq.addEventListener) mq.addEventListener("change", onChange);
           else if (mq.addListener) mq.addListener(onChange);

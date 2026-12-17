@@ -122,6 +122,28 @@
       .demo-nav .dn-short { display: none; }
       .demo-nav .dn-portfolio { margin-left: auto; color: var(--faint); font-size: 13.5px; }
       .demo-nav .dn-portfolio:hover { color: var(--blue-bright); }
+      .demo-nav a .dn-check {
+        display: none; place-items: center;
+        width: 18px; height: 18px; border-radius: 50%; flex: none;
+        background: rgba(62,207,142,.16); border: 1px solid rgba(62,207,142,.55);
+        color: var(--green); font-size: 11px; font-weight: 700; line-height: 1;
+      }
+      .demo-nav a.completed .dn-check { display: grid; }
+      .demo-nav a.active.completed .dn-check { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.6); color: #fff; }
+      .dn-progress {
+        margin-left: auto;
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; color: var(--faint); white-space: nowrap;
+        padding: 6px 12px; border: 1px solid var(--line-soft); border-radius: 999px;
+        background: rgba(20,24,29,.45);
+      }
+      .dn-progress b { color: var(--blue-bright); font-weight: 600; }
+      .dn-progress.all-done b { color: var(--green); }
+      .dn-segs { display: inline-flex; gap: 4px; }
+      .dn-seg { width: 16px; height: 5px; border-radius: 99px; background: var(--line); transition: background .25s ease; }
+      .dn-seg.done { background: var(--green); }
+      .demo-nav .dn-portfolio { margin-left: 0; }
       .demo { scroll-margin-top: 84px; }
       .to-top {
         position: fixed; right: 18px; z-index: 25;
@@ -207,6 +229,7 @@
         border-radius: 16px;
         box-shadow: 0 24px 60px rgba(0,0,0,.34);
         overflow: hidden;
+        overflow: clip;
       }
       .card-head {
         display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -267,18 +290,24 @@
         margin-right: auto;
       }
       .sample-counter b { color: var(--blue-bright); font-weight: 600; }
-      .sample-dots { display: inline-flex; gap: 6px; align-items: center; margin-left: 4px; }
+      .sample-dots { display: inline-flex; gap: 2px; align-items: center; margin-left: 4px; }
       .sample-dots button {
-        width: 26px; height: 26px; padding: 0; border-radius: 50%;
-        border: 1px solid var(--line); background: transparent; cursor: pointer;
+        position: relative;
+        width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
+        border: 0; background: transparent; cursor: pointer;
         display: grid; place-items: center;
       }
-      .sample-dots button::after {
-        content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint);
+      .sample-dots button::before {
+        content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%;
+        border: 1px solid var(--line);
+        transition: border-color .15s ease, background .15s ease;
       }
-      .sample-dots button[aria-current="true"] { border-color: rgba(59,130,246,.6); background: var(--blue-dim); }
+      .sample-dots button::after {
+        content: ""; position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--faint);
+      }
+      .sample-dots button[aria-current="true"]::before { border-color: rgba(59,130,246,.6); background: var(--blue-dim); }
       .sample-dots button[aria-current="true"]::after { background: var(--blue-bright); }
-      .sample-dots button:hover { border-color: rgba(59,130,246,.55); }
+      .sample-dots button:hover::before { border-color: rgba(59,130,246,.55); }
 
       /* rubric form */
       .criterion { border: 0; margin: 0; padding: 20px 0; }
@@ -380,6 +409,66 @@
         .justification .req { margin-left: 0; display: inline-block; margin-top: 8px; }
       }
 
+      details.just-guide { padding: 0; }
+      details.just-guide > summary {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 12px 18px;
+        font-size: 14.5px; font-weight: 600; color: var(--text);
+      }
+      details.just-guide > summary::-webkit-details-marker { display: none; }
+      details.just-guide > summary::after {
+        content: "\25BE"; margin-left: auto; color: var(--blue-bright);
+        transition: transform .18s ease;
+      }
+      details.just-guide[open] > summary::after { transform: rotate(180deg); }
+      details.just-guide > summary:hover { color: var(--blue-bright); }
+      .just-guide .guide-body { padding: 0 18px 16px; }
+      .just-guide .guide-body ol { margin-top: 2px; }
+      .reread {
+        position: sticky; top: 74px; z-index: 6;
+        margin: 0 0 20px;
+        background: rgba(23,29,37,.97);
+        border: 1px solid rgba(59,130,246,.4); border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(0,0,0,.4);
+      }
+      #rubric-card:has(#reference:not([hidden])) .reread,
+      #demo-02:has(#pair-reference:not([hidden])) .reread { position: static; }
+      .reread > summary {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 11px 16px;
+        font-size: 14.5px; font-weight: 600; color: var(--blue-bright);
+      }
+      .reread > summary::-webkit-details-marker { display: none; }
+      .reread > summary::after {
+        content: "\25BE"; margin-left: auto; color: var(--blue-bright);
+        transition: transform .18s ease;
+      }
+      .reread[open] > summary::after { transform: rotate(180deg); }
+      .reread .reread-body {
+        max-height: 46svh; overflow-y: auto;
+        padding: 2px 16px 16px;
+        font-size: 14.5px; line-height: 1.65; color: var(--muted);
+      }
+      .reread .reread-body .turn-label { margin-top: 12px; }
+      .reread .reread-body .turn-label:first-child { margin-top: 4px; }
+      .reread .reread-prompt { color: var(--text); font-weight: 500; }
+      .reread .reread-prompt .source {
+        display: block; margin-top: 10px; padding: 12px 14px;
+        background: rgba(20,24,29,.5); border: 1px solid var(--line-soft); border-radius: 10px;
+        font-size: 14px; font-weight: 400; line-height: 1.65; color: var(--muted);
+      }
+      .reread .constraints { margin-top: 10px; }
+      .reread .reread-response ul, .reread .reread-response ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+      .reread .reread-response p { margin: 0; }
+      .next-cta {
+        margin: 24px 0 0; padding-top: 20px;
+        border-top: 1px dashed var(--line-soft);
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .next-cta a.btn { text-decoration: none; }
+      .next-cta .next-note { font-size: 13.5px; color: var(--faint); }
       .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -603,11 +692,11 @@
       }
       .transcript-text.reference-text { color: var(--muted); }
       .transcript-text.reference-text b { color: var(--text); font-weight: 600; }
-      .asr-words { line-height: 2.15; }
+      .asr-words { line-height: 2.5; }
       .asr-word {
         font: inherit; color: var(--text); cursor: pointer;
         background: transparent; border: 1px solid transparent; border-radius: 7px;
-        padding: 2px 5px; margin: 0 1px; min-height: 36px;
+        padding: 8px 6px; margin: 2px 1px; min-height: 44px; vertical-align: middle;
         transition: background .14s ease, border-color .14s ease, color .14s ease;
       }
       .asr-word:hover { border-color: rgba(59,130,246,.55); background: rgba(59,130,246,.08); }
@@ -647,7 +736,7 @@
       @media (max-width: 640px) {
         .tc-stats { grid-template-columns: 1fr; }
         .transcript-text { font-size: 16px; padding: 15px 14px; }
-        .asr-word { padding: 2px 4px; }
+        .asr-word { padding: 8px 5px; }
       }
 
       /* coming soon */
@@ -726,13 +815,21 @@
         .wrap { padding-top: 16px; }
         .topbar { padding-bottom: 12px; }
         .topbar a { display: none; }
-        .demo-nav { top: 8px; gap: 2px; padding: 5px; margin-top: 12px; }
-        .demo-nav a { padding: 7px 8px; font-size: 12.5px; min-height: 40px; gap: 5px; flex: 0 1 auto; min-width: 0; }
-        .demo-nav a .dn-num { font-size: 11px; }
+        .demo-nav { top: 8px; gap: 2px; padding: 5px; margin-top: 12px; flex-wrap: wrap; border-radius: 20px; }
+        .dn-progress {
+          order: 5; flex: 1 1 100%; justify-content: center;
+          margin: 2px 2px 1px; padding: 5px 10px; font-size: 11.5px;
+        }
+        .demo-nav .dn-portfolio { margin-left: auto; }
+        .reread { top: 108px; }
+        .demo-nav a { padding: 7px 6px; font-size: 12px; min-height: 40px; gap: 4px; flex: 0 1 auto; min-width: 0; }
+        .demo-nav a .dn-num { font-size: 10.5px; }
+        .demo-nav a.completed .dn-num { display: none; }
+        .demo-nav a .dn-check { width: 16px; height: 16px; font-size: 10px; }
         .demo-nav .dn-long { display: none; }
         .demo-nav .dn-short { display: inline; }
-        .demo-nav .dn-portfolio { font-size: 12.5px; padding: 7px 7px; }
-        .demo { scroll-margin-top: 72px; }
+        .demo-nav .dn-portfolio { font-size: 12px; padding: 7px 5px; gap: 4px; }
+        .demo { scroll-margin-top: 104px; }
         .intro { padding: 18px 0 16px; }
         h1 { font-size: 36px; }
         .subtitle { font-size: 18.5px; margin-top: 6px; }
@@ -755,7 +852,7 @@
         .actions .btn { flex: 1 1 100%; }
         .sample-nav { padding: 10px 14px; gap: 8px; }
         .sample-counter { flex: 0 0 auto; margin-right: 0; order: 1; }
-        .sample-dots { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; order: 2; }
+        .sample-dots { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; order: 2; gap: 0; }
         .sample-nav .btn { flex: 1 1 auto; padding: 8px 6px; font-size: 12.5px; order: 3; min-height: 40px; }
         .score-big { font-size: 56px; }
         .verdict { margin-left: 0; }
@@ -777,9 +874,13 @@
       </header>
 
       <nav class="demo-nav" aria-label="Jump to a demo">
-        <a href="#demo-01" data-demo-link="demo-01"><span class="dn-num">01</span><span class="dn-long">Rubric scorer</span><span class="dn-short">Rubric</span></a>
-        <a href="#demo-02" data-demo-link="demo-02"><span class="dn-num">02</span><span class="dn-long">Side-by-side</span><span class="dn-short">Compare</span></a>
-        <a href="#demo-03" data-demo-link="demo-03"><span class="dn-num">03</span><span class="dn-long">Transcript checker</span><span class="dn-short">Transcript</span></a>
+        <a href="#demo-01" data-demo-link="demo-01"><span class="dn-num">01</span><span class="dn-long">Rubric scorer</span><span class="dn-short">Rubric</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
+        <a href="#demo-02" data-demo-link="demo-02"><span class="dn-num">02</span><span class="dn-long">Side-by-side</span><span class="dn-short">Compare</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
+        <a href="#demo-03" data-demo-link="demo-03"><span class="dn-num">03</span><span class="dn-long">Transcript checker</span><span class="dn-short">Transcript</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
+        <span class="dn-progress" id="demo-progress" aria-live="polite">
+          <span><b id="demo-progress-count">0</b> of 3 demos completed</span>
+          <span class="dn-segs" aria-hidden="true"><span class="dn-seg" data-seg="demo-01"></span><span class="dn-seg" data-seg="demo-02"></span><span class="dn-seg" data-seg="demo-03"></span></span>
+        </span>
         <a class="dn-portfolio" href="https://nalarlab.loc.cc/">Portfolio
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -863,6 +964,16 @@
                 <span class="head-note">1 = poor · 5 = excellent</span>
               </div>
               <div class="card-body">
+                <details class="reread" id="reread-01">
+                  <summary>Re-read the prompt &amp; response</summary>
+                  <div class="reread-body">
+                    <p class="turn-label"><span class="who">User</span> prompt</p>
+                    <div class="reread-prompt" id="reread-prompt"></div>
+                    <ul class="constraints" id="reread-constraints" aria-label="Constraints in the prompt"></ul>
+                    <p class="turn-label"><span class="who">Assistant</span> response</p>
+                    <div class="reread-response" id="reread-response"></div>
+                  </div>
+                </details>
                 <form id="rubric-form" novalidate>
                   <fieldset class="criterion" data-criterion="instruction">
                     <legend>
@@ -957,8 +1068,9 @@
                       <span class="count" id="count"><b id="word-count">0</b> / 15 words minimum · <b id="char-count">0</b> characters</span>
                       <span id="count-nudge">Start with the strongest evidence.</span>
                     </div>
-                    <div class="just-guide" id="just-guide">
-                      <h4>A strong justification</h4>
+                    <details class="just-guide" id="just-guide">
+                      <summary>See a strong justification example</summary>
+                      <div class="guide-body">
                       <ol>
                         <li><b>1</b>Points to specific evidence in the response — quote it or count it.</li>
                         <li><b>2</b>Ties that evidence to a criterion or rule.</li>
@@ -969,7 +1081,8 @@
                         <p class="weak"><span class="tag-ex">Weak</span><q>The response is not very good.</q></p>
                         <p class="strong"><span class="tag-ex">Strong</span><q>Instruction following is low because the response runs to four sentences, not three, and ends without the requested question. Accuracy also drops: &lsquo;breathe in sunlight&rsquo; teaches the wrong mechanism.</q></p>
                       </div>
-                    </div>
+                      </div>
+                    </details>
                   </div>
 
                   <div class="actions">
@@ -987,6 +1100,12 @@
                   <ul class="flaws" id="ref-flaws"></ul>
                   <ul class="ref-scores" id="ref-scores" aria-label="Example criterion scores"></ul>
                   <p class="ref-just" id="ref-just"></p>
+                  <p class="next-cta">
+                    <a class="btn btn-primary" href="#demo-02">Continue to Demo 02
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <span class="next-note">Demo 01 complete. Next: pick the better of two responses.</span>
+                  </p>
                 </section>
               </div>
             </section>
@@ -1108,6 +1227,18 @@
                   </div>
                 </fieldset>
 
+                <details class="reread" id="reread-02">
+                  <summary>Re-read the prompt &amp; both responses</summary>
+                  <div class="reread-body">
+                    <p class="turn-label"><span class="who">User</span> prompt</p>
+                    <div class="reread-prompt" id="pair-reread-prompt"></div>
+                    <ul class="constraints" id="pair-reread-constraints" aria-label="Constraints in the prompt"></ul>
+                    <p class="turn-label"><span class="who">Response A</span></p>
+                    <div class="reread-response" id="pair-reread-a"></div>
+                    <p class="turn-label"><span class="who">Response B</span></p>
+                    <div class="reread-response" id="pair-reread-b"></div>
+                  </div>
+                </details>
                 <div class="justification">
                   <label for="pair-reason">Your reason<span class="req">Required · min 15 words</span></label>
                   <p class="hint">A preference without evidence is just a vote. Name what the winner did right and what the loser got wrong — quote it, count it, point at it. At least 15 words to unlock the reference.</p>
@@ -1116,8 +1247,9 @@
                     <span class="count" id="pair-count"><b id="pair-word-count">0</b> / 15 words minimum · <b id="pair-char-count">0</b> characters</span>
                     <span id="pair-count-nudge">Start with the clearest difference.</span>
                   </div>
-                  <div class="just-guide" id="pair-guide">
-                    <h4>A strong comparison reason</h4>
+                  <details class="just-guide" id="pair-guide">
+                    <summary>See a strong reason example</summary>
+                    <div class="guide-body">
                     <ol>
                       <li><b>1</b>Checks both responses against every explicit constraint.</li>
                       <li><b>2</b>Cites specific evidence — quote it or count it.</li>
@@ -1128,7 +1260,8 @@
                       <p class="weak"><span class="tag-ex">Weak</span><q>One of them sounds nicer.</q></p>
                       <p class="strong"><span class="tag-ex">Strong</span><q>The winner names the exact opening hours the prompt asked for, while the other only says &lsquo;open late&rsquo; and adds a caf&eacute; the source never mentions.</q></p>
                     </div>
-                  </div>
+                    </div>
+                  </details>
                 </div>
 
                 <div class="actions">
@@ -1146,6 +1279,12 @@
                 <p class="ref-intro" id="pair-ref-intro"></p>
                 <ul class="flaws" id="pair-ref-flaws"></ul>
                 <p class="ref-just" id="pair-ref-just"></p>
+                <p class="next-cta">
+                  <a class="btn btn-primary" href="#demo-03">Continue to Demo 03
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="next-note">Demo 02 complete. Next: spot the errors in a machine transcript.</span>
+                </p>
               </section>
             </div>
           </section>
@@ -1229,6 +1368,12 @@
                 <p class="wer-note" id="tc-wer-note"></p>
                 <ul class="flaws" id="tc-errors"></ul>
                 <p class="ref-just" id="tc-note"></p>
+                <p class="next-cta">
+                  <a class="btn btn-primary" href="https://nalarlab.loc.cc/">Back to portfolio
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="next-note">That is all three demos. The portfolio has the full picture.</span>
+                </p>
               </section>
             </div>
           </section>
@@ -1503,6 +1648,7 @@
           revealBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
           revealBtn.textContent = willShow ? "Hide reference assessment" : "Reveal reference assessment";
           if (willShow) {
+            if (window.markDemoCompleted) window.markDemoCompleted("demo-01");
             reference.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         });
@@ -1573,6 +1719,9 @@
             return "<li>" + pair[0] + ": <b>" + pair[1] + "</b></li>";
           }).join("");
           responseText.innerHTML = task.response;
+          document.getElementById("reread-prompt").innerHTML = task.prompt;
+          document.getElementById("reread-constraints").innerHTML = constraintsEl.innerHTML;
+          document.getElementById("reread-response").innerHTML = task.response;
           renderReference(task);
           dotButtons.forEach(function (btn, i) {
             if (i === currentTask) btn.setAttribute("aria-current", "true");
@@ -1800,6 +1949,10 @@
           }).join("");
           textA.innerHTML = pair.a;
           textB.innerHTML = pair.b;
+          document.getElementById("pair-reread-prompt").innerHTML = pair.prompt;
+          document.getElementById("pair-reread-constraints").innerHTML = constraintsEl.innerHTML;
+          document.getElementById("pair-reread-a").innerHTML = pair.a;
+          document.getElementById("pair-reread-b").innerHTML = pair.b;
           dotButtons.forEach(function (btn, i) {
             if (i === current) btn.setAttribute("aria-current", "true");
             else btn.removeAttribute("aria-current");
@@ -1838,7 +1991,10 @@
           reference.hidden = !willShow;
           revealBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
           revealBtn.textContent = willShow ? "Hide reference assessment" : "Reveal reference assessment";
-          if (willShow) reference.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (willShow) {
+            if (window.markDemoCompleted) window.markDemoCompleted("demo-02");
+            reference.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
         });
 
         document.getElementById("prev-pair-btn").addEventListener("click", function () { loadPair(current - 1, true); });
@@ -2045,6 +2201,7 @@
           noteEl.innerHTML = "<b>Why it matters:</b> " + task.note;
 
           resultEl.hidden = false;
+          if (window.markDemoCompleted) window.markDemoCompleted("demo-03");
           checkBtn.setAttribute("aria-expanded", "true");
           update();
           resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2135,6 +2292,38 @@
             }, { rootMargin: "-15% 0px -15% 0px" });
             barObserver.observe(rubric);
           }
+        }
+
+        /* progress: in-page state only, one check per completed demo */
+        var completed = {};
+        var progressEl = document.getElementById("demo-progress");
+        var progressCountEl = document.getElementById("demo-progress-count");
+        window.markDemoCompleted = function (id) {
+          if (completed[id]) return;
+          completed[id] = true;
+          var count = Object.keys(completed).length;
+          if (progressCountEl) progressCountEl.textContent = count;
+          if (progressEl) progressEl.classList.toggle("all-done", count === 3);
+          var seg = document.querySelector('[data-seg="' + id + '"]');
+          if (seg) seg.classList.add("done");
+          var link = links[id];
+          if (link) {
+            link.classList.add("completed");
+            var label = link.querySelector(".dn-long");
+            if (label) link.setAttribute("aria-label", label.textContent + " (completed)");
+          }
+        };
+
+        /* deep links: land below the sticky nav, including on first load */
+        function jumpToHash() {
+          var id = window.location.hash.replace("#", "");
+          if (["demo-01", "demo-02", "demo-03"].indexOf(id) === -1) return;
+          var el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+        if (window.location.hash) {
+          window.requestAnimationFrame(jumpToHash);
+          window.addEventListener("load", function () { setTimeout(jumpToHash, 60); });
         }
 
         /* back-to-top appears once the visitor has scrolled a screenful */

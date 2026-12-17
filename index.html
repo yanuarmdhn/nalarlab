@@ -126,7 +126,7 @@
       }
       /* Mobile hamburger menu (CSS-only, no JavaScript) */
       .mobile-menu { display: none; }
-      @media (max-width: 720px) {
+      @media (max-width: 920px) {
         .nav-links { display: none; }
         .mobile-menu { display: block; }
         .menu-btn {
@@ -452,11 +452,12 @@
           <span>nalarlab<small>Yanuar Ramadhan</small></span>
         </a>
         <nav class="nav-links" aria-label="Page sections">
+          <a href="#samples">Work samples</a>
           <a href="#expertise">Expertise</a>
           <a href="#experience">Experience</a>
-          <a href="#samples">Work samples</a>
           <a href="#credentials">Credentials</a>
           <a href="https://qa.nalarlab.loc.cc/">QA Playground</a>
+          <a href="https://it.nalarlab.loc.cc/">IT Support</a>
           <a class="nav-cta" href="Yanuar_Ramadhan_CV.pdf" download>Download CV</a>
         </nav>
         <details class="mobile-menu">
@@ -465,10 +466,11 @@
             <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
           </summary>
           <nav class="mobile-panel" aria-label="Site menu">
+            <a href="#samples">Work samples</a>
             <a href="#expertise">Expertise</a>
             <a href="#experience">Experience</a>
-            <a href="#samples">Work samples</a>
             <a href="https://qa.nalarlab.loc.cc/">QA Playground <span class="ext" aria-hidden="true">&#8599;</span></a>
+            <a href="https://it.nalarlab.loc.cc/">IT Support <span class="ext" aria-hidden="true">&#8599;</span></a>
             <a href="#credentials">Credentials</a>
             <a class="mobile-cta" href="Yanuar_Ramadhan_CV.pdf" download>Download CV</a>
           </nav>
@@ -559,6 +561,69 @@
           </div>
         </div>
       </div>
+
+      <!-- Work samples -->
+      <section class="block" id="samples">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Work samples</p>
+            <h2>How the judgement looks on paper</h2>
+            <p>Four sample artefacts that show the method behind the labels.</p>
+          </div>
+          <article class="live-demo">
+            <div>
+              <p class="live-tag">Interactive · qa.nalarlab.loc.cc</p>
+              <h3>Live demo — Rubric Scorer</h3>
+              <p>Try the interactive AI evaluation playground: score synthetic AI responses against a weighted rubric, write a justification, then compare with a reference assessment.</p>
+            </div>
+            <a class="btn btn-amber" href="https://qa.nalarlab.loc.cc/">
+              Open qa.nalarlab.loc.cc
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+          <article class="live-demo">
+            <div>
+              <p class="live-tag">Interactive · it.nalarlab.loc.cc</p>
+              <h3>Live demo — IT Support Simulator</h3>
+              <p>Three hands-on helpdesk demos: classify synthetic tickets by priority, category, and first action in Ticket Triage; pick the safe diagnostic steps in the PC Troubleshooting Checklist; and search a 15-article knowledge base of common fixes with escalation guidance.</p>
+            </div>
+            <a class="btn btn-amber" href="https://it.nalarlab.loc.cc/">
+              Open it.nalarlab.loc.cc
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+          <div class="samples-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
+            <p><strong>Synthetic samples.</strong> <span>Every sample below was created for this portfolio to demonstrate method. None of it is client data, and no confidential project material is shown.</span></p>
+          </div>
+          <div class="sample-grid">
+            <article class="sample">
+              <span class="tag">Safety · Rubric</span>
+              <h3>LLM response evaluation with rubric</h3>
+              <p>A worked safety review of a synthetic multi-turn conversation: control level and harm scored separately, each with a short justification referencing the policy line that applies.</p>
+              <p class="shows"><strong>Shows:</strong> dimension-by-dimension scoring and defensible written reasoning.</p>
+            </article>
+            <article class="sample">
+              <span class="tag">Speech · Indonesian TTS</span>
+              <h3>Indonesian TTS rating</h3>
+              <p>A reference-based rating sheet for synthetic Indonesian speech samples, scored on naturalness, pronunciation, transcript fidelity, and voice similarity.</p>
+              <p class="shows"><strong>Shows:</strong> native-speaker listening judgement, broken into auditable criteria.</p>
+            </article>
+            <article class="sample">
+              <span class="tag">Audio · QA</span>
+              <h3>Transcript-vs-audio QA checklist</h3>
+              <p>A structured checklist for verifying a transcript against its audio: wording, speaker turns, numbers, and unclear passages flagged rather than guessed.</p>
+              <p class="shows"><strong>Shows:</strong> systematic quality checking that catches small errors before they ship.</p>
+            </article>
+            <article class="sample">
+              <span class="tag">Support · Case log</span>
+              <h3>PC troubleshooting case log</h3>
+              <p>An anonymised-style log of synthetic PC support cases: symptom, checks performed, root cause, and the fix explained in customer-friendly language.</p>
+              <p class="shows"><strong>Shows:</strong> methodical diagnosis and clear written communication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <!-- Expertise -->
       <section class="block" id="expertise">
@@ -656,58 +721,6 @@
               <p>Customer-facing technical support in a computer retail environment — diagnosing problems, explaining fixes in plain language, and following issues through to resolution.</p>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <!-- Work samples -->
-      <section class="block" id="samples">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">Work samples</p>
-            <h2>How the judgement looks on paper</h2>
-            <p>Four sample artefacts that show the method behind the labels.</p>
-          </div>
-          <article class="live-demo">
-            <div>
-              <p class="live-tag">Interactive · qa.nalarlab.loc.cc</p>
-              <h3>Live demo — Rubric Scorer</h3>
-              <p>Try the interactive AI evaluation playground: score synthetic AI responses against a weighted rubric, write a justification, then compare with a reference assessment.</p>
-            </div>
-            <a class="btn btn-amber" href="https://qa.nalarlab.loc.cc/">
-              Open qa.nalarlab.loc.cc
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-          </article>
-          <div class="samples-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
-            <p><strong>Synthetic samples.</strong> <span>Every sample below was created for this portfolio to demonstrate method. None of it is client data, and no confidential project material is shown.</span></p>
-          </div>
-          <div class="sample-grid">
-            <article class="sample">
-              <span class="tag">Safety · Rubric</span>
-              <h3>LLM response evaluation with rubric</h3>
-              <p>A worked safety review of a synthetic multi-turn conversation: control level and harm scored separately, each with a short justification referencing the policy line that applies.</p>
-              <p class="shows"><strong>Shows:</strong> dimension-by-dimension scoring and defensible written reasoning.</p>
-            </article>
-            <article class="sample">
-              <span class="tag">Speech · Indonesian TTS</span>
-              <h3>Indonesian TTS rating</h3>
-              <p>A reference-based rating sheet for synthetic Indonesian speech samples, scored on naturalness, pronunciation, transcript fidelity, and voice similarity.</p>
-              <p class="shows"><strong>Shows:</strong> native-speaker listening judgement, broken into auditable criteria.</p>
-            </article>
-            <article class="sample">
-              <span class="tag">Audio · QA</span>
-              <h3>Transcript-vs-audio QA checklist</h3>
-              <p>A structured checklist for verifying a transcript against its audio: wording, speaker turns, numbers, and unclear passages flagged rather than guessed.</p>
-              <p class="shows"><strong>Shows:</strong> systematic quality checking that catches small errors before they ship.</p>
-            </article>
-            <article class="sample">
-              <span class="tag">Support · Case log</span>
-              <h3>PC troubleshooting case log</h3>
-              <p>An anonymised-style log of synthetic PC support cases: symptom, checks performed, root cause, and the fix explained in customer-friendly language.</p>
-              <p class="shows"><strong>Shows:</strong> methodical diagnosis and clear written communication.</p>
-            </article>
-          </div>
         </div>
       </section>
 

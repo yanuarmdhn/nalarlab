@@ -9,7 +9,7 @@ Live at https://nalarlab.loc.cc
 - `index.html` — the whole site in one file (HTML, CSS, no build step)
 - `_headers` — security headers (CSP, Permissions-Policy) for Cloudflare Pages
 - `Yanuar_Ramadhan_CV.pdf` — downloadable CV
-- `qa/` — nalarqa, the AI Evaluation & QA Playground, live at https://qa.nalarlab.loc.cc
+- `qa/` — nalarqa, the AI Evaluation & QA Playground, live at https://qa.nalarlab.loc.cc and it.nalarlab.loc.cc (IT Support Simulator)
   - `qa/index.html` — interactive Rubric Scorer demo (five synthetic sample tasks, weighted criteria, justification required)
   - `qa/_headers` — security headers for the qa site
 

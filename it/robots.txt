@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://it.nalarlab.loc.cc/sitemap.xml

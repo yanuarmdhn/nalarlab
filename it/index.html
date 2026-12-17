@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <meta name="description" content="nalar IT Support — IT Support Simulator. Ticket triage, PC troubleshooting, and a searchable knowledge base. A learning project by Yanuar Ramadhan." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://it.nalarlab.loc.cc/" />
@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("nalarlab-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <style>
   *{box-sizing:border-box}
   :root{--bg:#14181d;--panel:#1b2129;--panel-2:#1e2631;--panel-3:#232e3b;--line:#2a3442;--line-strong:#3a4759;--text:#eef2f7;--muted:#bccddd;--faint:#9fb4ca;--blue:#3b82f6;--blue-bright:#60a5fa;--blue-soft:rgba(59,130,246,.14);--green:#34d399;--green-soft:rgba(52,211,153,.12);--amber-soft:rgba(251,191,36,.12)}
@@ -214,8 +215,53 @@
   .next-demo:hover{background:var(--blue-soft);color:#bfdbfe}
   .kb-footer{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .kb-footer .kb-done-note{font-size:14.5px;color:var(--muted);margin:0}
-  @media (max-width:720px){.demo-nav{grid-template-columns:repeat(3,1fr);gap:8px}.demo-nav a{padding:12px 10px}.demo-nav .nav-sub,.demo-nav .nav-live{display:none}.demo-nav .nav-title{font-size:13.5px}.demo-nav .nav-num{margin-bottom:4px}.sticky-nav{gap:4px;padding:6px;top:8px}.sticky-nav a{padding:8px 7px;font-size:12.5px;flex:1 1 auto}.sticky-nav .sn-full{display:none}.sticky-nav .sn-short{display:inline}.sticky-nav{flex-wrap:wrap}.sticky-nav .sn-progress{order:10;flex:1 1 100%;text-align:center;padding:1px 0 2px;font-size:12px}.sticky-nav .sn-top{width:40px;flex:0 0 40px}.choices.priority{grid-template-columns:repeat(2,1fr)}.choices.category{grid-template-columns:repeat(2,1fr)}.meta{grid-template-columns:1fr 1fr}.meta-item:last-child{grid-column:1/-1}}
+  @media (max-width:720px){.demo-nav{grid-template-columns:repeat(3,1fr);gap:8px}.demo-nav a{padding:12px 10px}.demo-nav .nav-sub,.demo-nav .nav-live{display:none}.demo-nav .nav-title{font-size:13.5px}.demo-nav .nav-num{margin-bottom:4px}.sticky-nav{gap:4px;padding:6px;top:8px}.sticky-nav a{padding:8px 7px;font-size:12.5px;flex:1 1 auto}.sticky-nav .sn-full{display:none}.sticky-nav .sn-short{display:inline}.sticky-nav{flex-wrap:wrap}.sticky-nav .sn-progress{order:10;flex:1 1 auto;text-align:right;padding:1px 4px 2px;font-size:12px}.sticky-nav .sn-top{width:40px;flex:0 0 40px}.choices.priority{grid-template-columns:repeat(2,1fr)}.choices.category{grid-template-columns:repeat(2,1fr)}.meta{grid-template-columns:1fr 1fr}.meta-item:last-child{grid-column:1/-1}}
   @media (max-width:560px){.wrap{padding:10px 14px 44px}.hero{padding-top:18px}h1{font-size:38px}.subtitle{font-size:20px}.lede{font-size:15.5px;line-height:1.55}.demo{margin-top:32px;scroll-margin-top:80px}.next-row .next-btn,.next-row .next-demo{flex:1;justify-content:center;text-align:center}.ticket-body,.classify,.kb-body{padding:18px 16px}.kb-article summary{flex-wrap:wrap;padding:14px 16px}.kb-article .kb-main{flex:1 1 calc(100% - 42px)}.kb-article .kb-cat{margin-left:0}.kb-detail{padding:4px 16px 16px}.console-bar{padding:14px 16px}.nav-btns{width:100%}.nav-btn{flex:1;padding:10px 8px}.choices.category{grid-template-columns:1fr}.ref-row{grid-template-columns:1fr auto}.ref-row .rlabel{grid-column:1/-1;padding-top:0}.reveal-btn{width:100%}.progress-box{width:100%}.progress-text{text-align:left}.foot{flex-direction:column;align-items:stretch}.back{justify-content:center}.foot .note{text-align:center}}
+
+  /* Light theme: white, black text, blue accents (dark theme above unchanged) */
+  [data-theme="light"]{--bg:#ffffff;--panel:#ffffff;--panel-2:#f8fafc;--panel-3:#e8eef5;--line:#d9e2ec;--line-strong:#8fa3b8;--text:#0b1220;--muted:#334155;--faint:#475569;--blue:#2563eb;--blue-bright:#1d4ed8;--blue-soft:rgba(37,99,235,.10);--green:#047857;--green-soft:rgba(4,120,87,.09);--amber-soft:rgba(180,83,9,.10)}
+  [data-theme="light"] body{background:radial-gradient(720px 420px at 85% -10%,rgba(37,99,235,.08),transparent 60%),radial-gradient(560px 380px at -10% 110%,rgba(37,99,235,.05),transparent 60%),var(--bg)}
+  [data-theme="light"] .console{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  [data-theme="light"] .pill,[data-theme="light"] .synthetic,[data-theme="light"] .kb-article .kb-cat{color:#1d4ed8;border-color:rgba(37,99,235,.45)}
+  [data-theme="light"] .subtitle{color:#1e293b}
+  [data-theme="light"] .demo-nav a{box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  [data-theme="light"] .demo-nav .nav-live{color:#065f46;border-color:rgba(4,120,87,.5)}
+  [data-theme="light"] .message{background:#f8fafc;color:#1e293b}
+  [data-theme="light"] .classify{background:#fbfcfe}
+  [data-theme="light"] .choice[aria-checked="true"]{color:var(--text)}
+  [data-theme="light"] .choice[aria-checked="true"] .prio-code{color:#1d4ed8}
+  [data-theme="light"] .choice[aria-checked="true"] small{color:#334155}
+  [data-theme="light"] .reveal-btn:hover:not(:disabled),[data-theme="light"] .next-btn:hover,[data-theme="light"] .back:hover,[data-theme="light"] .kb-clear:hover{background:#1d4ed8}
+  [data-theme="light"] .reference{border-color:rgba(4,120,87,.45)}
+  [data-theme="light"] .score{background:#ecfdf5;border-color:rgba(4,120,87,.5);color:#065f46}
+  [data-theme="light"] .ref-row,[data-theme="light"] .seq li{background:#ffffff}
+  [data-theme="light"] .verdict.match{color:#065f46;border-color:rgba(4,120,87,.55);background:#ecfdf5}
+  [data-theme="light"] .verdict.miss{color:#92400e;border-color:rgba(180,83,9,.55);background:#fffbeb}
+  [data-theme="light"] .why p{color:#1e293b}
+  [data-theme="light"] .escalation{border-top-color:rgba(4,120,87,.4)}
+  [data-theme="light"] .step-option.is-correct{border-color:rgba(4,120,87,.6)}
+  [data-theme="light"] .step-option.is-correct .step-feedback{color:#065f46}
+  [data-theme="light"] .step-option.is-wrong{border-color:rgba(185,28,28,.55);background:rgba(185,28,28,.06)}
+  [data-theme="light"] .step-option.is-wrong .step-feedback{color:#b91c1c}
+  [data-theme="light"] .step-option.is-missed{border-color:rgba(180,83,9,.6)}
+  [data-theme="light"] .step-option.is-missed .step-feedback{color:#92400e}
+  [data-theme="light"] .seq li::before,[data-theme="light"] .kb-detail ol li::before{color:#1d4ed8;border-color:rgba(37,99,235,.45)}
+  [data-theme="light"] .kb-search input{background:#ffffff}
+  [data-theme="light"] .kb-article summary:hover{background:rgba(37,99,235,.05)}
+  [data-theme="light"] .kb-detail ol li{color:#1e293b}
+  [data-theme="light"] .kb-escalate{background:#fffbeb;border-color:rgba(180,83,9,.45);color:#78350f}
+  [data-theme="light"] .kb-escalate b{color:#92400e}
+  [data-theme="light"] .kb-read-more,[data-theme="light"] .next-demo{color:#1d4ed8}
+  [data-theme="light"] .kb-read-more:hover,[data-theme="light"] .next-demo:hover{color:#1e40af}
+  [data-theme="light"] .sticky-nav{background:rgba(255,255,255,.94);box-shadow:0 10px 28px rgba(15,23,42,.12)}
+  [data-theme="light"] .sticky-nav .sn-check{color:#047857}
+  [data-theme="light"] .sticky-nav a.active .sn-check{color:#d1fae5}
+  [data-theme="light"] .sticky-nav .sn-progress b{color:#047857}
+  [data-theme="light"] :focus-visible{outline-color:#1d4ed8}
+  .theme-toggle{flex:0 0 auto;width:44px;min-height:44px;padding:9px 0;font-size:18px;line-height:1;color:var(--text)!important;border:1px solid var(--line-strong)!important;border-radius:9px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .theme-toggle:hover{background:var(--blue-soft)}
+  .theme-toggle:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+  [data-theme="light"] .theme-toggle:focus-visible{outline-color:#1d4ed8}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -227,6 +273,7 @@
     <a href="#demo-03" data-nav="demo-03"><span class="sn-num">03</span><span class="sn-full">Knowledge base</span><span class="sn-short">KB</span><span class="sn-check" aria-hidden="true">✓</span></a>
     <span class="sn-progress" id="demoProgress" aria-live="polite"><b>0 of 3</b> demos completed</span>
     <a href="https://nalarlab.loc.cc/"><span class="sn-full">Portfolio</span><span class="sn-short">Portfolio</span><span aria-hidden="true">↗</span></a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">☀</span></button>
     <button type="button" class="sn-top" id="backToTop" aria-label="Back to top">↑</button>
   </nav>
 
@@ -1315,6 +1362,26 @@
   if (topBtn) topBtn.addEventListener("click", function () {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById("themeToggle"),icon=document.getElementById("themeIcon");
+  if(!btn)return;
+  function apply(t,persist){
+    document.documentElement.setAttribute("data-theme",t);
+    document.documentElement.style.colorScheme=t;
+    var light=t==="light";
+    btn.setAttribute("aria-pressed",light?"true":"false");
+    btn.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
+    if(icon)icon.textContent=light?"☾":"☀";
+    if(persist){try{localStorage.setItem("nalarlab-theme",t);}catch(e){}}
+  }
+  apply(document.documentElement.getAttribute("data-theme")==="light"?"light":"dark",false);
+  btn.addEventListener("click",function(){
+    apply(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light",true);
   });
 })();
 </script>

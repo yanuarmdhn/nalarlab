@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<title>Template — nalarlab</title>
+<meta name="description" content="Kumpulan template website siap pakai hasil karya Yanuar Ramadhan: e-commerce, company website, landing page, dan dashboard." />
+<link rel="canonical" href="https://templates.nalarlab.loc.cc/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Template — nalarlab" />
+<meta property="og:description" content="Kumpulan template website siap pakai hasil karya Yanuar Ramadhan: e-commerce, company website, landing page, dan dashboard." />
+<meta property="og:url" content="https://templates.nalarlab.loc.cc/" />
+<meta property="og:image" content="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#ffffff; --surface:#fafafa; --card:#ffffff; --text:#111214; --muted:#5b5f66;
+    --border:#e6e7ea; --accent:#0b5fff; --accent-text:#ffffff; --chip:#f2f3f5;
+    --shadow:0 1px 2px rgba(16,18,20,.05),0 12px 32px -16px rgba(16,18,20,.16);
+    --bar:#f4f5f7;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#16181d; --surface:#1b1e24; --card:#1e2128; --text:#f2f3f5; --muted:#a7adb8;
+      --border:#2c303a; --accent:#4da3ff; --accent-text:#0b1220; --chip:#262a33;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -16px rgba(0,0,0,.6);
+      --bar:#23262f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#16181d; --surface:#1b1e24; --card:#1e2128; --text:#f2f3f5; --muted:#a7adb8;
+    --border:#2c303a; --accent:#4da3ff; --accent-text:#0b1220; --chip:#262a33;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -16px rgba(0,0,0,.6);
+    --bar:#23262f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;gap:20px;min-height:60px}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  .logo span{color:var(--accent)}
+  nav.main{margin-left:auto;display:flex;align-items:center;gap:4px}
+  nav.main a{text-decoration:none;font-size:.92rem;font-weight:550;color:var(--muted);padding:9px 12px;border-radius:8px;white-space:nowrap}
+  nav.main a:hover{color:var(--text);background:var(--chip)}
+  nav.main a.active{color:var(--text);background:var(--chip)}
+  .theme-btn{margin-left:8px;width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--border);background:var(--card);border-radius:10px}
+  .theme-btn svg{width:17px;height:17px}
+  .icon-moon{display:none}
+  :root[data-theme="dark"] .icon-sun{display:none}
+  :root[data-theme="dark"] .icon-moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-sun{display:none}
+    :root:not([data-theme="light"]) .icon-moon{display:block}
+  }
+
+  /* Hero */
+  .hero{padding:56px 0 8px}
+  .hero h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+  .hero p.lead{font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--muted);max-width:680px;margin:0}
+  .hero p.lead strong{color:var(--text);font-weight:650}
+  .stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:30px 0 6px;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .stat b{display:block;font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* Filter */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:600;min-height:38px}
+  .chip:hover{border-color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .count{margin-left:auto;font-size:.88rem;color:var(--muted)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:8px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0}
+  .card[hidden]{display:none}
+  .card.featured{grid-column:1/-1;flex-direction:row}
+  .card.solo{grid-column:1/-1;max-width:780px;margin:0 auto;width:100%}
+  .shot{position:relative;border:0;padding:0;background:var(--surface);display:block;text-align:left;width:100%;min-width:0;flex:0 0 auto}
+  .card.featured .shot{flex:1.55 1 0;min-width:0}
+  .browser-bar{display:flex;align-items:center;gap:6px;background:var(--bar);border-bottom:1px solid var(--border);padding:9px 14px}
+  .browser-bar i{width:9px;height:9px;border-radius:50%;background:var(--border);border:1px solid color-mix(in srgb,var(--muted) 35%,transparent)}
+  .browser-bar .url{margin-left:8px;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .card.featured .shot img{height:calc(100% - 37px);aspect-ratio:auto;min-height:320px}
+  .badge{position:absolute;top:48px;left:14px;background:var(--accent);color:var(--accent-text);font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px}
+  .zoom{position:absolute;right:14px;bottom:14px;background:rgba(17,18,20,.78);color:#fff;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+  .zoom svg{width:13px;height:13px}
+  .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;min-width:0}
+  .card.featured .body{flex:1 1 0;justify-content:center;padding:32px}
+  .cat{font-size:.8rem;font-weight:700;color:var(--accent);margin:0 0 6px}
+  .body h2{font-size:1.28rem;letter-spacing:-.02em;line-height:1.25;margin:0 0 8px}
+  .card.featured .body h2{font-size:1.7rem}
+  .desc{color:var(--muted);font-size:.95rem;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+  .tags li{font-size:.78rem;font-weight:600;background:var(--chip);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:650;font-size:.92rem;border-radius:11px;padding:11px 18px;min-height:44px;border:1px solid transparent}
+  .btn svg{width:15px;height:15px;flex:0 0 auto}
+  .btn.primary{background:var(--text);color:var(--bg)}
+  .btn.primary:hover{background:var(--accent);color:var(--accent-text)}
+  .btn.ghost{border-color:var(--border);background:var(--card)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .btn.text-link{padding:11px 6px;color:var(--accent)}
+
+  /* CTA + footer */
+  .cta{margin:44px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .cta h2{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.02em}
+  .cta p{margin:0;color:var(--muted);max-width:560px}
+  .cta .btn{margin-left:auto}
+  footer{margin-top:56px;border-top:1px solid var(--border);padding:34px 0 42px}
+  .foot{display:flex;flex-wrap:wrap;gap:26px 48px}
+  .foot .brand{max-width:300px}
+  .foot .brand p{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+  .foot h3{font-size:.88rem;margin:0 0 12px}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot ul a{color:var(--muted);text-decoration:none;font-size:.92rem;display:inline-block;padding:5px 0}
+  .foot ul a:hover{color:var(--text)}
+  .copy{margin-top:30px;color:var(--muted);font-size:.85rem}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;z-index:80;display:none;background:rgba(10,11,14,.82);backdrop-filter:blur(4px);padding:20px}
+  .lightbox.open{display:flex;flex-direction:column}
+  .lb-head{max-width:1060px;width:100%;margin:0 auto;display:flex;align-items:center;gap:14px;color:#fff;padding:4px 2px 14px;flex-wrap:wrap}
+  .lb-head h2{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+  .lb-views{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .lb-views button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;min-height:36px}
+  .lb-views button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
+  .lb-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .lb-close svg{width:16px;height:16px}
+  .lb-stage{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;max-width:1060px;width:100%;margin:0 auto}
+  .lb-stage img{max-width:100%;height:auto;border-radius:12px;background:#fff}
+  .lb-stage img.mobile{max-width:min(400px,100%)}
+  .lb-actions{max-width:1060px;width:100%;margin:14px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .lb-actions .btn.primary{background:#fff;color:#111}
+  .lb-actions .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card.featured{flex-direction:column}
+    .card.featured .shot img{aspect-ratio:16/10;min-height:0;height:auto}
+    .card.featured .body{padding:22px}
+    .card:last-child{grid-column:1/-1;max-width:560px;margin:0 auto;width:100%}
+    .grid.filtered .card:last-child{grid-column:auto;max-width:none;margin:0}
+    .grid.filtered .card.solo{grid-column:1/-1;max-width:640px;margin:0 auto}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .header-in{gap:6px 10px;min-height:56px;flex-wrap:wrap;padding-top:8px}
+    .theme-btn{margin-left:auto}
+    nav.main{order:3;width:100%;margin:0 0 8px;gap:2px}
+    nav.main a{padding:8px 10px;font-size:.88rem}
+    .hero{padding:38px 0 4px}
+    .stats{gap:14px 28px}
+    .grid{grid-template-columns:1fr}
+    .card:last-child{max-width:none}
+    .count{margin-left:0;width:100%}
+    .cta{padding:24px 20px}
+    .cta .btn{margin-left:0}
+    .lightbox{padding:14px}
+    .lb-views{margin-left:0;order:3;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="https://nalarlab.loc.cc/">nalar<span>lab</span></a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="https://nalarlab.loc.cc/" class="hide-sm">Beranda</a>
+      <a href="https://nalarlab.loc.cc/#work-samples">Work Samples</a>
+      <a href="#" class="active" aria-current="page">Template</a>
+      <a href="https://nalarlab.loc.cc/#kontak" class="hide-sm">Kontak</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Template</h1>
+    <p class="lead">Kumpulan template website siap pakai hasil karya <strong>Yanuar Ramadhan</strong> — dari toko online lengkap sisi pembeli dan penjual, sampai dashboard dan halaman kampanye. Setiap template bisa dibuka live demo-nya dan dilihat kode sumbernya di GitHub.</p>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>Template</span></div>
+      <div class="stat"><b>4</b><span>Kategori</span></div>
+      <div class="stat"><b>Desktop &amp; Mobile</b><span>Responsif penuh</span></div>
+      <div class="stat"><b>Live Demo</b><span>+ kode di GitHub</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filter kategori template">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="chip" type="button" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
+      <button class="chip" type="button" data-filter="corporate" aria-pressed="false">Corporate</button>
+      <button class="chip" type="button" data-filter="landing" aria-pressed="false">Landing Page</button>
+      <button class="chip" type="button" data-filter="dashboard" aria-pressed="false">Dashboard</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">Menampilkan 4 template</p>
+  </div>
+
+  <section class="grid" id="grid" aria-label="Daftar template">
+
+    <!-- Kala Living -->
+    <article class="card featured" data-cat="ecommerce">
+      <button class="shot" type="button" data-lightbox="kala" aria-label="Lihat screenshot Kala Living lebih besar">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/kala-living-e-commerce-template</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" alt="Screenshot desktop template e-commerce Kala Living" width="1440" height="900" fetchpriority="high" />
+        <span class="badge">Terbaru · Paling Lengkap</span>
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Perbesar</span>
+      </button>
+      <div class="body">
+        <p class="cat">E-Commerce</p>
+        <h2>Kala Living — E-Commerce Template</h2>
+        <p class="desc">Toko artisan home goods lengkap sisi pembeli dan penjual: katalog 42 produk dengan halaman detail, checkout alamat berjenjang sampai kelurahan dan kode pos, pilihan kurir termasuk ojek online Jabodetabek, voucher, lacak pesanan, ulasan pembeli, dan Seller Centre untuk mengelola produk, pesanan, dan transaksi.</p>
+        <ul class="tags"><li>Katalog 42 Produk</li><li>Checkout Berjenjang</li><li>Kurir + Ojek Online</li><li>Voucher</li><li>Ulasan</li><li>Seller Centre</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/kala-living-e-commerce-template/" target="_blank" rel="noopener">Lihat Demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/kala-living-e-commerce-template" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Novara Company -->
+    <article class="card" data-cat="corporate">
+      <button class="shot" type="button" data-lightbox="company" aria-label="Lihat screenshot Novara Learning Company Website lebih besar">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/novara-learning-template</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/novara-learning-template/main/screenshots/preview-desktop.png" alt="Screenshot desktop template company website Novara Learning" width="1440" height="900" loading="lazy" />
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Perbesar</span>
+      </button>
+      <div class="body">
+        <p class="cat">Corporate</p>
+        <h2>Novara Learning — Company Website</h2>
+        <p class="desc">Website perusahaan corporate learning dengan carousel hero, katalog produk dan program pelatihan, testimoni, serta informasi kantor.</p>
+        <ul class="tags"><li>Carousel</li><li>Produk &amp; Program</li><li>Testimoni</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/novara-learning-template/" target="_blank" rel="noopener">Lihat Demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/novara-learning-template" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Novara Landing -->
+    <article class="card" data-cat="landing">
+      <button class="shot" type="button" data-lightbox="landing" aria-label="Lihat screenshot Novara Learning Landing Page lebih besar">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/novara-learning-landing-page</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/novara-learning-landing-page/main/screenshots/preview-desktop.png" alt="Screenshot desktop template landing page Novara Learning" width="1440" height="900" loading="lazy" />
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Perbesar</span>
+      </button>
+      <div class="body">
+        <p class="cat">Landing Page</p>
+        <h2>Novara Learning — Landing Page</h2>
+        <p class="desc">Halaman kampanye satu tujuan — jadwalkan konsultasi gratis — lengkap dengan paket program, FAQ, dan form lead.</p>
+        <ul class="tags"><li>Satu CTA</li><li>Paket Program</li><li>FAQ</li><li>Form Lead</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/novara-learning-landing-page/" target="_blank" rel="noopener">Lihat Demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/novara-learning-landing-page" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Novara Dashboard -->
+    <article class="card" data-cat="dashboard">
+      <button class="shot" type="button" data-lightbox="dashboard" aria-label="Lihat screenshot Novara Learning Dashboard lebih besar">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/novara-learning-dashboard</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/novara-learning-dashboard/main/screenshots/dashboard-desktop.png" alt="Screenshot desktop template dashboard LMS Novara Learning" width="1440" height="900" loading="lazy" />
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Perbesar</span>
+      </button>
+      <div class="body">
+        <p class="cat">Dashboard</p>
+        <h2>Novara Learning — Dashboard &amp; Login</h2>
+        <p class="desc">Dashboard LMS dengan grafik bar, line, dan donut, tabel program pelatihan, serta halaman login split-screen untuk HR dan Employee.</p>
+        <ul class="tags"><li>Grafik Bar / Line / Donut</li><li>Tabel Program</li><li>Login HR &amp; Employee</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/novara-learning-dashboard/" target="_blank" rel="noopener">Lihat Demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/novara-learning-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="btn text-link" href="https://yanuarmdhn.github.io/novara-learning-dashboard/login.html" target="_blank" rel="noopener">Lihat Login</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Butuh template seperti ini untuk bisnis atau tim kamu?</h2>
+      <p>Setiap template di atas bisa disesuaikan — warna, konten, dan fiturnya. Hubungi saya melalui LinkedIn untuk membicarakan kebutuhanmu.</p>
+    </div>
+    <a class="btn primary" href="https://nalarlab.loc.cc/#kontak">Hubungi via LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <a class="logo" href="https://nalarlab.loc.cc/">nalar<span>lab</span></a>
+        <p>Portofolio Yanuar Ramadhan — AI evaluation, QA, IT support, dan template website.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="https://nalarlab.loc.cc/">Beranda</a></li>
+          <li><a href="https://nalarlab.loc.cc/#work-samples">Work Samples</a></li>
+          <li><a href="#" aria-current="page">Template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Playground</h3>
+        <ul>
+          <li><a href="https://qa.nalarlab.loc.cc/" target="_blank" rel="noopener">AI Evaluation &amp; QA Playground</a></li>
+          <li><a href="https://it.nalarlab.loc.cc/" target="_blank" rel="noopener">IT Support Simulator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li><a href="https://nalarlab.loc.cc/#kontak">Hubungi melalui LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 nalarlab · Yanuar Ramadhan</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-head">
+    <h2 id="lbTitle">Screenshot</h2>
+    <div class="lb-views" id="lbViews" role="group" aria-label="Pilih tampilan screenshot"></div>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage"><img id="lbImg" src="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" alt="Screenshot template" /></div>
+  <div class="lb-actions">
+    <a class="btn primary" id="lbDemo" href="#" target="_blank" rel="noopener">Lihat Demo</a>
+    <a class="btn ghost" id="lbRepo" href="#" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Theme toggle (in-memory; default follows system) */
+  var root=document.documentElement;
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var current=root.getAttribute("data-theme");
+    if(!current){
+      current=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+    }
+    root.setAttribute("data-theme",current==="dark"?"light":"dark");
+  });
+
+  /* Filter */
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  var grid=document.getElementById("grid");
+  var count=document.getElementById("count");
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      var f=chip.getAttribute("data-filter");
+      var visible=[];
+      cards.forEach(function(card){
+        var show=(f==="all"||card.getAttribute("data-cat")===f);
+        card.hidden=!show;
+        card.classList.remove("solo");
+        if(show)visible.push(card);
+      });
+      grid.classList.toggle("filtered",f!=="all");
+      if(visible.length===1&&!visible[0].classList.contains("featured")){
+        visible[0].classList.add("solo");
+      }
+      count.textContent="Menampilkan "+visible.length+" template";
+    });
+  });
+
+  /* Lightbox */
+  var DATA={
+    kala:{title:"Kala Living — E-Commerce Template",
+      demo:"https://yanuarmdhn.github.io/kala-living-e-commerce-template/",
+      repo:"https://github.com/yanuarmdhn/kala-living-e-commerce-template",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png",alt:"Screenshot desktop Kala Living"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-mobile.png",alt:"Screenshot mobile Kala Living",mobile:true},
+        {label:"Seller Centre",src:"https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/seller-desktop.png",alt:"Screenshot Seller Centre Kala Living"},
+        {label:"Katalog Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/catalog-mobile.png",alt:"Screenshot katalog mobile Kala Living",mobile:true}
+      ]},
+    company:{title:"Novara Learning — Company Website",
+      demo:"https://yanuarmdhn.github.io/novara-learning-template/",
+      repo:"https://github.com/yanuarmdhn/novara-learning-template",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-template/main/screenshots/preview-desktop.png",alt:"Screenshot desktop Novara Learning Company Website"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-template/main/screenshots/preview-mobile.png",alt:"Screenshot mobile Novara Learning Company Website",mobile:true}
+      ]},
+    landing:{title:"Novara Learning — Landing Page",
+      demo:"https://yanuarmdhn.github.io/novara-learning-landing-page/",
+      repo:"https://github.com/yanuarmdhn/novara-learning-landing-page",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-landing-page/main/screenshots/preview-desktop.png",alt:"Screenshot desktop Novara Learning Landing Page"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-landing-page/main/screenshots/preview-mobile.png",alt:"Screenshot mobile Novara Learning Landing Page",mobile:true}
+      ]},
+    dashboard:{title:"Novara Learning — Dashboard & Login",
+      demo:"https://yanuarmdhn.github.io/novara-learning-dashboard/",
+      repo:"https://github.com/yanuarmdhn/novara-learning-dashboard",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-dashboard/main/screenshots/dashboard-desktop.png",alt:"Screenshot desktop Novara Learning Dashboard"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/novara-learning-dashboard/main/screenshots/dashboard-mobile.png",alt:"Screenshot mobile Novara Learning Dashboard",mobile:true}
+      ]}
+  };
+  var lb=document.getElementById("lightbox"),
+      lbTitle=document.getElementById("lbTitle"),
+      lbViews=document.getElementById("lbViews"),
+      lbImg=document.getElementById("lbImg"),
+      lbDemo=document.getElementById("lbDemo"),
+      lbRepo=document.getElementById("lbRepo"),
+      lbClose=document.getElementById("lbClose"),
+      lastFocus=null;
+
+  function setView(item,btn){
+    lbImg.src=item.src; lbImg.alt=item.alt;
+    lbImg.classList.toggle("mobile",!!item.mobile);
+    [].slice.call(lbViews.children).forEach(function(b){b.setAttribute("aria-pressed","false");});
+    if(btn)btn.setAttribute("aria-pressed","true");
+  }
+  function openLb(key){
+    var d=DATA[key]; if(!d)return;
+    lastFocus=document.activeElement;
+    lbTitle.textContent=d.title;
+    lbDemo.href=d.demo; lbRepo.href=d.repo;
+    lbViews.innerHTML="";
+    d.views.forEach(function(v,i){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=v.label;
+      b.setAttribute("aria-pressed",i===0?"true":"false");
+      b.addEventListener("click",function(){setView(v,b);});
+      lbViews.appendChild(b);
+    });
+    setView(d.views[0],lbViews.children[0]);
+    lb.classList.add("open");
+    document.body.style.overflow="hidden";
+    lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.querySelectorAll("[data-lightbox]").forEach(function(el){
+    el.addEventListener("click",function(){openLb(el.getAttribute("data-lightbox"));});
+  });
+  lbClose.addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&lb.classList.contains("open"))closeLb();
+  });
+})();
+</script>
+</body>
+</html>

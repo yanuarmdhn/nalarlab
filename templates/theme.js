@@ -90,11 +90,8 @@
     writeCookie(fromStorage);
   }
   if (!initial) {
-    initial =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark";
+    /* Default is clean light; dark is Concept B via the toggle. */
+    initial = "light";
   }
   applyTheme(initial);
 

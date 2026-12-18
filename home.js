@@ -27,5 +27,4 @@
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&chooser.classList.contains('open')){setChooser(false);demosBtn.focus();}
   });
-  });
 })();

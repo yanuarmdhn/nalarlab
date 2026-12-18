@@ -207,8 +207,8 @@
       :root[data-theme="light"] .theme-toggle .label-to-light { display: none; }
       :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
       :root[data-theme="light"] .theme-toggle .label-to-dark { display: inline; }
-      @media (max-width: 1200px) {
-        .nav-links a { padding: 9px 9px; font-size: 0.88rem; }
+      @media (max-width: 1500px) {
+        .nav-links a { padding: 9px 8px; font-size: 0.87rem; }
       }
       @media (max-width: 480px) {
         .nav-right { gap: 8px; }
@@ -451,6 +451,15 @@
       .live-demo p { color: var(--hero-soft); font-size: 1rem; max-width: 62ch; }
       .live-demo .btn { white-space: nowrap; }
 
+
+      .live-demo.highlight { grid-template-columns: 1.05fr 0.95fr; }
+      .live-demo.highlight .btn { margin-top: 20px; }
+      .highlight-shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--demo-border); box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+      .highlight-shot img { display: block; width: 100%; height: auto; }
+      .highlight-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .highlight-meta span { font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--demo-border); color: var(--hero-soft); }
+      @media (max-width: 860px) { .live-demo.highlight { grid-template-columns: 1fr; } }
+
       /* ---------- Credentials ---------- */
       .cred-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: stretch; }
       .cred {
@@ -683,9 +692,27 @@
         <div class="wrap">
           <div class="section-head">
             <p class="kicker">Work samples</p>
-            <h2>How the judgement looks on paper</h2>
-            <p>Four sample artefacts that show the method behind the labels.</p>
+            <h2>Selected work, live and on paper</h2>
+            <p>Interactive demos, website templates, and evaluation samples that show how I work.</p>
           </div>
+
+          <article class="live-demo highlight">
+            <div>
+              <p class="live-tag">New · templates.nalarlab.loc.cc</p>
+              <h3>Website templates, ready to explore</h3>
+              <p>Four complete, responsive templates built end to end — a full e-commerce store with buyer and seller sides, a company website, a landing page, and an LMS dashboard with login. Every template has a live demo and open source code on GitHub.</p>
+              <div class="highlight-meta" aria-label="Template categories">
+                <span>E-Commerce</span><span>Corporate</span><span>Landing Page</span><span>Dashboard</span>
+              </div>
+              <a class="btn btn-amber" href="https://templates.nalarlab.loc.cc/">
+                View templates
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+            <a class="highlight-shot" href="https://templates.nalarlab.loc.cc/" aria-label="Open the template gallery">
+              <img src="templates-preview.jpg" alt="Kala Living e-commerce template preview" loading="lazy" />
+            </a>
+          </article>
           <article class="live-demo">
             <div>
               <p class="live-tag">Interactive · qa.nalarlab.loc.cc</p>

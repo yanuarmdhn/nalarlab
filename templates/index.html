@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Templates — nalarlab</title>
-<meta name="description" content="Ready-to-use website templates by Yanuar Ramadhan: wedding invitation, SaaS, e-commerce, company website, landing page, and dashboard." />
+<meta name="description" content="Ready-to-use website templates by Yanuar Ramadhan: apparel, wedding invitation, SaaS, e-commerce, company website, landing page, and dashboard." />
 <style>
   :root{
     --bg:#ffffff; --surface:#fafafa; --card:#ffffff; --text:#111214; --muted:#5b5f66;
@@ -172,7 +172,7 @@
 <link rel="canonical" href="https://templates.nalarlab.loc.cc/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Templates — nalarlab" />
-<meta property="og:description" content="A collection of ready-to-use website templates by Yanuar Ramadhan: wedding invitation, e-commerce, SaaS, company website, landing page, and dashboard." />
+<meta property="og:description" content="A collection of ready-to-use website templates by Yanuar Ramadhan: apparel, wedding invitation, e-commerce, SaaS, company website, landing page, and dashboard." />
 <meta property="og:url" content="https://templates.nalarlab.loc.cc/" />
 <meta property="og:image" content="https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/preview-desktop.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -201,8 +201,8 @@
     <h1>Templates</h1>
     <p class="lead">Ready-to-use website templates by <strong>Yanuar Ramadhan</strong> — from a SaaS workflow platform and a full online store with buyer and seller sides, to dashboards and campaign pages. Open the live demo for each template and browse its source code on GitHub.</p>
     <div class="stats">
-      <div class="stat"><b>6</b><span>Templates</span></div>
-      <div class="stat"><b>6</b><span>Categories</span></div>
+      <div class="stat"><b>7</b><span>Templates</span></div>
+      <div class="stat"><b>7</b><span>Categories</span></div>
       <div class="stat"><b>Desktop &amp; Mobile</b><span>Fully responsive</span></div>
       <div class="stat"><b>Live Demo</b><span>+ code on GitHub</span></div>
     </div>
@@ -211,6 +211,7 @@
   <div class="toolbar">
     <div class="chips" role="group" aria-label="Filter templates by category">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="apparel" aria-pressed="false">Apparel</button>
       <button class="chip" type="button" data-filter="wedding" aria-pressed="false">Wedding</button>
       <button class="chip" type="button" data-filter="saas" aria-pressed="false">SaaS</button>
       <button class="chip" type="button" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
@@ -218,17 +219,37 @@
       <button class="chip" type="button" data-filter="landing" aria-pressed="false">Landing Page</button>
       <button class="chip" type="button" data-filter="dashboard" aria-pressed="false">Dashboard</button>
     </div>
-    <p class="count" id="count" aria-live="polite">Showing 6 templates</p>
+    <p class="count" id="count" aria-live="polite">Showing 7 templates</p>
   </div>
 
   <section class="grid" id="grid" aria-label="Template list">
+
+    <!-- Kembara Apparel -->
+    <article class="card featured" data-cat="apparel">
+      <button class="shot" type="button" data-lightbox="kembara" aria-label="View a larger screenshot of Kembara apparel template">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/kembara-apparel-template</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/preview-desktop.png" alt="Desktop screenshot of the Kembara apparel template" width="1440" height="900" fetchpriority="high" />
+        <span class="badge">Newest</span>
+        <span class="zoom">Enlarge</span>
+      </button>
+      <div class="body">
+        <p class="cat">Apparel</p>
+        <h2>KEMBARA Supply — Apparel Template</h2>
+        <p class="desc">An Indonesian urban outdoor apparel store with a Year End Sale hero, size and colour stock, cascading address checkout, couriers, VA and QRIS payment, order tracking, reviews, and a Seller Centre with product matrix, vouchers, and PDF shipping labels.</p>
+        <ul class="tags"><li>Size × Colour Stock</li><li>Checkout</li><li>Payment</li><li>Seller Centre</li><li>PDF Label</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/kembara-apparel-template/" target="_blank" rel="noopener">View Demo</a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/kembara-apparel-template" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
 
     <!-- Wedding Invitation -->
     <article class="card featured" data-cat="wedding">
       <button class="shot" type="button" data-lightbox="wedding" aria-label="View a larger screenshot of the wedding invitation template">
         <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/wedding-invitation-template</span></span>
         <img src="https://raw.githubusercontent.com/yanuarmdhn/wedding-invitation-template/main/screenshots/preview-desktop.png" alt="Desktop screenshot of the wedding invitation template" width="1440" height="900" fetchpriority="high" />
-        <span class="badge">Newest</span>
+        
         <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
       </button>
       <div class="body">
@@ -429,6 +450,16 @@
 
   /* Lightbox */
   var DATA={
+    kembara:{title:"KEMBARA Supply — Apparel Template",
+      demo:"https://yanuarmdhn.github.io/kembara-apparel-template/",
+      repo:"https://github.com/yanuarmdhn/kembara-apparel-template",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/preview-desktop.png",alt:"Kembara desktop screenshot"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/preview-mobile.png",alt:"Kembara mobile screenshot",mobile:true},
+        {label:"Catalog",src:"https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/catalog-mobile.png",alt:"Kembara catalog screenshot",mobile:true},
+        {label:"Seller Centre",src:"https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/seller-desktop.png",alt:"Kembara Seller Centre screenshot",mobile:true},
+        {label:"Seller Login",src:"https://raw.githubusercontent.com/yanuarmdhn/kembara-apparel-template/main/screenshots/seller-login.png",alt:"Kembara seller login screenshot",mobile:true}
+      ]},
     wedding:{title:"Nadia & Rizky — Wedding Invitation Template",
       demo:"https://yanuarmdhn.github.io/wedding-invitation-template/",
       repo:"https://github.com/yanuarmdhn/wedding-invitation-template",

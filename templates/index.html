@@ -4,16 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="data:," />
 <title>Templates — nalarlab</title>
-<meta name="description" content="Ready-to-use website templates by Yanuar Ramadhan: e-commerce, company website, landing page, and dashboard." />
-<link rel="canonical" href="https://templates.nalarlab.loc.cc/" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Templates — nalarlab" />
-<meta property="og:description" content="A collection of ready-to-use website templates by Yanuar Ramadhan: e-commerce, company website, landing page, and dashboard." />
-<meta property="og:url" content="https://templates.nalarlab.loc.cc/" />
-<meta property="og:image" content="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="Ready-to-use website templates by Yanuar Ramadhan: SaaS, e-commerce, company website, landing page, and dashboard." />
 <style>
   :root{
     --bg:#ffffff; --surface:#fafafa; --card:#ffffff; --text:#111214; --muted:#5b5f66;
@@ -175,6 +168,14 @@
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href="https://templates.nalarlab.loc.cc/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Templates — nalarlab" />
+<meta property="og:description" content="A collection of ready-to-use website templates by Yanuar Ramadhan: e-commerce, SaaS, company website, landing page, and dashboard." />
+<meta property="og:url" content="https://templates.nalarlab.loc.cc/" />
+<meta property="og:image" content="https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/preview-desktop.png" />
+<meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -197,10 +198,10 @@
 <main class="wrap">
   <section class="hero">
     <h1>Templates</h1>
-    <p class="lead">Ready-to-use website templates by <strong>Yanuar Ramadhan</strong> — from a full online store with buyer and seller sides, to dashboards and campaign pages. Open the live demo for each template and browse its source code on GitHub.</p>
+    <p class="lead">Ready-to-use website templates by <strong>Yanuar Ramadhan</strong> — from a SaaS workflow platform and a full online store with buyer and seller sides, to dashboards and campaign pages. Open the live demo for each template and browse its source code on GitHub.</p>
     <div class="stats">
-      <div class="stat"><b>4</b><span>Templates</span></div>
-      <div class="stat"><b>4</b><span>Categories</span></div>
+      <div class="stat"><b>5</b><span>Templates</span></div>
+      <div class="stat"><b>5</b><span>Categories</span></div>
       <div class="stat"><b>Desktop &amp; Mobile</b><span>Fully responsive</span></div>
       <div class="stat"><b>Live Demo</b><span>+ code on GitHub</span></div>
     </div>
@@ -209,22 +210,43 @@
   <div class="toolbar">
     <div class="chips" role="group" aria-label="Filter templates by category">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="saas" aria-pressed="false">SaaS</button>
       <button class="chip" type="button" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
       <button class="chip" type="button" data-filter="corporate" aria-pressed="false">Corporate</button>
       <button class="chip" type="button" data-filter="landing" aria-pressed="false">Landing Page</button>
       <button class="chip" type="button" data-filter="dashboard" aria-pressed="false">Dashboard</button>
     </div>
-    <p class="count" id="count" aria-live="polite">Showing 4 templates</p>
+    <p class="count" id="count" aria-live="polite">Showing 5 templates</p>
   </div>
 
   <section class="grid" id="grid" aria-label="Template list">
+
+    <!-- Arus SaaS -->
+    <article class="card featured" data-cat="saas">
+      <button class="shot" type="button" data-lightbox="arus" aria-label="View a larger screenshot of Arus">
+        <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/arus-saas-startup-template</span></span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/preview-desktop.png" alt="Desktop screenshot of the Arus SaaS startup template" width="1440" height="900" fetchpriority="high" />
+        <span class="badge">Newest</span>
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
+      </button>
+      <div class="body">
+        <p class="cat">SaaS</p>
+        <h2>Arus — SaaS Startup Template</h2>
+        <p class="desc">An Indonesian SaaS workflow platform with an interactive kanban dashboard, an automation builder, IDR pricing with a monthly/annual toggle, testimonials, an FAQ, and a 14-day trial signup.</p>
+        <ul class="tags"><li>Dashboard</li><li>Automation</li><li>Pricing</li><li>Trial Signup</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://yanuarmdhn.github.io/arus-saas-startup-template/" target="_blank" rel="noopener">View Demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://github.com/yanuarmdhn/arus-saas-startup-template" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
 
     <!-- Kala Living -->
     <article class="card featured" data-cat="ecommerce">
       <button class="shot" type="button" data-lightbox="kala" aria-label="View a larger screenshot of Kala Living">
         <span class="browser-bar"><i></i><i></i><i></i><span class="url">yanuarmdhn.github.io/kala-living-e-commerce-template</span></span>
-        <img src="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" alt="Desktop screenshot of the Kala Living e-commerce template" width="1440" height="900" fetchpriority="high" />
-        <span class="badge">Newest · Most Complete</span>
+        <img src="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" alt="Desktop screenshot of the Kala Living e-commerce template" width="1440" height="900" loading="lazy" />
+        <span class="badge">Most Complete</span>
         <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge</span>
       </button>
       <div class="body">
@@ -348,7 +370,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
-  <div class="lb-stage"><img id="lbImg" src="https://raw.githubusercontent.com/yanuarmdhn/kala-living-e-commerce-template/main/screenshots/preview-desktop.png" alt="Template screenshot" /></div>
+  <div class="lb-stage"><img id="lbImg" src="" alt="Template screenshot" /></div>
   <div class="lb-actions">
     <a class="btn primary" id="lbDemo" href="#" target="_blank" rel="noopener">View Demo</a>
     <a class="btn ghost" id="lbRepo" href="#" target="_blank" rel="noopener">GitHub</a>
@@ -395,6 +417,14 @@
 
   /* Lightbox */
   var DATA={
+    arus:{title:"Arus — SaaS Startup Template",
+      demo:"https://yanuarmdhn.github.io/arus-saas-startup-template/",
+      repo:"https://github.com/yanuarmdhn/arus-saas-startup-template",
+      views:[
+        {label:"Desktop",src:"https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/preview-desktop.png",alt:"Arus desktop screenshot"},
+        {label:"Mobile",src:"https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/preview-mobile.png",alt:"Arus mobile screenshot",mobile:true},
+        {label:"Pricing",src:"https://raw.githubusercontent.com/yanuarmdhn/arus-saas-startup-template/main/screenshots/pricing-mobile.png",alt:"Arus pricing screenshot",mobile:true}
+      ]},
     kala:{title:"Kala Living — E-Commerce Template",
       demo:"https://yanuarmdhn.github.io/kala-living-e-commerce-template/",
       repo:"https://github.com/yanuarmdhn/kala-living-e-commerce-template",

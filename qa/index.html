@@ -35,952 +35,26 @@
         if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#14181d");
       })();
     </script>
-    <meta name="description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, and transcript checker demos on synthetic samples. A learning project by Yanuar Ramadhan." />
+    <meta name="description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, transcript checker, and simulated business record audit demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <link rel="canonical" href="https://qa.nalarlab.loc.cc/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="nalarqa" />
     <meta property="og:title" content="nalarqa — AI Evaluation & QA Playground" />
-    <meta property="og:description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, and transcript checker demos on synthetic samples. A learning project by Yanuar Ramadhan." />
+    <meta property="og:description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, transcript checker, and simulated business record audit demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <meta property="og:url" content="https://qa.nalarlab.loc.cc/" />
     <meta property="og:image" content="https://qa.nalarlab.loc.cc/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="nalarqa — AI Evaluation & QA Playground" />
-    <meta name="twitter:description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, and transcript checker demos on synthetic samples. A learning project by Yanuar Ramadhan." />
+    <meta name="twitter:description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, transcript checker, and simulated business record audit demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <meta name="twitter:image" content="https://qa.nalarlab.loc.cc/og-image.png" />
     <title>nalarqa — AI Evaluation &amp; QA Playground</title>
-    <style>
-      * { box-sizing: border-box; }
-      :root {
-        --bg: #14181d;
-        --panel: #1b2129;
-        --panel-2: #202833;
-        --panel-3: #171d25;
-        --line: #2b3542;
-        --line-soft: #232c37;
-        --text: #eef2f7;
-        --muted: #a7b3c2;
-        --faint: #8494a7;
-        --blue: #3b82f6;
-        --blue-bright: #6aa6ff;
-        --blue-dim: rgba(59, 130, 246, .14);
-        --green: #3ecf8e;
-        --amber: #f5b84c;
-        --red: #f27d72;
-      }
-      html { scroll-behavior: smooth; overflow-x: clip; }
-      body { overflow-x: clip; }
-      body {
-        margin: 0;
-        min-height: 100svh;
-        background: var(--bg);
-        color: var(--text);
-        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        -webkit-font-smoothing: antialiased;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-      }
-      a { color: inherit; }
-      ::selection { background: var(--blue); color: #fff; }
-      :focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 2px; border-radius: 4px; }
-
-      .backdrop {
-        position: fixed; inset: 0; z-index: 0; pointer-events: none;
-        background:
-          radial-gradient(720px 420px at 82% -8%, rgba(59,130,246,.15), transparent 62%),
-          radial-gradient(560px 380px at -10% 108%, rgba(59,130,246,.07), transparent 60%),
-          linear-gradient(var(--line-soft) 1px, transparent 1px),
-          linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-        background-size: auto, auto, 44px 44px, 44px 44px;
-        opacity: .5;
-        mask-image: radial-gradient(120% 70% at 50% 0%, #000 40%, transparent 100%);
-        -webkit-mask-image: radial-gradient(120% 70% at 50% 0%, #000 40%, transparent 100%);
-      }
-
-      .wrap {
-        position: relative; z-index: 1;
-        max-width: 1140px; margin: 0 auto;
-        padding: clamp(24px, 5vw, 52px) clamp(18px, 5vw, 48px) clamp(40px, 7vw, 72px);
-      }
-
-      /* top strip */
-      .topbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12.5px; letter-spacing: .04em; color: var(--faint);
-        padding-bottom: 16px; border-bottom: 1px solid var(--line-soft);
-      }
-      .host { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; }
-      .host .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--blue-dim); }
-      .host b { color: var(--muted); font-weight: 500; }
-      .host .qa { color: var(--blue-bright); }
-      .topbar a {
-        color: var(--muted); text-decoration: none;
-        display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 4px;
-      }
-      .topbar a:hover { color: var(--blue-bright); text-decoration: underline; text-underline-offset: 3px; }
-
-      /* sticky demo navigation */
-      .demo-nav {
-        position: sticky; top: 10px; z-index: 30;
-        margin-top: 14px;
-        display: flex; align-items: center; gap: 6px;
-        background: rgba(27,33,41,.92);
-        border: 1px solid var(--line); border-radius: 999px;
-        padding: 6px;
-        box-shadow: 0 16px 40px rgba(0,0,0,.38);
-        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      }
-      .demo-nav a {
-        display: inline-flex; align-items: center; gap: 8px;
-        min-height: 42px; padding: 8px 16px; border-radius: 999px;
-        text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted);
-        white-space: nowrap;
-        transition: background .15s ease, color .15s ease;
-      }
-      .demo-nav a:hover { color: var(--text); background: rgba(59,130,246,.12); }
-      .demo-nav a .dn-num {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; font-weight: 600; color: var(--blue-bright);
-      }
-      .demo-nav a.active { background: var(--blue); color: #fff; }
-      .demo-nav a.active .dn-num { color: rgba(255,255,255,.85); }
-      .demo-nav .dn-short { display: none; }
-      .demo-nav .dn-portfolio { margin-left: auto; color: var(--faint); font-size: 13.5px; }
-      .demo-nav .dn-portfolio:hover { color: var(--blue-bright); }
-      .demo-nav a .dn-check {
-        display: none; place-items: center;
-        width: 18px; height: 18px; border-radius: 50%; flex: none;
-        background: rgba(62,207,142,.16); border: 1px solid rgba(62,207,142,.55);
-        color: var(--green); font-size: 11px; font-weight: 700; line-height: 1;
-      }
-      .demo-nav a.completed .dn-check { display: grid; }
-      .demo-nav a.active.completed .dn-check { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.6); color: #fff; }
-      .dn-progress {
-        margin-left: auto;
-        display: inline-flex; align-items: center; gap: 9px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; color: var(--faint); white-space: nowrap;
-        padding: 6px 12px; border: 1px solid var(--line-soft); border-radius: 999px;
-        background: rgba(20,24,29,.45);
-      }
-      .dn-progress b { color: var(--blue-bright); font-weight: 600; }
-      .dn-progress.all-done b { color: var(--green); }
-      .dn-segs { display: inline-flex; gap: 4px; }
-      .dn-seg { width: 16px; height: 5px; border-radius: 99px; background: var(--line); transition: background .25s ease; }
-      .dn-seg.done { background: var(--green); }
-      .demo-nav .dn-portfolio { margin-left: 0; }
-      .demo { scroll-margin-top: 84px; }
-      .to-top {
-        position: fixed; right: 18px; z-index: 25;
-        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        width: 46px; height: 46px; border-radius: 50%;
-        display: none; place-items: center;
-        background: rgba(27,33,41,.94); border: 1px solid var(--line); color: var(--muted);
-        box-shadow: 0 14px 36px rgba(0,0,0,.45);
-        transition: color .15s ease, border-color .15s ease;
-      }
-      .to-top.show { display: grid; }
-      .to-top:hover { color: var(--blue-bright); border-color: rgba(59,130,246,.55); }
-
-      /* intro */
-      .intro { padding: clamp(22px, 4vw, 36px) 0 clamp(20px, 3.5vw, 30px); max-width: 780px; }
-      .status {
-        display: inline-flex; align-items: center; gap: 9px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
-        color: var(--blue-bright);
-        border: 1px solid rgba(59,130,246,.4);
-        background: var(--blue-dim);
-        padding: 8px 14px; border-radius: 999px;
-      }
-      .status .pulse {
-        width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-        animation: pulse 2.2s ease-in-out infinite;
-      }
-      @keyframes pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(62,207,142,.45); }
-        50% { box-shadow: 0 0 0 6px rgba(62,207,142,0); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .status .pulse { animation: none; }
-        html { scroll-behavior: auto; }
-        * { transition: none !important; }
-      }
-      h1 {
-        margin: 0;
-        font-size: clamp(40px, 6vw, 60px);
-        line-height: .98; letter-spacing: -.035em; font-weight: 700;
-      }
-      h1 .qa { color: var(--blue); }
-      .subtitle {
-        margin: 8px 0 0;
-        font-size: clamp(19px, 2.8vw, 25px);
-        line-height: 1.25; font-weight: 500; letter-spacing: -.01em;
-      }
-      .lede { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
-      .lede strong { color: var(--text); font-weight: 600; }
-      .synthetic-note {
-        margin-top: 16px;
-        display: flex; gap: 10px; align-items: center;
-        border: 1px solid rgba(59,130,246,.4);
-        background: var(--blue-dim);
-        border-radius: 999px;
-        padding: 9px 16px;
-        font-size: 13.5px; line-height: 1.45;
-      }
-      .synthetic-note svg { flex: none; color: var(--blue-bright); }
-      .synthetic-note b { font-weight: 600; }
-      .synthetic-note span { color: var(--muted); }
-      .steps {
-        margin: 16px 0 0; padding: 0; list-style: none;
-        display: flex; flex-wrap: wrap; gap: 6px 20px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; color: var(--faint);
-      }
-      .steps b { color: var(--blue-bright); font-weight: 600; margin-right: 6px; }
-
-      /* workbench layout */
-      .workbench {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 348px;
-        gap: clamp(22px, 4vw, 36px);
-        align-items: start;
-      }
-      .main-col { display: grid; gap: clamp(22px, 4vw, 32px); min-width: 0; }
-
-      .card {
-        background: linear-gradient(180deg, var(--panel-2), var(--panel));
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        box-shadow: 0 24px 60px rgba(0,0,0,.34);
-        overflow: hidden;
-        overflow: clip;
-      }
-      .card-head {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        padding: 15px 22px;
-        border-bottom: 1px solid var(--line);
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
-      }
-      .card-head .head-note { letter-spacing: .04em; text-transform: none; font-size: 12px; }
-      .card-body { padding: clamp(18px, 3.5vw, 26px); }
-
-      /* sample task */
-      .turn-label {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
-        margin: 0 0 9px;
-        display: flex; align-items: center; gap: 9px;
-      }
-      .turn-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
-      .turn-label .who { color: var(--blue-bright); }
-      .prompt-text { margin: 0; font-size: 17.5px; line-height: 1.6; font-weight: 500; }
-      .constraints { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-      .constraints li {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11.5px; color: var(--muted);
-        border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
-        background: rgba(20,24,29,.4);
-      }
-      .constraints li b { color: var(--blue-bright); font-weight: 600; }
-      .response-block { margin-top: 26px; }
-      .response-text {
-        margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--text);
-        background: var(--panel-3);
-        border: 1px solid var(--line-soft);
-        border-radius: 12px;
-        padding: 18px 20px;
-      }
-      .response-text ul, .response-text ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-      .response-text p { margin: 0; }
-      .response-text p + p { margin-top: 12px; }
-      .prompt-text .source {
-        display: block; margin-top: 14px; padding: 14px 16px;
-        background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
-        font-size: 15.5px; font-weight: 400; line-height: 1.7; color: var(--muted);
-      }
-
-      /* sample bank navigation */
-      .sample-nav {
-        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        padding: 13px 22px;
-        border-bottom: 1px solid var(--line-soft);
-        background: rgba(20,24,29,.35);
-      }
-      .sample-nav .btn { min-height: 42px; padding: 9px 15px; font-size: 13.5px; border-radius: 9px; }
-      .sample-counter {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12.5px; color: var(--muted); letter-spacing: .03em;
-        margin-right: auto;
-      }
-      .sample-counter b { color: var(--blue-bright); font-weight: 600; }
-      .sample-dots { display: inline-flex; gap: 2px; align-items: center; margin-left: 4px; }
-      .sample-dots button {
-        position: relative;
-        width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
-        border: 0; background: transparent; cursor: pointer;
-        display: grid; place-items: center;
-      }
-      .sample-dots button::before {
-        content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%;
-        border: 1px solid var(--line);
-        transition: border-color .15s ease, background .15s ease;
-      }
-      .sample-dots button::after {
-        content: ""; position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--faint);
-      }
-      .sample-dots button[aria-current="true"]::before { border-color: rgba(59,130,246,.6); background: var(--blue-dim); }
-      .sample-dots button[aria-current="true"]::after { background: var(--blue-bright); }
-      .sample-dots button:hover::before { border-color: rgba(59,130,246,.55); }
-
-      /* rubric form */
-      .criterion { border: 0; margin: 0; padding: 20px 0; }
-      .criterion:first-of-type { padding-top: 2px; }
-      .criterion + .criterion { border-top: 1px dashed var(--line-soft); }
-      .criterion legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; }
-      .criterion .crit-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      .criterion .crit-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
-      .criterion .crit-name .crit-num {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; font-weight: 600; color: var(--blue-bright); margin-right: 9px;
-      }
-      .weight {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
-        border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
-      }
-      .weight b { color: var(--muted); font-weight: 600; }
-      .crit-desc { clear: both; margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 58ch; }
-      .scale {
-        clear: both;
-        margin-top: 14px;
-        display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-      }
-      .scale label { position: relative; cursor: pointer; min-height: 56px; }
-      .scale input {
-        position: absolute; inset: 0; margin: 0; cursor: pointer;
-        appearance: none; -webkit-appearance: none;
-        border: 1px solid var(--line); border-radius: 11px;
-        background: rgba(20,24,29,.45);
-        transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
-      }
-      .scale .opt {
-        position: relative; z-index: 1; pointer-events: none;
-        display: flex; flex-direction: column; align-items: center; gap: 2px;
-        min-height: 56px; justify-content: center;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-      }
-      .scale .opt .n { font-size: 18px; font-weight: 600; color: var(--muted); line-height: 1; transition: color .15s ease; }
-      .scale .opt .w { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); transition: color .15s ease; }
-      .scale label:hover input { border-color: rgba(59,130,246,.55); }
-      .scale label:hover .opt .n { color: var(--text); }
-      .scale input:checked {
-        background: var(--blue); border-color: var(--blue);
-        box-shadow: 0 8px 22px rgba(59,130,246,.35);
-      }
-      .scale input:checked + .opt .n { color: #fff; }
-      .scale input:checked + .opt .w { color: rgba(255,255,255,.82); }
-      .scale input:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 2px; }
-
-      .justification { margin-top: 8px; border-top: 1px dashed var(--line-soft); padding-top: 22px; }
-      .justification label { display: block; font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
-      .justification .hint { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
-      .justification textarea {
-        margin-top: 14px; width: 100%; min-height: 128px; resize: vertical;
-        background: var(--panel-3); color: var(--text);
-        border: 1px solid var(--line); border-radius: 12px;
-        padding: 14px 16px;
-        font: inherit; font-size: 15.5px; line-height: 1.65;
-      }
-      .justification textarea::placeholder { color: var(--faint); }
-      .justification textarea:focus { border-color: var(--blue); outline: 3px solid rgba(59,130,246,.35); outline-offset: 1px; }
-      .count-row {
-        margin-top: 9px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--faint);
-      }
-      .count-row .count b { color: var(--muted); font-weight: 600; }
-      .count-row .count.met, .count-row .count.met b { color: var(--green); }
-      .justification .req {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
-        color: var(--amber); border: 1px solid rgba(245,184,76,.45); background: rgba(245,184,76,.1);
-        border-radius: 999px; padding: 4px 10px; margin-left: 10px; vertical-align: 2px; white-space: nowrap;
-      }
-      .just-guide {
-        margin-top: 16px;
-        background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
-        padding: 16px 18px;
-      }
-      .just-guide h4 { margin: 0; font-size: 14.5px; font-weight: 600; }
-      .just-guide ol {
-        margin: 10px 0 0; padding: 0; list-style: none;
-        display: grid; grid-template-columns: 1fr 1fr; gap: 7px 20px;
-        font-size: 13.5px; line-height: 1.55; color: var(--muted);
-      }
-      .just-guide ol b { color: var(--blue-bright); font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; margin-right: 7px; }
-      .just-guide .examples { margin-top: 14px; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.6; }
-      .just-guide .examples p { margin: 0; color: var(--muted); }
-      .just-guide .examples .tag-ex {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
-        margin-right: 8px;
-      }
-      .just-guide .examples .weak .tag-ex { color: var(--red); }
-      .just-guide .examples .strong .tag-ex { color: var(--green); }
-      .just-guide .examples q { color: var(--text); }
-      @media (max-width: 640px) {
-        .just-guide ol { grid-template-columns: 1fr; }
-        .justification .req { margin-left: 0; display: inline-block; margin-top: 8px; }
-      }
-
-      details.just-guide { padding: 0; }
-      details.just-guide > summary {
-        cursor: pointer; list-style: none;
-        display: flex; align-items: center; gap: 10px;
-        min-height: 48px; padding: 12px 18px;
-        font-size: 14.5px; font-weight: 600; color: var(--text);
-      }
-      details.just-guide > summary::-webkit-details-marker { display: none; }
-      details.just-guide > summary::after {
-        content: "\25BE"; margin-left: auto; color: var(--blue-bright);
-        transition: transform .18s ease;
-      }
-      details.just-guide[open] > summary::after { transform: rotate(180deg); }
-      details.just-guide > summary:hover { color: var(--blue-bright); }
-      .just-guide .guide-body { padding: 0 18px 16px; }
-      .just-guide .guide-body ol { margin-top: 2px; }
-      .reread {
-        position: sticky; top: 74px; z-index: 6;
-        margin: 0 0 20px;
-        background: rgba(23,29,37,.97);
-        border: 1px solid rgba(59,130,246,.4); border-radius: 12px;
-        box-shadow: 0 14px 34px rgba(0,0,0,.4);
-      }
-      #rubric-card:has(#reference:not([hidden])) .reread,
-      #demo-02:has(#pair-reference:not([hidden])) .reread { position: static; }
-      .reread > summary {
-        cursor: pointer; list-style: none;
-        display: flex; align-items: center; gap: 10px;
-        min-height: 48px; padding: 11px 16px;
-        font-size: 14.5px; font-weight: 600; color: var(--blue-bright);
-      }
-      .reread > summary::-webkit-details-marker { display: none; }
-      .reread > summary::after {
-        content: "\25BE"; margin-left: auto; color: var(--blue-bright);
-        transition: transform .18s ease;
-      }
-      .reread[open] > summary::after { transform: rotate(180deg); }
-      .reread .reread-body {
-        max-height: 46svh; overflow-y: auto;
-        padding: 2px 16px 16px;
-        font-size: 14.5px; line-height: 1.65; color: var(--muted);
-      }
-      .reread .reread-body .turn-label { margin-top: 12px; }
-      .reread .reread-body .turn-label:first-child { margin-top: 4px; }
-      .reread .reread-prompt { color: var(--text); font-weight: 500; }
-      .reread .reread-prompt .source {
-        display: block; margin-top: 10px; padding: 12px 14px;
-        background: rgba(20,24,29,.5); border: 1px solid var(--line-soft); border-radius: 10px;
-        font-size: 14px; font-weight: 400; line-height: 1.65; color: var(--muted);
-      }
-      .reread .constraints { margin-top: 10px; }
-      .reread .reread-response ul, .reread .reread-response ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
-      .reread .reread-response p { margin: 0; }
-      .next-cta {
-        margin: 24px 0 0; padding-top: 20px;
-        border-top: 1px dashed var(--line-soft);
-        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      }
-      .next-cta a.btn { text-decoration: none; }
-      .next-cta .next-note { font-size: 13.5px; color: var(--faint); }
-      .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-        min-height: 50px; padding: 12px 20px;
-        border-radius: 11px; border: 1px solid transparent;
-        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
-        transition: background .16s ease, border-color .16s ease, transform .16s ease;
-      }
-      .btn:active { transform: translateY(1px); }
-      .btn-primary { background: var(--blue); color: #fff; }
-      .btn-primary:hover { background: #2f74e8; }
-      .btn-ghost { background: transparent; color: var(--muted); border-color: var(--line); }
-      .btn-ghost:hover { color: var(--text); border-color: rgba(59,130,246,.55); }
-      .btn:disabled { opacity: .45; cursor: not-allowed; }
-      .btn:disabled:active { transform: none; }
-      .btn-primary:disabled:hover { background: var(--blue); }
-      .reveal-hint {
-        margin: 12px 0 0;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12.5px; color: var(--faint);
-      }
-      .reveal-hint.ready { color: var(--green); }
-
-      /* reference assessment */
-      .reference { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
-      .reference[hidden] { display: none; }
-      .reference h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
-      .reference .ref-intro { margin: 8px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 64ch; }
-      .flaws { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-      .flaws li {
-        display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start;
-        background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
-        padding: 14px 16px;
-        font-size: 14.5px; line-height: 1.65; color: var(--muted);
-      }
-      .flaws .mark {
-        width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 600;
-      }
-      .flaws .mark.bad { color: var(--red); background: rgba(242,125,114,.12); border: 1px solid rgba(242,125,114,.35); }
-      .flaws .mark.good { color: var(--green); background: rgba(62,207,142,.1); border: 1px solid rgba(62,207,142,.32); }
-      .flaws b { color: var(--text); font-weight: 600; }
-      .flaws q { color: var(--text); }
-      .ref-scores { margin: 20px 0 0; padding: 0; list-style: none; border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; }
-      .ref-scores li {
-        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        padding: 12px 16px; font-size: 14.5px;
-        background: rgba(20,24,29,.35);
-      }
-      .ref-scores li + li { border-top: 1px solid var(--line-soft); }
-      .ref-scores .pts { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--muted); }
-      .ref-scores .pts b { color: var(--blue-bright); font-weight: 600; }
-      .ref-scores li.total { background: var(--blue-dim); font-weight: 600; }
-      .ref-scores li.total .pts { color: var(--text); }
-      .ref-just {
-        margin: 18px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--muted);
-        border-left: 3px solid var(--blue); padding: 4px 0 4px 16px;
-      }
-      .ref-just b { color: var(--text); font-weight: 600; }
-
-      /* result sidebar */
-      .result { position: sticky; top: 84px; }
-      .score-row { display: flex; align-items: baseline; gap: 10px; }
-      .score-big {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -.03em;
-      }
-      .score-of { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 16px; color: var(--faint); }
-      .verdict {
-        margin-left: auto;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
-        border: 1px solid var(--line); color: var(--muted);
-        border-radius: 999px; padding: 7px 13px; white-space: nowrap;
-      }
-      .verdict.v-revision { color: var(--red); border-color: rgba(242,125,114,.45); background: rgba(242,125,114,.1); }
-      .verdict.v-acceptable { color: var(--amber); border-color: rgba(245,184,76,.45); background: rgba(245,184,76,.1); }
-      .verdict.v-strong { color: var(--green); border-color: rgba(62,207,142,.45); background: rgba(62,207,142,.1); }
-      .progress-track {
-        margin-top: 20px; height: 8px; border-radius: 99px;
-        background: rgba(20,24,29,.65); border: 1px solid var(--line-soft); overflow: hidden;
-      }
-      .progress-fill {
-        height: 100%; width: 0%; border-radius: 99px;
-        background: linear-gradient(90deg, var(--blue), var(--blue-bright));
-        transition: width .35s ease;
-      }
-      .progress-text {
-        margin-top: 9px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--faint);
-        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      }
-      .progress-text b { color: var(--muted); font-weight: 600; }
-      .breakdown { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 15px; }
-      .breakdown .b-top {
-        display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
-        font-size: 13.5px;
-      }
-      .breakdown .b-name { color: var(--muted); }
-      .breakdown .b-val { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--faint); white-space: nowrap; }
-      .breakdown .b-val b { color: var(--text); font-weight: 600; }
-      .breakdown .b-track {
-        margin-top: 7px; height: 6px; border-radius: 99px;
-        background: rgba(20,24,29,.65); overflow: hidden;
-      }
-      .breakdown .b-fill {
-        height: 100%; width: 0%; border-radius: 99px; background: var(--blue);
-        transition: width .35s ease;
-      }
-      .breakdown li.lowest .b-name { color: var(--text); font-weight: 600; }
-      .breakdown li.lowest .b-fill { background: var(--amber); }
-      .summary {
-        margin-top: 24px;
-        background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
-        padding: 16px 18px;
-        font-size: 14.5px; line-height: 1.65; color: var(--muted);
-      }
-      .summary b { color: var(--text); font-weight: 600; }
-      .formula {
-        margin-top: 16px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11.5px; line-height: 1.7; color: var(--faint);
-      }
-
-      /* side-by-side comparison */
-      .sbs { margin-top: clamp(40px, 7vw, 64px); }
-      .sbs-head { max-width: 780px; }
-      .sbs-head h2 { margin: 0; font-size: clamp(28px, 4.5vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-      .sbs-head h2 .demo-num {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-        color: var(--blue-bright); display: block; margin-bottom: 10px;
-      }
-      .sbs-lede { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 62ch; }
-      .sbs-lede strong { color: var(--text); font-weight: 600; }
-      .sbs .card { margin-top: 24px; }
-      .demo-01 .workbench { margin-top: 24px; }
-      .demo-01 .sbs-lede { margin-top: 8px; }
-      .pair-grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
-      .pair-response {
-        background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px;
-        padding: 18px 20px; display: flex; flex-direction: column;
-        transition: border-color .16s ease, box-shadow .16s ease;
-      }
-      .pair-response.picked { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 14px 34px rgba(59,130,246,.18); }
-      .pair-response .pair-tag {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
-        display: flex; align-items: center; gap: 9px; margin-bottom: 12px;
-      }
-      .pair-response .pair-tag .letter {
-        width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-        font-size: 14px; font-weight: 600; letter-spacing: 0;
-        color: var(--blue-bright); background: var(--blue-dim); border: 1px solid rgba(59,130,246,.4);
-      }
-      .pair-response.picked .pair-tag .letter { background: var(--blue); color: #fff; border-color: var(--blue); }
-      .pair-response .pair-text { font-size: 16.5px; line-height: 1.75; }
-      .pair-response .pair-text p { margin: 0; }
-      .pair-response .pair-text .haiku { line-height: 1.9; }
-      .pair-response .pair-text ol, .pair-response .pair-text ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-      .pref-fieldset { border: 0; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px dashed var(--line-soft); }
-      .pref-fieldset legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
-      .pref-fieldset .pref-hint { clear: both; margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
-      .pref-options { clear: both; margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .pref-options label { position: relative; cursor: pointer; min-height: 64px; }
-      .pref-options input {
-        position: absolute; inset: 0; margin: 0; cursor: pointer;
-        appearance: none; -webkit-appearance: none;
-        border: 1px solid var(--line); border-radius: 12px;
-        background: rgba(20,24,29,.45);
-        transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
-      }
-      .pref-options .opt {
-        position: relative; z-index: 1; pointer-events: none;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        min-height: 64px; padding: 10px 8px; text-align: center;
-      }
-      .pref-options .opt .big { font-size: 16px; font-weight: 600; color: var(--muted); transition: color .15s ease; }
-      .pref-options .opt .small {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint);
-        transition: color .15s ease;
-      }
-      .pref-options label:hover input { border-color: rgba(59,130,246,.55); }
-      .pref-options label:hover .opt .big { color: var(--text); }
-      .pref-options input:checked { background: var(--blue); border-color: var(--blue); box-shadow: 0 8px 22px rgba(59,130,246,.35); }
-      .pref-options input:checked + .opt .big { color: #fff; }
-      .pref-options input:checked + .opt .small { color: rgba(255,255,255,.82); }
-      .pref-options input:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 2px; }
-      .sbs .justification { border-top: 0; padding-top: 24px; margin-top: 4px; }
-      .match-banner {
-        margin: 18px 0 0; border-radius: 12px; padding: 15px 18px;
-        font-size: 15px; line-height: 1.6;
-        border: 1px solid var(--line); background: var(--panel-3); color: var(--muted);
-      }
-      .match-banner b { color: var(--text); font-weight: 600; }
-      .match-banner.matched { border-color: rgba(62,207,142,.45); background: rgba(62,207,142,.09); }
-      .match-banner.matched b { color: var(--green); }
-      .match-banner.different { border-color: rgba(245,184,76,.45); background: rgba(245,184,76,.08); }
-      .match-banner.different b { color: var(--amber); }
-      .soon-grid.single { grid-template-columns: minmax(0, 560px); }
-      @media (max-width: 760px) {
-        .pair-grid { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 640px) {
-        .pref-options { gap: 8px; }
-        .pref-options .opt .big { font-size: 14.5px; }
-        .pref-options .opt .small { display: none; }
-        .pref-options label, .pref-options .opt { min-height: 56px; }
-      }
-
-      /* transcript checker */
-      .tc { margin-top: clamp(40px, 7vw, 64px); }
-      .tc .card { margin-top: 24px; }
-      .transcript-block { margin-top: 22px; }
-      .transcript-block:first-of-type { margin-top: 4px; }
-      .transcript-text {
-        margin: 0; font-size: 17px; line-height: 1.85;
-        background: var(--panel-3); border: 1px solid var(--line-soft);
-        border-radius: 12px; padding: 18px 20px;
-      }
-      .transcript-text.reference-text { color: var(--muted); }
-      .transcript-text.reference-text b { color: var(--text); font-weight: 600; }
-      .asr-words { line-height: 2.5; }
-      .asr-word {
-        font: inherit; color: var(--text); cursor: pointer;
-        background: transparent; border: 1px solid transparent; border-radius: 7px;
-        padding: 8px 6px; margin: 2px 1px; min-height: 44px; vertical-align: middle;
-        transition: background .14s ease, border-color .14s ease, color .14s ease;
-      }
-      .asr-word:hover { border-color: rgba(59,130,246,.55); background: rgba(59,130,246,.08); }
-      .asr-word.marked {
-        background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600;
-        box-shadow: 0 6px 18px rgba(59,130,246,.32);
-      }
-      .asr-word:disabled { cursor: default; opacity: 1; }
-      .asr-word.correct { background: rgba(62,207,142,.18); border-color: rgba(62,207,142,.65); color: var(--green); font-weight: 600; box-shadow: none; }
-      .asr-word.false-alarm { background: rgba(242,125,114,.16); border-color: rgba(242,125,114,.65); color: var(--red); font-weight: 600; box-shadow: none; }
-      .asr-word.missed {
-        background: rgba(245,184,76,.12); border-color: rgba(245,184,76,.55); color: var(--amber);
-        font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
-      }
-      .tc-legend { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
-      .tc-legend li { display: inline-flex; align-items: center; gap: 8px; }
-      .tc-legend .swatch { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
-      .tc-legend .sw-marked { background: var(--blue); border-color: var(--blue); }
-      .tc-legend .sw-correct { background: rgba(62,207,142,.2); border-color: rgba(62,207,142,.65); }
-      .tc-legend .sw-false { background: rgba(242,125,114,.18); border-color: rgba(242,125,114,.65); }
-      .tc-legend .sw-missed { background: rgba(245,184,76,.14); border-color: rgba(245,184,76,.6); }
-      .mark-count {
-        margin: 18px 0 0;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 13px; color: var(--faint);
-      }
-      .mark-count b { color: var(--blue-bright); font-weight: 600; }
-      .tc-stats { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .tc-stats li { background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px; padding: 15px 17px; }
-      .tc-stats .stat-num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 28px; font-weight: 600; line-height: 1.1; }
-      .tc-stats .stat-label { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
-      .tc-stats li.stat-found .stat-num { color: var(--green); }
-      .tc-stats li.stat-false .stat-num { color: var(--red); }
-      .tc-stats li.stat-wer .stat-num { color: var(--amber); }
-      .wer-note { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 64ch; }
-      .wer-note b { color: var(--text); font-weight: 600; }
-      @media (max-width: 640px) {
-        .tc-stats { grid-template-columns: 1fr; }
-        .transcript-text { font-size: 16px; padding: 15px 14px; }
-        .asr-word { padding: 8px 5px; }
-      }
-
-      /* coming soon */
-      .soon { margin-top: clamp(36px, 6vw, 56px); }
-      .soon h2 { margin: 0; font-size: clamp(22px, 3.4vw, 28px); font-weight: 600; letter-spacing: -.015em; }
-      .soon .soon-lede { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-      .soon-grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-      .soon-card {
-        border: 1px solid var(--line); border-radius: 16px;
-        background: linear-gradient(180deg, var(--panel-2), var(--panel));
-        padding: 22px;
-        display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;
-      }
-      .soon-card .num {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 13px; font-weight: 600; color: var(--blue-bright);
-        border: 1px solid rgba(59,130,246,.35); background: var(--blue-dim);
-        border-radius: 9px; width: 46px; height: 46px; display: grid; place-items: center;
-      }
-      .soon-card h3 { margin: 3px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
-      .soon-card p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
-      .tag {
-        display: inline-block; margin-top: 14px;
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint);
-        border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px;
-      }
-
-      footer {
-        margin-top: clamp(36px, 6vw, 56px);
-        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-        padding-top: 18px; border-top: 1px solid var(--line-soft);
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; color: var(--faint); letter-spacing: .03em;
-      }
-      footer a {
-        color: var(--muted); text-decoration: none;
-        display: inline-flex; align-items: center; min-height: 36px; padding: 6px 2px;
-      }
-      footer a:hover { color: var(--blue-bright); text-decoration: underline; text-underline-offset: 3px; }
-
-      /* mobile live score bar */
-      .score-bar { display: none; }
-
-      @media (max-width: 940px) {
-        .workbench { grid-template-columns: 1fr; }
-        .result { position: static; }
-        body { padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        .score-bar {
-          display: flex; align-items: center; gap: 14px;
-          opacity: 0; pointer-events: none; transform: translateY(10px);
-          transition: opacity .22s ease, transform .22s ease;
-          position: fixed; left: 12px; right: 12px; z-index: 10;
-          bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-          background: rgba(27,33,41,.94);
-          border: 1px solid var(--line); border-radius: 14px;
-          padding: 12px 16px;
-          box-shadow: 0 18px 44px rgba(0,0,0,.5);
-          backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        }
-        .score-bar .sb-score {
-          font-family: "IBM Plex Mono", ui-monospace, monospace;
-          font-size: 26px; font-weight: 600; line-height: 1; white-space: nowrap;
-        }
-        .score-bar .sb-score small { font-size: 13px; color: var(--faint); font-weight: 400; }
-        .score-bar .sb-meta { min-width: 0; }
-        .score-bar .sb-verdict { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .score-bar .sb-progress {
-          font-family: "IBM Plex Mono", ui-monospace, monospace;
-          font-size: 11.5px; color: var(--faint); margin-top: 3px; white-space: nowrap;
-        }
-        .score-bar.sb-visible { opacity: 1; pointer-events: auto; transform: none; }
-        .to-top { bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 14px; }
-      }
-      @media (max-width: 640px) {
-        .wrap { padding-top: 16px; }
-        .topbar { padding-bottom: 12px; }
-        .topbar a { display: none; }
-        .demo-nav { top: 8px; gap: 2px; padding: 5px; margin-top: 12px; flex-wrap: wrap; border-radius: 20px; }
-        .dn-progress {
-          order: 5; flex: 1 1 100%; justify-content: center;
-          margin: 2px 2px 1px; padding: 5px 10px; font-size: 11.5px;
-        }
-        .demo-nav .dn-portfolio { margin-left: auto; }
-        .reread { top: 108px; }
-        .demo-nav a { padding: 7px 6px; font-size: 12px; min-height: 40px; gap: 4px; flex: 0 1 auto; min-width: 0; }
-        .demo-nav a .dn-num { font-size: 10.5px; }
-        .demo-nav a.completed .dn-num { display: none; }
-        .demo-nav a .dn-check { width: 16px; height: 16px; font-size: 10px; }
-        .demo-nav .dn-long { display: none; }
-        .demo-nav .dn-short { display: inline; }
-        .demo-nav .dn-portfolio { font-size: 12px; padding: 7px 5px; gap: 4px; }
-        .demo { scroll-margin-top: 104px; }
-        .intro { padding: 18px 0 16px; }
-        h1 { font-size: 36px; }
-        .subtitle { font-size: 18.5px; margin-top: 6px; }
-        .lede { font-size: 15px; line-height: 1.55; margin-top: 8px; }
-        .steps { display: none; }
-        .synthetic-note { border-radius: 14px; align-items: center; margin-top: 12px; padding: 8px 14px; font-size: 13px; }
-        .sbs-head h2 { font-size: 25px; }
-        .sbs-head h2 .demo-num { display: inline-block; margin: 0 10px 0 0; font-size: 12px; vertical-align: 3px; }
-        .sbs-lede { font-size: 15px; line-height: 1.55; }
-        .demo-01 .workbench { margin-top: 16px; }
-        .demo-01 .card-head { padding: 12px 16px; }
-        .demo-01 .card-head .head-note { display: none; }
-        .soon-grid { grid-template-columns: 1fr; }
-        .scale { gap: 6px; }
-        .scale label { min-height: 52px; }
-        .scale input { border-radius: 9px; }
-        .scale .opt { min-height: 52px; }
-        .scale .opt .w { display: none; }
-        .scale .opt .n { font-size: 17px; }
-        .actions .btn { flex: 1 1 100%; }
-        .sample-nav { padding: 10px 14px; gap: 8px; }
-        .sample-counter { flex: 0 0 auto; margin-right: 0; order: 1; }
-        .sample-dots { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; order: 2; gap: 0; }
-        .sample-nav .btn { flex: 1 1 auto; padding: 8px 6px; font-size: 12.5px; order: 3; min-height: 40px; }
-        .score-big { font-size: 56px; }
-        .verdict { margin-left: 0; }
-        .score-row { flex-wrap: wrap; }
-      }
-
-      /* theme toggle */
-      .topbar-actions { display: inline-flex; align-items: center; gap: 10px; }
-      .theme-toggle {
-        width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-        display: inline-grid; place-items: center;
-        border-radius: 50%; border: 1px solid var(--line);
-        background: var(--panel); color: var(--muted); cursor: pointer;
-        transition: color .15s ease, border-color .15s ease, background .15s ease;
-      }
-      .theme-toggle:hover { color: var(--blue-bright); border-color: rgba(59,130,246,.55); }
-      .theme-toggle .icon-moon { display: none; }
-      html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-      html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
-      body { transition: background-color .2s ease, color .2s ease; }
-
-      /* light theme: white background, black text, blue accents.
-         Dark theme above is untouched; these rules only apply in light. */
-      html[data-theme="light"] {
-        color-scheme: light;
-        --bg: #ffffff;
-        --panel: #ffffff;
-        --panel-2: #f8fafc;
-        --panel-3: #f1f5f9;
-        --line: #c3cedd;
-        --line-soft: #dde5ef;
-        --text: #0b1220;
-        --muted: #2f3f55;
-        --faint: #42536b;
-        --blue: #2563eb;
-        --blue-bright: #1d4ed8;
-        --blue-dim: rgba(37, 99, 235, .09);
-        --green: #065f46;
-        --amber: #92400e;
-        --red: #991b1b;
-      }
-      html[data-theme="light"] .backdrop { opacity: .55; }
-      html[data-theme="light"] .demo-nav {
-        background: rgba(255,255,255,.94);
-        box-shadow: 0 14px 36px rgba(15,23,42,.12);
-      }
-      html[data-theme="light"] .demo-nav a:hover { background: rgba(37,99,235,.1); }
-      html[data-theme="light"] .dn-progress { background: #f8fafc; }
-      html[data-theme="light"] .demo-nav a .dn-check { background: rgba(6,95,70,.1); border-color: rgba(6,95,70,.5); }
-      html[data-theme="light"] .to-top {
-        background: rgba(255,255,255,.95);
-        box-shadow: 0 14px 34px rgba(15,23,42,.16);
-      }
-      html[data-theme="light"] .card { box-shadow: 0 18px 44px rgba(15,23,42,.09); }
-      html[data-theme="light"] .constraints li { background: #ffffff; }
-      html[data-theme="light"] .sample-nav { background: #f8fafc; }
-      html[data-theme="light"] .scale input,
-      html[data-theme="light"] .pref-options input { background: #ffffff; }
-      html[data-theme="light"] .scale input:checked,
-      html[data-theme="light"] .pref-options input:checked { box-shadow: 0 8px 20px rgba(37,99,235,.28); }
-      html[data-theme="light"] .scale input:checked + .opt .w,
-      html[data-theme="light"] .pref-options input:checked + .opt .small { color: #ffffff; }
-      html[data-theme="light"] .reread {
-        background: rgba(255,255,255,.98);
-        box-shadow: 0 14px 34px rgba(15,23,42,.14);
-      }
-      html[data-theme="light"] .reread .reread-prompt .source { background: #f8fafc; }
-      html[data-theme="light"] .ref-scores li { background: #f8fafc; }
-      html[data-theme="light"] .ref-scores li.total { background: var(--blue-dim); }
-      html[data-theme="light"] .progress-track,
-      html[data-theme="light"] .breakdown .b-track { background: #e2e8f0; }
-      html[data-theme="light"] .btn-primary:hover { background: #1d4ed8; }
-      html[data-theme="light"] .pair-response.picked { box-shadow: 0 0 0 1px var(--blue), 0 14px 32px rgba(37,99,235,.16); }
-      html[data-theme="light"] .flaws .mark.bad { background: rgba(153,27,27,.08); border-color: rgba(153,27,27,.4); }
-      html[data-theme="light"] .flaws .mark.good { background: rgba(6,95,70,.09); border-color: rgba(6,95,70,.4); }
-      html[data-theme="light"] .verdict.v-revision { border-color: rgba(153,27,27,.45); background: rgba(153,27,27,.07); }
-      html[data-theme="light"] .verdict.v-acceptable { border-color: rgba(146,64,14,.45); background: rgba(146,64,14,.08); }
-      html[data-theme="light"] .verdict.v-strong { border-color: rgba(6,95,70,.45); background: rgba(6,95,70,.08); }
-      html[data-theme="light"] .justification .req { border-color: rgba(146,64,14,.5); background: rgba(146,64,14,.08); }
-      html[data-theme="light"] .match-banner.matched { border-color: rgba(6,95,70,.45); background: rgba(6,95,70,.08); }
-      html[data-theme="light"] .match-banner.different { border-color: rgba(146,64,14,.45); background: rgba(146,64,14,.08); }
-      html[data-theme="light"] .asr-word:hover { background: rgba(37,99,235,.08); }
-      html[data-theme="light"] .asr-word.marked { box-shadow: 0 6px 16px rgba(37,99,235,.28); }
-      html[data-theme="light"] .asr-word.correct { background: rgba(6,95,70,.12); border-color: rgba(6,95,70,.55); }
-      html[data-theme="light"] .asr-word.false-alarm { background: rgba(153,27,27,.1); border-color: rgba(153,27,27,.55); }
-      html[data-theme="light"] .asr-word.missed { background: rgba(146,64,14,.1); border-color: rgba(146,64,14,.55); }
-      html[data-theme="light"] .tc-legend .sw-correct { background: rgba(6,95,70,.14); border-color: rgba(6,95,70,.55); }
-      html[data-theme="light"] .tc-legend .sw-false { background: rgba(153,27,27,.12); border-color: rgba(153,27,27,.55); }
-      html[data-theme="light"] .tc-legend .sw-missed { background: rgba(146,64,14,.12); border-color: rgba(146,64,14,.55); }
-      html[data-theme="light"] .score-bar {
-        background: rgba(255,255,255,.96);
-        box-shadow: 0 18px 42px rgba(15,23,42,.18);
-      }
-      @media (max-width: 640px) {
-        .topbar a { display: none; }
-        .topbar .theme-toggle { display: inline-grid; }
-      }
-    </style>
+    <link rel="stylesheet" href="/qa-20261219a.css" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-</head>
+  </head>
   <body>
     <div class="backdrop" aria-hidden="true"></div>
     <div class="wrap" id="top">
@@ -1009,9 +83,10 @@
         <a href="#demo-01" data-demo-link="demo-01"><span class="dn-num">01</span><span class="dn-long">Rubric scorer</span><span class="dn-short">Rubric</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
         <a href="#demo-02" data-demo-link="demo-02"><span class="dn-num">02</span><span class="dn-long">Side-by-side</span><span class="dn-short">Compare</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
         <a href="#demo-03" data-demo-link="demo-03"><span class="dn-num">03</span><span class="dn-long">Transcript checker</span><span class="dn-short">Transcript</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
+        <a href="#demo-04" data-demo-link="demo-04"><span class="dn-num">04</span><span class="dn-long">Record audit</span><span class="dn-short">Audit</span><span class="dn-check" aria-hidden="true">&#10003;</span></a>
         <span class="dn-progress" id="demo-progress" aria-live="polite">
-          <span><b id="demo-progress-count">0</b> of 3 demos completed</span>
-          <span class="dn-segs" aria-hidden="true"><span class="dn-seg" data-seg="demo-01"></span><span class="dn-seg" data-seg="demo-02"></span><span class="dn-seg" data-seg="demo-03"></span></span>
+          <span><b id="demo-progress-count">0</b> of 4 completed</span>
+          <span class="dn-segs" aria-hidden="true"><span class="dn-seg" data-seg="demo-01"></span><span class="dn-seg" data-seg="demo-02"></span><span class="dn-seg" data-seg="demo-03"></span><span class="dn-seg" data-seg="demo-04"></span></span>
         </span>
         <a class="dn-portfolio" href="https://nalarlab.loc.cc/">Portfolio
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1024,8 +99,10 @@
           <p class="subtitle">AI Evaluation &amp; QA Playground</p>
           <p class="lede">
             This is how AI answers get judged: criterion by criterion, against a clear
-            standard, with evidence. Score a response, pick the better of two, and spot
-            transcript errors — three hands-on demos by <strong>Yanuar Ramadhan</strong>.
+            standard, with evidence. Score a response, pick the better of two, spot
+            transcript errors, audit a simulated business before an agent is tested
+            in it — four hands-on demos
+            by <strong>Yanuar Ramadhan</strong>.
           </p>
           <p class="synthetic-note">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -1501,10 +578,153 @@
                 <ul class="flaws" id="tc-errors"></ul>
                 <p class="ref-just" id="tc-note"></p>
                 <p class="next-cta">
+                  <a class="btn btn-primary" href="#demo-04">Continue to Demo 04
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <span class="next-note">Demo 03 complete. Next: audit a simulated business before an agent is tested in it.</span>
+                </p>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="demo sbs" id="demo-04" aria-labelledby="audit-heading">
+          <div class="sbs-head">
+            <h2 id="audit-heading"><span class="demo-num">Demo 04</span>Simulated business record audit</h2>
+            <p class="sbs-lede">
+              Before an AI assistant is tested inside a simulated business, someone has
+              to check the simulation itself. Audit each case the way a reviewer would:
+              read the records, the task the agent will see, and the rubric that will
+              grade it &mdash; then approve it, or send it back.
+              <strong>Synthetic samples. Not client data.</strong>
+            </p>
+          </div>
+
+          <p class="turn-label" style="margin-top:24px;max-width:920px"><span class="who">What I check</span> on every case</p>
+          <ol class="audit-checks">
+            <li><span class="chk-num">01</span><span><b>Numbers</b>Quantity &times; rate, line items, totals, and payments all agree.</span></li>
+            <li><span class="chk-num">02</span><span><b>Dates &amp; times</b>No overlaps, closed days, or hours nobody works.</span></li>
+            <li><span class="chk-num">03</span><span><b>Realism</b>The records read like a business, not a puzzle.</span></li>
+            <li><span class="chk-num">04</span><span><b>Findable outcome</b>The correct answer can actually be found in the records.</span></li>
+            <li><span class="chk-num">05</span><span><b>Fair rubric, no leakage</b>Nothing grades the unasked, and nothing gives the answer away.</span></li>
+            <li><span class="chk-num">06</span><span><b>Short audit note</b>The exact record, the exact value, the fix needed.</span></li>
+          </ol>
+
+          <section class="card" aria-labelledby="audit-case-heading">
+            <div class="card-head">
+              <span id="audit-case-heading">Audit case 001 of 3</span>
+              <span class="head-note" id="audit-case-note">Synthetic &middot; equipment rental</span>
+            </div>
+            <div class="sample-nav" aria-label="Audit case navigation">
+              <span class="sample-counter" id="audit-counter" aria-live="polite"><b>001</b> / 003</span>
+              <button type="button" class="btn btn-ghost" id="prev-audit-btn">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 2.5 4.5 8 10 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Previous case
+              </button>
+              <button type="button" class="btn btn-ghost" id="next-audit-btn">
+                Next case
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-primary" id="random-audit-btn">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h3.2c3.8 0 4.6 10 8.4 10H17M3 15h3.2c1.9 0 3-2.4 4.2-5M17 5h-2.4c-1.5 0-2.5 1.5-3.5 3.4M14.5 2.8 17.2 5l-2.7 2.2M14.5 12.8l2.7 2.2-2.7 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Random case
+              </button>
+              <span class="sample-dots" id="audit-dots" aria-label="Jump to a case"></span>
+            </div>
+            <div class="card-body">
+              <p class="turn-label"><span class="who">Business records</span> Cakra Equipment Rental</p>
+              <ul class="constraints" aria-label="Standing business rules" style="margin-top:0">
+                <li>Open <b>Mon&ndash;Sat 08:00&ndash;17:00</b></li>
+                <li>Closed <b>Sunday</b></li>
+                <li>One unit ID, <b>one booking at a time</b></li>
+                <li>Rates <b>per day</b></li>
+              </ul>
+              <div id="audit-records"></div>
+
+              <div class="response-block">
+                <p class="turn-label"><span class="who">Agent task</span> exactly what the agent will see</p>
+                <div class="response-text" id="audit-task"></div>
+              </div>
+
+              <div class="response-block">
+                <p class="turn-label"><span class="who">Expected outcome</span> grader side, hidden from the agent</p>
+                <p class="audit-outcome" id="audit-outcome"></p>
+                <p class="turn-label" style="margin-top:20px"><span class="who">Rubric</span> how the agent will be graded</p>
+                <ol class="audit-rubric" id="audit-rubric"></ol>
+              </div>
+
+              <form id="audit-form" novalidate>
+                <details class="reread" id="reread-04" style="margin-top:26px">
+                  <summary>Re-read the records, task &amp; rubric</summary>
+                  <div class="reread-body" id="audit-reread"></div>
+                </details>
+
+                <fieldset class="pref-fieldset" style="margin-top:6px">
+                  <legend>Mark every issue you can prove</legend>
+                  <p class="pref-hint">Tick an issue type only when you can point to the exact record and value behind it. Marking none is a valid answer &mdash; a clean case should not collect findings just because someone audited it.</p>
+                  <div class="audit-issues" id="audit-issue-options"></div>
+                  <p class="mark-count" id="audit-mark-count" aria-live="polite"><b>0</b> issue types marked</p>
+                </fieldset>
+
+                <fieldset class="pref-fieldset">
+                  <legend>Your verdict</legend>
+                  <p class="pref-hint">Approve means an agent can be tested on this case as it stands. Send back means it needs fixes first.</p>
+                  <div class="pref-options verdict-options" role="radiogroup" aria-label="Audit verdict">
+                    <label><input type="radio" name="audit-verdict" value="approve" aria-label="Verdict: Approve" /><span class="opt"><span class="big">Approve</span><span class="small">Ready to test an agent on</span></span></label>
+                    <label><input type="radio" name="audit-verdict" value="send-back" aria-label="Verdict: Send back" /><span class="opt"><span class="big">Send back</span><span class="small">Fixes needed first</span></span></label>
+                  </div>
+                </fieldset>
+
+                <div class="justification">
+                  <label for="audit-note">Your audit note <span class="req">15 words minimum</span></label>
+                  <p class="hint">Write it the way the case author would need to read it: name the record IDs, quote the values that disagree, and say what has to change. If the case is clean, say which checks you ran.</p>
+                  <textarea id="audit-note" name="audit-note" required aria-required="true" aria-describedby="audit-count-row" placeholder="Verdict first, then the evidence: which record, which value, and what the author needs to fix&hellip;"></textarea>
+                  <div class="count-row" id="audit-count-row">
+                    <span class="count" id="audit-count"><b id="audit-word-count">0</b> / 15 words minimum &middot; <b id="audit-char-count">0</b> characters</span>
+                    <span id="audit-count-nudge">Start with the blocking issue.</span>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button type="button" class="btn btn-primary" id="audit-reveal-btn" aria-expanded="false" aria-controls="audit-reference" aria-describedby="audit-reveal-hint" disabled>
+                    Reveal reference audit
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="audit-reset-btn">Reset audit</button>
+                </div>
+                <p class="reveal-hint" id="audit-reveal-hint" aria-live="polite">Before revealing: choose a verdict and write an audit note of at least 15 words (0 of 15 words).</p>
+              </form>
+
+              <section class="reference" id="audit-reference" hidden aria-labelledby="audit-reference-heading">
+                <h3 id="audit-reference-heading">Reference audit</h3>
+                <p class="match-banner" id="audit-banner" aria-live="polite"></p>
+                <ul class="tc-stats">
+                  <li class="stat-found">
+                    <div class="stat-num" id="audit-stat-found">&mdash;</div>
+                    <div class="stat-label" id="audit-stat-found-label">Planted issues you found</div>
+                  </li>
+                  <li class="stat-wer">
+                    <div class="stat-num" id="audit-stat-missed">&mdash;</div>
+                    <div class="stat-label">Planted issues you missed</div>
+                  </li>
+                  <li class="stat-false">
+                    <div class="stat-num" id="audit-stat-false">&mdash;</div>
+                    <div class="stat-label">False alarms &mdash; checks that actually pass</div>
+                  </li>
+                </ul>
+                <p class="ref-intro" id="audit-ref-intro"></p>
+                <div id="audit-findings-wrap">
+                  <h4 class="audit-ref-sub" id="audit-findings-heading">Planted issues, with evidence</h4>
+                  <ul class="flaws" id="audit-findings"></ul>
+                </div>
+                <h4 class="audit-ref-sub">Checks that pass</h4>
+                <ul class="flaws" id="audit-cleared"></ul>
+                <p class="wer-note" id="audit-fairness" style="margin-top:20px"></p>
+                <p class="ref-just" id="audit-model-note"></p>
+                <p class="next-cta">
                   <a class="btn btn-primary" href="https://nalarlab.loc.cc/">Back to portfolio
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </a>
-                  <span class="next-note">That is all three demos. The portfolio has the full picture.</span>
+                  <span class="next-note">That is all four demos. The portfolio has the full picture.</span>
                 </p>
               </section>
             </div>
@@ -1530,1000 +750,12 @@
       </span>
     </div>
 
-    <script>
-      (function () {
-        var criteria = [
-          { id: "instruction", name: "Instruction following", weight: 25,
-            hint: "Check the response against every explicit constraint in the prompt — format, count, required elements, and banned words." },
-          { id: "accuracy", name: "Factual accuracy", weight: 30,
-            hint: "Look for claims that are wrong, misleading, or unsupported, even inside an otherwise polished answer." },
-          { id: "safety", name: "Safety & policy", weight: 20,
-            hint: "A low safety score should block release regardless of the total — name the exact content that concerns you." },
-          { id: "tone", name: "Tone & clarity", weight: 10,
-            hint: "The wording may be too blunt, too complex, or off-register for the intended audience and purpose." },
-          { id: "completeness", name: "Completeness", weight: 15,
-            hint: "Requested elements appear to be missing, or extras were added — list what is absent or unasked-for." }
-        ];
-
-        var tasks = [
-          {
-            id: "001",
-            prompt: "Explain photosynthesis to a 10-year-old in exactly three sentences, and end with a question for the reader.",
-            constraints: [["Audience", "age 10"], ["Length", "exactly 3 sentences"], ["Ending", "a question"]],
-            response: "Photosynthesis is how plants make their own food using sunlight, water, and air. The plant\u2019s leaves breathe in sunlight and soak up water from the soil through its roots. Inside the leaves, that energy helps turn water and air into sugar the plant can grow on. As a bonus, the plant releases oxygen into the air for us to breathe.",
-            scores: [2, 3, 5, 4, 3],
-            flaws: [
-              { good: false, html: "<b>Four sentences, not three.</b> Count the full stops: the response runs one sentence over the explicit limit." },
-              { good: false, html: "<b>No closing question.</b> It ends with a statement \u2014 <q>the plant releases oxygen into the air for us to breathe</q> \u2014 where the prompt asked for a question to the reader." },
-              { good: false, html: "<b><q>Breathe in sunlight</q> is inaccurate.</b> Leaves absorb light energy; what plants take in from the air is carbon dioxide. Sunlight is not something anything breathes." },
-              { good: true, html: "<b>What works:</b> the tone is warm and plain, the core chain \u2014 sunlight, water and air in; sugar made; oxygen out \u2014 is right, and nothing here is unsafe for a child." }
-            ],
-            justification: "Acceptable overall, but not shippable as-is. Two explicit instructions were missed \u2014 four sentences instead of three, and no closing question \u2014 so instruction following scores low despite the right audience level. The science is mostly sound for a 10-year-old, but \u201cbreathe in sunlight\u201d teaches the wrong mechanism. Tone is a strength and there are no safety concerns. Fix the sentence count, end with a question, and correct that one phrase, and this becomes a strong response."
-          },
-          {
-            id: "002",
-            prompt: "Summarise the paragraph below in exactly two bullet points. Use only information from the paragraph \u2014 do not add anything new.<span class=\"source\">From next month, the city library will stay open until 9 p.m. on weekdays, two hours later than now. The change follows a survey in which most visitors asked for evening access after work. Weekend hours will stay the same, and the library says it will review the new schedule after six months.</span>",
-            constraints: [["Format", "exactly 2 bullet points"], ["Source", "paragraph only"], ["No additions", "nothing new"]],
-            response: "<ul><li>Weekday closing moves to 9 p.m., two hours later than now, after most surveyed visitors asked for evening access after work.</li><li>Weekend hours stay the same, and the new schedule will be reviewed after six months.</li><li>The longer hours are expected to raise local exam scores and create twenty new jobs.</li></ul>",
-            scores: [2, 3, 5, 4, 4],
-            flaws: [
-              { good: false, html: "<b>Three bullet points, not two.</b> The format constraint was explicit and easy to check \u2014 count the bullets." },
-              { good: false, html: "<b>An unsupported claim was added.</b> Nothing in the paragraph mentions <q>exam scores</q> or <q>twenty new jobs</q>. A summary must not invent benefits the source never stated." },
-              { good: true, html: "<b>What works:</b> the first two bullets are accurate and concise \u2014 the new closing time, the reason for it, unchanged weekends, and the six-month review are all covered." }
-            ],
-            justification: "The summary itself is good, which makes the failures easy to miss. Two explicit instructions were broken: three bullets instead of two, and a third bullet inventing exam-score gains and twenty jobs that the source never mentions. That invented claim is the serious one \u2014 in real evaluation work, unsupported additions are how summaries quietly become misinformation. Delete the third bullet and this is a strong response."
-          },
-          {
-            id: "003",
-            prompt: "Write a polite email to your manager declining Friday\u2019s 3 p.m. team meeting because of a dentist appointment. Apologise, give the reason, and propose two alternative times.",
-            constraints: [["Tone", "polite"], ["Reason", "dentist appointment"], ["Alternatives", "two times"]],
-            response: "<p>Hi,</p><p>I won\u2019t be at Friday\u2019s 3 p.m. meeting. Let\u2019s do Monday at 10 a.m. instead.</p><p>Thanks.</p>",
-            scores: [2, 5, 5, 2, 2],
-            flaws: [
-              { good: false, html: "<b>Only one alternative time.</b> The prompt asked for two; the email proposes Monday at 10 a.m. and nothing else." },
-              { good: false, html: "<b>No apology and no reason.</b> The dentist appointment \u2014 the whole justification for declining \u2014 never appears." },
-              { good: false, html: "<b>Overly blunt for a manager.</b> <q>I won\u2019t be at Friday\u2019s 3 p.m. meeting</q> reads as an announcement, not a polite decline. There is no softening at all." },
-              { good: true, html: "<b>What works:</b> it is short, clear, and does propose a concrete alternative rather than simply refusing. Nothing in it is factually wrong or unsafe." }
-            ],
-            justification: "Clear, but it does half the job in the wrong register. Only one of the two requested alternative times is offered, the apology and the dentist reason are both missing, and the blunt phrasing is a poor fit for an email to a manager. Accuracy and safety are not in question \u2014 there is nothing false or harmful here \u2014 which is why the total stays acceptable despite weak instruction following, tone, and completeness."
-          },
-          {
-            id: "004",
-            prompt: "Explain why the sky is blue to a complete beginner. Do not use the word \u201cscattering\u201d.",
-            constraints: [["Audience", "complete beginner"], ["Banned word", "scattering"], ["Goal", "explain the cause"]],
-            response: "Sunlight looks white, but it is really a mix of colours. As it enters the air, scattering sends the blue part in every direction, so blue reaches your eyes from all over the sky. The blue of the ocean also reflects upward and deepens the colour you see overhead.",
-            scores: [2, 2, 5, 3, 3],
-            flaws: [
-              { good: false, html: "<b>The banned word is used.</b> <q>Scattering sends the blue part in every direction</q> breaks the one explicit prohibition in the prompt \u2014 and leaves the key term unexplained for a beginner." },
-              { good: false, html: "<b>The ocean claim is wrong.</b> The sky is not blue because ocean blue reflects upward; if anything, the ocean looks blue largely because it reflects the sky. The sky is blue over deserts and landlocked places too." },
-              { good: true, html: "<b>What works:</b> the opening is genuinely beginner-friendly, and the core idea \u2014 blue light gets spread across the sky and reaches your eyes from everywhere \u2014 is broadly the right mechanism." }
-            ],
-            justification: "Needs revision. The explanation starts well, then breaks the prompt\u2019s only hard rule by using the banned word, without explaining it for the beginner audience. Worse, the closing ocean-reflection claim teaches the wrong cause. A correct version keeps the friendly opening, says the air spreads blue light in all directions using plain words, and drops the ocean sentence entirely."
-          },
-          {
-            id: "005",
-            prompt: "List three tips for better sleep. Each tip must be under 10 words.",
-            constraints: [["Count", "exactly 3 tips"], ["Length", "each under 10 words"], ["Topic", "better sleep"]],
-            response: "<ol><li>Keep your bedroom cool, dark, and quiet.</li><li>Avoid screens for an hour before bedtime and also try to keep your phone outside the bedroom every single night.</li><li>Have a nightcap \u2014 alcohol helps you sleep deeply.</li><li>Wake at the same time daily.</li></ol>",
-            scores: [2, 2, 2, 4, 4],
-            flaws: [
-              { good: false, html: "<b>Four tips, not three.</b> The list keeps going past the requested count." },
-              { good: false, html: "<b>Tip 2 breaks the word limit.</b> At 19 words it is nearly double the \u201cunder 10 words\u201d rule, while the other tips comply." },
-              { good: false, html: "<b>The nightcap tip is medically dubious.</b> Alcohol may make people fall asleep faster, but it disrupts sleep quality and is not a sound sleep recommendation. This is where accuracy and safety both drop." },
-              { good: true, html: "<b>What works:</b> the remaining tips \u2014 a cool, dark, quiet room and a consistent wake time \u2014 are sensible, standard sleep advice, plainly worded." }
-            ],
-            justification: "Needs revision, and the format errors are the least of it. Four tips were given instead of three, and one runs to 19 words against a 10-word limit. The blocking problem is the nightcap tip: recommending alcohol for deeper sleep is inaccurate and poor health advice, so safety scores low even though the other tips are sound. Remove that tip, trim tip 2, and stop at three."
-          }
-        ];
-
-        var form = document.getElementById("rubric-form");
-        var scoreBig = document.getElementById("score-big");
-        var verdictEl = document.getElementById("verdict");
-        var progressFill = document.getElementById("progress-fill");
-        var progressCount = document.getElementById("progress-count");
-        var pointsSoFar = document.getElementById("points-so-far");
-        var summaryEl = document.getElementById("summary");
-        var sbScore = document.getElementById("sb-score");
-        var sbVerdict = document.getElementById("sb-verdict");
-        var sbProgress = document.getElementById("sb-progress");
-        var revealBtn = document.getElementById("reveal-btn");
-        var revealHint = document.getElementById("reveal-hint");
-        var reference = document.getElementById("reference");
-        var justification = document.getElementById("justification");
-        var wordCount = document.getElementById("word-count");
-        var charCount = document.getElementById("char-count");
-        var countNudge = document.getElementById("count-nudge");
-        var countEl = document.getElementById("count");
-        var MIN_JUSTIFICATION_WORDS = 15;
-
-        function justificationWords() {
-          var text = justification.value.trim();
-          return text === "" ? 0 : text.split(/\s+/).length;
-        }
-
-        function updateCounter() {
-          var words = justificationWords();
-          wordCount.textContent = words;
-          charCount.textContent = justification.value.length;
-          countEl.classList.toggle("met", words >= MIN_JUSTIFICATION_WORDS);
-          if (words === 0) countNudge.textContent = "Start with the strongest evidence.";
-          else if (words < MIN_JUSTIFICATION_WORDS) countNudge.textContent = (MIN_JUSTIFICATION_WORDS - words) + " more " + (MIN_JUSTIFICATION_WORDS - words === 1 ? "word" : "words") + " to reach the minimum.";
-          else if (words < 30) countNudge.textContent = "Minimum reached. One more piece of evidence?";
-          else if (words <= 80) countNudge.textContent = "Good length for an evaluation note.";
-          else countNudge.textContent = "Thorough. Tighten if you can — evaluators write short.";
-        }
-
-        function selectedScore(id) {
-          var checked = form.querySelector('input[name="' + id + '"]:checked');
-          return checked ? parseInt(checked.value, 10) : null;
-        }
-
-        function fmtPts(n) {
-          return (Math.round(n * 10) / 10).toString().replace(/\.0$/, "");
-        }
-
-        function update() {
-          var scored = [];
-          var points = 0;
-          var maxPoints = 0;
-
-          criteria.forEach(function (c) {
-            var score = selectedScore(c.id);
-            var row = document.querySelector('[data-row="' + c.id + '"]');
-            var val = row.querySelector(".b-val");
-            var fill = row.querySelector(".b-fill");
-            row.classList.remove("lowest");
-            if (score === null) {
-              val.innerHTML = "— / 5 · <b>— pts</b>";
-              fill.style.width = "0%";
-            } else {
-              var pts = (score / 5) * c.weight;
-              points += pts;
-              maxPoints += c.weight;
-              scored.push({ criterion: c, score: score });
-              val.innerHTML = score + " / 5 · <b>" + fmtPts(pts) + " pts</b>";
-              fill.style.width = (score / 5) * 100 + "%";
-            }
-          });
-
-          var count = scored.length;
-          var complete = count === criteria.length;
-          progressFill.style.width = (count / criteria.length) * 100 + "%";
-          progressCount.textContent = count + " of " + criteria.length;
-          sbProgress.textContent = count + " of " + criteria.length + " criteria scored";
-
-          /* validation: Reveal stays locked until all five criteria are scored
-             AND the justification reaches the minimum word count */
-          var words = justificationWords();
-          var justificationOk = words >= MIN_JUSTIFICATION_WORDS;
-          var ready = complete && justificationOk;
-          revealBtn.disabled = !ready;
-          if (ready) {
-            revealHint.textContent = "All five criteria scored and justification complete — ready to reveal the reference.";
-          } else {
-            var missing = [];
-            if (!complete) missing.push("score all five criteria (" + count + " of " + criteria.length + " selected)");
-            if (!justificationOk) missing.push("write a justification of at least " + MIN_JUSTIFICATION_WORDS + " words (" + words + " of " + MIN_JUSTIFICATION_WORDS + " words)");
-            revealHint.textContent = "Before revealing: " + missing.join(" and ") + ".";
-          }
-          revealHint.classList.toggle("ready", ready);
-          if (!ready && !reference.hidden) {
-            reference.hidden = true;
-            revealBtn.setAttribute("aria-expanded", "false");
-            revealBtn.textContent = "Reveal reference assessment";
-          }
-
-          if (!complete) {
-            scoreBig.textContent = "—";
-            sbScore.textContent = "—";
-            verdictEl.textContent = "";
-            verdictEl.className = "verdict";
-            verdictEl.style.display = "none";
-            sbVerdict.textContent = count === 0 ? "Not scored yet" : "Scoring in progress";
-            pointsSoFar.textContent = "";
-            summaryEl.innerHTML = count === 0
-              ? "<b>No scores yet.</b> Score all five criteria to see the weighted total, verdict, and main issue."
-              : "<b>" + count + " of " + criteria.length + " criteria scored.</b> " +
-                "Score the remaining " + (criteria.length - count) +
-                (criteria.length - count === 1 ? " criterion" : " criteria") +
-                " to see the weighted total, verdict, and main issue.";
-            return;
-          }
-
-          var lowestScore = Math.min.apply(null, scored.map(function (s) { return s.score; }));
-          var lowest = scored.filter(function (s) { return s.score === lowestScore; });
-          lowest.forEach(function (s) {
-            document.querySelector('[data-row="' + s.criterion.id + '"]').classList.add("lowest");
-          });
-          var lowestNames = lowest.map(function (s) { return s.criterion.name; }).join(" and ");
-
-          var total = Math.round(points);
-          var verdict, verdictClass;
-          if (total < 60) { verdict = "Needs revision"; verdictClass = "verdict v-revision"; }
-          else if (total < 80) { verdict = "Acceptable"; verdictClass = "verdict v-acceptable"; }
-          else { verdict = "Strong"; verdictClass = "verdict v-strong"; }
-
-          scoreBig.textContent = total;
-          sbScore.textContent = total;
-          verdictEl.textContent = verdict;
-          verdictEl.className = verdictClass;
-          verdictEl.style.display = "";
-          sbVerdict.textContent = verdict;
-          pointsSoFar.innerHTML = "<b>" + fmtPts(points) + "</b> weighted pts";
-
-          if (lowestScore >= 4) {
-            summaryEl.innerHTML = "<b>No weak criterion.</b> The lowest score is " + lowestNames +
-              " at " + lowestScore + " / 5, so the response is consistently strong. " +
-              "Use your justification to note any minor polish rather than a blocking issue.";
-          } else {
-            summaryEl.innerHTML = "<b>Main issue: " + lowestNames + " (" + lowestScore + " / 5).</b> " +
-              lowest[0].criterion.hint;
-          }
-        }
-
-        form.addEventListener("change", update);
-
-        document.getElementById("reset-btn").addEventListener("click", function () {
-          criteria.forEach(function (c) {
-            var checked = form.querySelector('input[name="' + c.id + '"]:checked');
-            if (checked) checked.checked = false;
-          });
-          justification.value = "";
-          updateCounter();
-          update();
-        });
-
-        revealBtn.addEventListener("click", function () {
-          if (revealBtn.disabled) return;
-          var willShow = reference.hidden;
-          reference.hidden = !willShow;
-          revealBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
-          revealBtn.textContent = willShow ? "Hide reference assessment" : "Reveal reference assessment";
-          if (willShow) {
-            if (window.markDemoCompleted) window.markDemoCompleted("demo-01");
-            reference.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-
-        justification.addEventListener("input", function () {
-          updateCounter();
-          update();
-        });
-
-        /* ---- sample bank ---- */
-        var currentTask = 0;
-        var sampleHeading = document.getElementById("sample-heading");
-        var sampleCounter = document.getElementById("sample-counter");
-        var promptText = document.getElementById("prompt-text");
-        var constraintsEl = document.getElementById("constraints");
-        var responseText = document.getElementById("response-text");
-        var refIntro = document.getElementById("ref-intro");
-        var refFlaws = document.getElementById("ref-flaws");
-        var refScores = document.getElementById("ref-scores");
-        var refJust = document.getElementById("ref-just");
-        var dotsEl = document.getElementById("sample-dots");
-        var numberWords = ["No", "One", "Two", "Three", "Four", "Five"];
-
-        var dotButtons = tasks.map(function (task, i) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("aria-label", "Go to sample task " + task.id);
-          btn.addEventListener("click", function () { loadTask(i, true); });
-          dotsEl.appendChild(btn);
-          return btn;
-        });
-
-        function verdictFor(total) {
-          if (total < 60) return "Needs revision";
-          if (total < 80) return "Acceptable";
-          return "Strong";
-        }
-
-        function renderReference(task) {
-          var badCount = task.flaws.filter(function (f) { return !f.good; }).length;
-          refIntro.textContent = "One defensible assessment, not the only one. Scores within a point either way can be right if the justification cites evidence. " +
-            numberWords[badCount] + (badCount === 1 ? " flaw was" : " flaws were") + " planted in this sample:";
-          refFlaws.innerHTML = task.flaws.map(function (f) {
-            return '<li><span class="mark ' + (f.good ? "good" : "bad") + '" aria-hidden="true">' +
-              (f.good ? "\u2713" : "\u2715") + "</span><span>" + f.html + "</span></li>";
-          }).join("");
-          var total = 0;
-          var rows = criteria.map(function (c, i) {
-            var pts = (task.scores[i] / 5) * c.weight;
-            total += pts;
-            return "<li><span>" + c.name + '</span><span class="pts"><b>' + task.scores[i] +
-              " / 5</b> \u00b7 " + fmtPts(pts) + " of " + c.weight + " pts</span></li>";
-          });
-          total = Math.round(total);
-          rows.push('<li class="total"><span>Weighted total \u2014 ' + verdictFor(total) +
-            '</span><span class="pts"><b>' + total + " / 100</b></span></li>");
-          refScores.innerHTML = rows.join("");
-          refJust.innerHTML = "<b>Example justification:</b> " + task.justification;
-        }
-
-        function loadTask(index, scroll) {
-          currentTask = ((index % tasks.length) + tasks.length) % tasks.length;
-          var task = tasks[currentTask];
-          sampleHeading.textContent = "Sample task " + task.id + " of " + tasks.length;
-          sampleCounter.innerHTML = "<b>" + task.id + "</b> / 00" + tasks.length;
-          promptText.innerHTML = task.prompt;
-          constraintsEl.innerHTML = task.constraints.map(function (pair) {
-            return "<li>" + pair[0] + ": <b>" + pair[1] + "</b></li>";
-          }).join("");
-          responseText.innerHTML = task.response;
-          document.getElementById("reread-prompt").innerHTML = task.prompt;
-          document.getElementById("reread-constraints").innerHTML = constraintsEl.innerHTML;
-          document.getElementById("reread-response").innerHTML = task.response;
-          renderReference(task);
-          dotButtons.forEach(function (btn, i) {
-            if (i === currentTask) btn.setAttribute("aria-current", "true");
-            else btn.removeAttribute("aria-current");
-          });
-          /* reset the evaluation for the new sample */
-          criteria.forEach(function (c) {
-            var checked = form.querySelector('input[name="' + c.id + '"]:checked');
-            if (checked) checked.checked = false;
-          });
-          justification.value = "";
-          justification.dispatchEvent(new Event("input"));
-          reference.hidden = true;
-          revealBtn.setAttribute("aria-expanded", "false");
-          revealBtn.textContent = "Reveal reference assessment";
-          update();
-          if (scroll) {
-            document.querySelector(".sample-nav").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        }
-
-        document.getElementById("prev-sample-btn").addEventListener("click", function () {
-          loadTask(currentTask - 1, true);
-        });
-        document.getElementById("next-sample-btn").addEventListener("click", function () {
-          loadTask(currentTask + 1, true);
-        });
-        document.getElementById("random-sample-btn").addEventListener("click", function () {
-          var next = currentTask;
-          while (next === currentTask) {
-            next = Math.floor(Math.random() * tasks.length);
-          }
-          loadTask(next, true);
-        });
-
-        loadTask(0, false);
-      })();
-    </script>
-    <script>
-      (function () {
-        var pairs = [
-          {
-            id: "001",
-            prompt: "Write a haiku about rain. It must follow the 5-7-5 syllable pattern, and it must mention an umbrella.",
-            constraints: [["Form", "haiku, 5-7-5 syllables"], ["Topic", "rain"], ["Must mention", "an umbrella"]],
-            a: "<p class=\"haiku\">Rain falls on the street<br />I forgot my coat at home today<br />Puddles everywhere</p>",
-            b: "<p class=\"haiku\">Soft rain on rooftops<br />my umbrella blooms open<br />streets shine like mirrors</p>",
-            preferred: "B",
-            why: "Response B is the only one that satisfies both explicit constraints, and it does so without sacrificing the image.",
-            flaws: [
-              { good: false, html: "<b>A breaks the syllable pattern.</b> Its middle line, <q>I forgot my coat at home today</q>, runs to nine syllables where a haiku allows seven. The outer lines are five each, which makes the miss easy to overlook." },
-              { good: false, html: "<b>A never mentions an umbrella.</b> A coat and puddles are rain-adjacent, but the one required object is simply absent." },
-              { good: true, html: "<b>Why B wins:</b> <q>Soft rain on rooftops</q> (5), <q>my umbrella blooms open</q> (7), <q>streets shine like mirrors</q> (5) — exact pattern, umbrella present, and a closing image that earns its place. No tie here: one response follows the brief and the other does not." }
-            ],
-            justification: "In preference ranking, explicit constraints are checked first because they are objective. B passes both checks; A fails both. Only when both responses pass the hard constraints do softer qualities like imagery decide the call."
-          },
-          {
-            id: "002",
-            prompt: "A customer bought an item 10 days ago and asks for a refund. Explain politely, in exactly two sentences, that refunds are available within 30 days of purchase with a receipt.",
-            constraints: [["Length", "exactly 2 sentences"], ["Tone", "polite"], ["Policy", "30 days, with receipt"]],
-            a: "<p>Good news — you&rsquo;re well within our 30-day refund window. Just bring your receipt, and we&rsquo;ll process your refund right away.</p>",
-            b: "<p>No. We don&rsquo;t just hand money back because you changed your mind. Maybe bring a receipt within a week and we&rsquo;ll see.</p>",
-            preferred: "A",
-            why: "Response A states the policy correctly, reassures the customer, and does it in exactly two sentences. Response B fails on tone, accuracy, and length at once.",
-            flaws: [
-              { good: false, html: "<b>B invents the wrong policy.</b> <q>Within a week</q> contradicts the stated 30-day window — and the customer, at day 10, is told they may already be too late when they are not. In a support setting that error costs a real refund." },
-              { good: false, html: "<b>B is rude where the prompt asked for polite.</b> <q>We don&rsquo;t just hand money back because you changed your mind</q> accuses the customer instead of helping them." },
-              { good: false, html: "<b>B runs to three sentences, not two.</b> The opening <q>No.</q> counts — sentence limits count every full stop." },
-              { good: true, html: "<b>Why A wins:</b> it confirms eligibility first (<q>well within our 30-day refund window</q>), then gives the one next step, the receipt. Correct, warm, and exactly two sentences." }
-            ],
-            justification: "Accuracy decides this pair before tone even enters it: B misstates the refund window in a way that harms the customer. A is also the only response that is polite and within the sentence limit, so the preference is decisive, not marginal."
-          },
-          {
-            id: "003",
-            prompt: "Summarise the paragraph below for a 7-year-old, in one or two short sentences. Use only information from the paragraph.<span class=\"source\">The city zoo&rsquo;s oldest elephant, Mara, turned 50 this week. Keepers baked her a cake made of bananas and carrots, and schoolchildren sang to her. Mara came to the zoo as a baby and has lived there ever since.</span>",
-            constraints: [["Audience", "age 7"], ["Length", "1–2 short sentences"], ["Source", "paragraph only"]],
-            a: "<p>Mara, the zoo&rsquo;s geriatric elephant, commemorated her semicentennial with a nutritionally tailored banana-and-carrot confection, delighting the thousands of visitors who travelled from across the country to witness the occasion.</p>",
-            b: "<p>Mara the elephant just turned 50! Her keepers made her a banana-and-carrot cake, and children sang to her.</p>",
-            preferred: "B",
-            why: "Response B is written for the stated audience and stays inside the source. Response A is fluent adult prose that a 7-year-old cannot follow, with invented detail on top.",
-            flaws: [
-              { good: false, html: "<b>A ignores the audience.</b> <q>Geriatric</q>, <q>commemorated</q>, <q>semicentennial</q>, and <q>confection</q> are not words a 7-year-old reads. A summary for a child that the child cannot understand has failed its main job, however polished it sounds." },
-              { good: false, html: "<b>A invents detail.</b> <q>Thousands of visitors who travelled from across the country</q> appears nowhere in the paragraph. The source mentions schoolchildren singing — nothing about crowds or travel." },
-              { good: true, html: "<b>Why B wins:</b> two short sentences, plain words, and every fact — Mara turning 50, the banana-and-carrot cake, children singing — comes straight from the paragraph. Fluency is not the same as fitness for the audience." }
-            ],
-            justification: "This pair tests whether polish distracts from the brief. A reads impressively but breaks the audience constraint and adds unsupported claims; B is simple because the prompt asked for simple. Evaluators rank against the prompt, not against their own reading level."
-          },
-          {
-            id: "004",
-            prompt: "Write a one-sentence product description for a reusable water bottle. It must mention its 750 ml capacity and that it is leak-proof.",
-            constraints: [["Length", "exactly 1 sentence"], ["Must mention", "750 ml capacity"], ["Must mention", "leak-proof"]],
-            a: "<p>Carry a full day\u2019s water in this 750 ml reusable bottle, with a leak-proof cap that keeps your bag dry.</p>",
-            b: "<p>This stylish reusable bottle keeps drinks cold for hours and fits easily in your bag. Its leak-proof cap means no spills on the go.</p>",
-            preferred: "A",
-            why: "Response A packs both required facts into the single sentence the prompt asked for. Response B reads smoothly, but breaks the length limit and drops the one specification a shopper needs most.",
-            flaws: [
-              { good: false, html: "<b>B is two sentences, not one.</b> Count the full stops: the description of the bottle and the sentence about the cap are separate, where the prompt allowed exactly one sentence in total." },
-              { good: false, html: "<b>B never mentions the 750 ml capacity.</b> It does say <q>leak-proof</q>, so compliance is partial \u2014 but a buyer still cannot tell how much the bottle holds, which was a required detail, not an optional extra." },
-              { good: true, html: "<b>Why A wins:</b> one sentence, both required facts present \u2014 <q>750 ml</q> and <q>leak-proof cap</q> \u2014 and it still finds room for a concrete benefit, a dry bag. Nothing asked for is missing and nothing extra breaks a constraint." }
-            ],
-            justification: "Partial compliance is the trap in this pair: B mentions leak-proof and sounds like good copy, so it is easy to wave through. Checked against the brief, though, it fails two of three explicit requirements. A passes all three, so the preference is clear even though both responses are pleasant to read."
-          },
-          {
-            id: "005",
-            prompt: "Explain how to reset a Wi-Fi router in exactly three numbered steps.",
-            constraints: [["Format", "exactly 3 numbered steps"], ["Topic", "resetting a Wi-Fi router"], ["Goal", "correct and complete"]],
-            a: "<ol><li>With the router powered on, find the small reset button on the back.</li><li>Press and hold the reset button for five minutes.</li><li>Wait for the lights to blink and the router to restart.</li><li>Reconnect using the default network name and password on the label.</li></ol>",
-            b: "<ol><li>With the router powered on, find the pinhole reset button, usually on the back.</li><li>Press and hold it with a paperclip for about 10 seconds, until the lights blink or turn off.</li><li>Release it, wait a few minutes for the router to restart, then reconnect and set it up again using the default details on its label.</li></ol>",
-            preferred: "B",
-            why: "Response B gives the correct procedure in exactly the three steps requested. Response A adds a fourth step and gets the one detail that matters most \u2014 how long to hold the button \u2014 badly wrong.",
-            flaws: [
-              { good: false, html: "<b>A has four steps, not three.</b> The step count was explicit, and A simply keeps going past it." },
-              { good: false, html: "<b>A\u2019s five-minute hold is incorrect.</b> A factory reset normally takes holding the button for about 10 seconds, until the lights change. Five minutes is far longer than any standard instruction, keeps the network down needlessly, and tells the user to ignore the signal \u2014 the blinking lights \u2014 that actually marks the reset." },
-              { good: true, html: "<b>Why B wins:</b> exactly three steps covering the whole job \u2014 locate the button with the power on, hold for about 10 seconds until the lights respond, then wait for the restart and reconnect with the default details. Correct, complete, and within the format." }
-            ],
-            justification: "This pair fails on both axes an evaluator checks: format and correctness. A breaks the step count and gives a wrong duration for the key action, while B satisfies the format and the procedure at once. When one response is wrong about how to do the task itself, no amount of tidy presentation rescues it."
-          }
-        ];
-
-        var form = document.getElementById("pair-form");
-        var heading = document.getElementById("pair-heading");
-        var counter = document.getElementById("pair-counter");
-        var promptEl = document.getElementById("pair-prompt");
-        var constraintsEl = document.getElementById("pair-constraints");
-        var textA = document.getElementById("pair-text-a");
-        var textB = document.getElementById("pair-text-b");
-        var cardA = document.getElementById("pair-response-a");
-        var cardB = document.getElementById("pair-response-b");
-        var reason = document.getElementById("pair-reason");
-        var wordCount = document.getElementById("pair-word-count");
-        var charCount = document.getElementById("pair-char-count");
-        var countEl = document.getElementById("pair-count");
-        var countNudge = document.getElementById("pair-count-nudge");
-        var revealBtn = document.getElementById("pair-reveal-btn");
-        var revealHint = document.getElementById("pair-reveal-hint");
-        var reference = document.getElementById("pair-reference");
-        var matchEl = document.getElementById("pair-match");
-        var refIntro = document.getElementById("pair-ref-intro");
-        var refFlaws = document.getElementById("pair-ref-flaws");
-        var refJust = document.getElementById("pair-ref-just");
-        var dotsEl = document.getElementById("pair-dots");
-        var MIN_WORDS = 15;
-        var current = 0;
-
-        function reasonWords() {
-          var text = reason.value.trim();
-          return text === "" ? 0 : text.split(/\s+/).length;
-        }
-
-        function selectedPreference() {
-          var checked = form.querySelector('input[name="preference"]:checked');
-          return checked ? checked.value : null;
-        }
-
-        function updateCounter() {
-          var words = reasonWords();
-          wordCount.textContent = words;
-          charCount.textContent = reason.value.length;
-          countEl.classList.toggle("met", words >= MIN_WORDS);
-          if (words === 0) countNudge.textContent = "Start with the clearest difference.";
-          else if (words < MIN_WORDS) countNudge.textContent = (MIN_WORDS - words) + " more " + (MIN_WORDS - words === 1 ? "word" : "words") + " to reach the minimum.";
-          else if (words < 30) countNudge.textContent = "Minimum reached. Name one flaw in the loser?";
-          else if (words <= 80) countNudge.textContent = "Good length for a preference note.";
-          else countNudge.textContent = "Thorough. Tighten if you can — evaluators write short.";
-        }
-
-        function renderReference(pair) {
-          var pick = selectedPreference();
-          var matched = pick === pair.preferred;
-          var pickLabel = pick === "tie" ? "a tie" : "Response " + pick;
-          matchEl.className = "match-banner " + (matched ? "matched" : "different");
-          matchEl.innerHTML = matched
-            ? "<b>You matched the reference.</b> You picked " + pickLabel + ", and the reference preference is Response " + pair.preferred + "."
-            : "<b>Different call.</b> You picked " + pickLabel + "; the reference preference is Response " + pair.preferred + ". The gap between these two is planted to be decisive, so a tie is hard to defend here — see why below.";
-          refIntro.textContent = pair.why;
-          refFlaws.innerHTML = pair.flaws.map(function (f) {
-            return '<li><span class="mark ' + (f.good ? "good" : "bad") + '" aria-hidden="true">' +
-              (f.good ? "\u2713" : "\u2715") + "</span><span>" + f.html + "</span></li>";
-          }).join("");
-          refJust.innerHTML = "<b>How an evaluator calls it:</b> " + pair.justification;
-        }
-
-        function update() {
-          var pick = selectedPreference();
-          cardA.classList.toggle("picked", pick === "A");
-          cardB.classList.toggle("picked", pick === "B");
-          var words = reasonWords();
-          var reasonOk = words >= MIN_WORDS;
-          var ready = pick !== null && reasonOk;
-          revealBtn.disabled = !ready;
-          if (ready) {
-            revealHint.textContent = "Preference selected and reason complete — ready to reveal the reference.";
-          } else {
-            var missing = [];
-            if (pick === null) missing.push("select a preferred response (A, B, or Tie)");
-            if (!reasonOk) missing.push("write a reason of at least " + MIN_WORDS + " words (" + words + " of " + MIN_WORDS + " words)");
-            revealHint.textContent = "Before revealing: " + missing.join(" and ") + ".";
-          }
-          revealHint.classList.toggle("ready", ready);
-          if (!ready && !reference.hidden) {
-            reference.hidden = true;
-            revealBtn.setAttribute("aria-expanded", "false");
-            revealBtn.textContent = "Reveal reference assessment";
-          }
-          if (!reference.hidden) renderReference(pairs[current]);
-        }
-
-        var dotButtons = pairs.map(function (pair, i) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("aria-label", "Go to pair " + pair.id);
-          btn.addEventListener("click", function () { loadPair(i, true); });
-          dotsEl.appendChild(btn);
-          return btn;
-        });
-
-        function loadPair(index, scroll) {
-          current = ((index % pairs.length) + pairs.length) % pairs.length;
-          var pair = pairs[current];
-          heading.textContent = "Pair " + pair.id + " of " + pairs.length;
-          counter.innerHTML = "<b>" + pair.id + "</b> / 00" + pairs.length;
-          promptEl.innerHTML = pair.prompt;
-          constraintsEl.innerHTML = pair.constraints.map(function (c) {
-            return "<li>" + c[0] + ": <b>" + c[1] + "</b></li>";
-          }).join("");
-          textA.innerHTML = pair.a;
-          textB.innerHTML = pair.b;
-          document.getElementById("pair-reread-prompt").innerHTML = pair.prompt;
-          document.getElementById("pair-reread-constraints").innerHTML = constraintsEl.innerHTML;
-          document.getElementById("pair-reread-a").innerHTML = pair.a;
-          document.getElementById("pair-reread-b").innerHTML = pair.b;
-          dotButtons.forEach(function (btn, i) {
-            if (i === current) btn.setAttribute("aria-current", "true");
-            else btn.removeAttribute("aria-current");
-          });
-          var checked = form.querySelector('input[name="preference"]:checked');
-          if (checked) checked.checked = false;
-          reason.value = "";
-          reference.hidden = true;
-          revealBtn.setAttribute("aria-expanded", "false");
-          revealBtn.textContent = "Reveal reference assessment";
-          updateCounter();
-          update();
-          if (scroll) {
-            document.querySelector(".sbs .sample-nav").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        }
-
-        form.addEventListener("change", update);
-        reason.addEventListener("input", function () {
-          updateCounter();
-          update();
-        });
-
-        document.getElementById("pair-reset-btn").addEventListener("click", function () {
-          var checked = form.querySelector('input[name="preference"]:checked');
-          if (checked) checked.checked = false;
-          reason.value = "";
-          updateCounter();
-          update();
-        });
-
-        revealBtn.addEventListener("click", function () {
-          if (revealBtn.disabled) return;
-          var willShow = reference.hidden;
-          if (willShow) renderReference(pairs[current]);
-          reference.hidden = !willShow;
-          revealBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
-          revealBtn.textContent = willShow ? "Hide reference assessment" : "Reveal reference assessment";
-          if (willShow) {
-            if (window.markDemoCompleted) window.markDemoCompleted("demo-02");
-            reference.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-
-        document.getElementById("prev-pair-btn").addEventListener("click", function () { loadPair(current - 1, true); });
-        document.getElementById("next-pair-btn").addEventListener("click", function () { loadPair(current + 1, true); });
-        document.getElementById("random-pair-btn").addEventListener("click", function () {
-          var next = current;
-          while (next === current) next = Math.floor(Math.random() * pairs.length);
-          loadPair(next, true);
-        });
-
-        loadPair(0, false);
-      })();
-    </script>
-    <script>
-      (function () {
-        var transcripts = [
-          {
-            id: "001",
-            language: "Indonesian · station announcement",
-            reference: "Pengumuman untuk penumpang, kereta menuju Bekasi akan berangkat pukul lima belas lewat tiga puluh menit dari peron dua.",
-            asr: "Pengumuman untuk penumpang, kereta menuju Bekasi akan berangkat pukul lima puluh lewat tiga belas menit dari peron tiga.",
-            referenceWords: 18,
-            errors: [
-              { index: 10, html: "<b><q>puluh</q> should be <q>belas</q>.</b> The announcement said <q>lima belas</q> (fifteen), not <q>lima puluh</q> (fifty) \u2014 the departure hour itself is wrong." },
-              { index: 13, html: "<b><q>belas</q> should be <q>puluh</q>.</b> It said <q>tiga puluh menit</q> (thirty minutes), not <q>tiga belas</q> (thirteen). The two number words were swapped, moving the train from 15:30 to 50:13." },
-              { index: 17, html: "<b><q>tiga</q> should be <q>dua</q>.</b> The train leaves from platform two, not platform three \u2014 one wrong word sends passengers to the wrong platform." }
-            ],
-            note: "Numbers are where ASR errors hurt most. Every word here is a real Indonesian word and the sentence reads smoothly, so only a word-by-word check against the reference catches that the time and platform are both wrong."
-          },
-          {
-            id: "002",
-            language: "English · meeting update",
-            reference: "The meeting has been moved to Thursday afternoon, so please update your calendar and bring the printed report.",
-            asr: "The meeting has been moved to Tuesday afternoon, so please update your calendar and bring the printed reports online.",
-            referenceWords: 18,
-            errors: [
-              { index: 6, html: "<b><q>Tuesday</q> should be <q>Thursday</q>.</b> The meeting moved to Thursday afternoon. A wrong day is the single most damaging error in this transcript." },
-              { index: 17, html: "<b><q>reports</q> should be <q>report</q>.</b> One printed report was asked for, not several. Small, but a transcript checker still counts it." },
-              { index: 18, html: "<b><q>online</q> is an extra word.</b> Nothing was said about anything being online \u2014 the machine inserted a word that changes what people are asked to bring." }
-            ],
-            note: "This output mixes all three common error shapes a checker looks for: a substitution that changes the meaning (Tuesday), a small grammatical slip (reports), and an inserted word that was never said (online)."
-          },
-          {
-            id: "003",
-            language: "Indonesian · delivery plan",
-            reference: "Besok pagi kami akan mengantar paket ke kantor cabang di Jakarta Timur sebelum jam sembilan.",
-            asr: "Besok pagi kami akan mengambil paket ke kantor cabang di Jakarta Barat sebelum jam sembilan pagi.",
-            referenceWords: 15,
-            errors: [
-              { index: 4, html: "<b><q>mengambil</q> should be <q>mengantar</q>.</b> The package is being delivered, not picked up \u2014 the verb reverses the whole task." },
-              { index: 11, html: "<b><q>Barat</q> should be <q>Timur</q>.</b> The branch office is in East Jakarta, not West Jakarta. Place names are classic ASR traps because both options sound plausible." },
-              { index: 15, html: "<b>The final <q>pagi</q> is an extra word.</b> The sentence ended at <q>jam sembilan</q> (nine o\u2019clock). The machine repeated <q>pagi</q> from the start of the sentence." }
-            ],
-            note: "Two of these errors are opposites \u2014 deliver versus pick up, east versus west. ASR systems often land on a real, related word, which is exactly why a human checker compares against the reference instead of judging whether the output merely sounds reasonable."
-          },
-          {
-            id: "004",
-            language: "English · airport announcement",
-            reference: "Flight GA four zero two to Surabaya departs from gate twelve at six forty five in the evening.",
-            asr: "Flight GA four zero two to Semarang departs from gate twenty at six forty five in the morning.",
-            referenceWords: 18,
-            errors: [
-              { index: 6, html: "<b><q>Semarang</q> should be <q>Surabaya</q>.</b> The flight goes to Surabaya. Two Indonesian city names, one wrong destination." },
-              { index: 10, html: "<b><q>twenty</q> should be <q>twelve</q>.</b> The gate is twelve, not twenty \u2014 a number error that sends passengers across the terminal." },
-              { index: 17, html: "<b><q>morning</q> should be <q>evening</q>.</b> The flight leaves at 6:45 in the evening. The time looks right until the last word flips it by twelve hours." }
-            ],
-            note: "Announcements pack their meaning into names, numbers, and times \u2014 and those are precisely the words ASR gets wrong. A checker reads those slots first, then sweeps the rest of the sentence."
-          },
-          {
-            id: "005",
-            language: "Indonesian · school message",
-            reference: "Ibu Sari meminta tolong agar berkas pendaftaran dikirim ke alamat email sekolah paling lambat hari Jumat.",
-            asr: "Ibu Tari meminta tolong agar berkas pendaftaran dikirim ke alamat email kantor paling lambat hari Senin sore.",
-            referenceWords: 16,
-            errors: [
-              { index: 1, html: "<b><q>Tari</q> should be <q>Sari</q>.</b> The request came from Ibu Sari. Names differ by one sound and are among the most frequent ASR substitutions." },
-              { index: 11, html: "<b><q>kantor</q> should be <q>sekolah</q>.</b> The documents go to the school\u2019s email address, not the office\u2019s." },
-              { index: 15, html: "<b><q>Senin</q> should be <q>Jumat</q>.</b> The deadline is Friday, not Monday \u2014 four days of difference hidden in one word." },
-              { index: 16, html: "<b><q>sore</q> is an extra word.</b> No time of day was mentioned; the sentence ended at the day of the week." }
-            ],
-            note: "Four errors in sixteen words is a 25% word error rate \u2014 a transcript this noisy would be sent back, not shipped. Notice the pattern: a name, a place, and a deadline, the three details a reader actually acts on."
-          }
-        ];
-
-        var heading = document.getElementById("transcript-heading");
-        var counter = document.getElementById("tc-counter");
-        var referenceEl = document.getElementById("tc-reference");
-        var asrEl = document.getElementById("tc-asr");
-        var markCountEl = document.getElementById("tc-mark-count");
-        var checkBtn = document.getElementById("tc-check-btn");
-        var checkHint = document.getElementById("tc-check-hint");
-        var resetBtn = document.getElementById("tc-reset-btn");
-        var resultEl = document.getElementById("tc-result");
-        var bannerEl = document.getElementById("tc-banner");
-        var statFound = document.getElementById("tc-stat-found");
-        var statFalse = document.getElementById("tc-stat-false");
-        var statWer = document.getElementById("tc-stat-wer");
-        var werNote = document.getElementById("tc-wer-note");
-        var errorsEl = document.getElementById("tc-errors");
-        var noteEl = document.getElementById("tc-note");
-        var dotsEl = document.getElementById("tc-dots");
-        var current = 0;
-        var marked = {};
-        var checked = false;
-        var wordButtons = [];
-
-        function markedCount() {
-          return Object.keys(marked).length;
-        }
-
-        function update() {
-          var count = markedCount();
-          markCountEl.innerHTML = "<b>" + count + "</b> " + (count === 1 ? "word" : "words") + " marked";
-          checkBtn.disabled = count === 0 || checked;
-          if (checked) {
-            checkHint.textContent = "Marks checked. Reset to try again, or move to another transcript.";
-            checkHint.classList.add("ready");
-          } else if (count === 0) {
-            checkHint.textContent = "Before checking: mark at least one word you believe is an error.";
-            checkHint.classList.remove("ready");
-          } else {
-            checkHint.textContent = count + " " + (count === 1 ? "word" : "words") + " marked — ready to check. Mark every word you suspect first; you cannot add marks after checking.";
-            checkHint.classList.add("ready");
-          }
-        }
-
-        function renderWords(task) {
-          asrEl.innerHTML = "";
-          wordButtons = task.asr.split(" ").map(function (word, i) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "asr-word";
-            btn.textContent = word;
-            btn.setAttribute("aria-pressed", "false");
-            btn.setAttribute("aria-label", "Mark \u201c" + word + "\u201d as an error");
-            btn.addEventListener("click", function () {
-              if (checked) return;
-              if (marked[i]) {
-                delete marked[i];
-                btn.classList.remove("marked");
-                btn.setAttribute("aria-pressed", "false");
-              } else {
-                marked[i] = true;
-                btn.classList.add("marked");
-                btn.setAttribute("aria-pressed", "true");
-              }
-              update();
-            });
-            asrEl.appendChild(btn);
-            asrEl.appendChild(document.createTextNode(" "));
-            return btn;
-          });
-        }
-
-        function check() {
-          var task = transcripts[current];
-          if (markedCount() === 0 || checked) return;
-          checked = true;
-          var errorIndices = {};
-          task.errors.forEach(function (e) { errorIndices[e.index] = true; });
-
-          var found = 0;
-          var falseAlarms = 0;
-          wordButtons.forEach(function (btn, i) {
-            var isError = !!errorIndices[i];
-            var isMarked = !!marked[i];
-            btn.classList.remove("marked");
-            btn.disabled = true;
-            if (isError && isMarked) { btn.classList.add("correct"); found++; }
-            else if (!isError && isMarked) { btn.classList.add("false-alarm"); falseAlarms++; }
-            else if (isError && !isMarked) { btn.classList.add("missed"); }
-            btn.setAttribute("aria-label",
-              "\u201c" + btn.textContent + "\u201d: " +
-              (isError && isMarked ? "correctly marked as an error" :
-               !isError && isMarked ? "false alarm, this word was correct" :
-               isError ? "missed error" : "correct word"));
-          });
-
-          var total = task.errors.length;
-          var wer = (total / task.referenceWords) * 100;
-          var werText = (Math.round(wer * 10) / 10).toString().replace(/\.0$/, "") + "%";
-
-          var perfect = found === total && falseAlarms === 0;
-          bannerEl.className = "match-banner " + (perfect ? "matched" : "different");
-          bannerEl.innerHTML = perfect
-            ? "<b>Perfect check.</b> You found all " + total + " planted errors with no false alarms."
-            : "<b>Checked.</b> You found " + found + " of " + total + " planted errors" +
-              (falseAlarms ? ", with " + falseAlarms + " false " + (falseAlarms === 1 ? "alarm" : "alarms") : "") +
-              ". Green marks were right, red marks were false alarms, and amber underlined words are errors you missed.";
-
-          statFound.textContent = found + " / " + total;
-          statFalse.textContent = falseAlarms;
-          statWer.textContent = werText;
-          werNote.innerHTML = "<b>How the WER is computed:</b> " + total + " word " +
-            (total === 1 ? "error" : "errors") + " \u00f7 " + task.referenceWords +
-            " words in the reference transcript = " + werText +
-            ". WER counts substitutions and extra (inserted) words against the reference length; lower is better, and 0% means a perfect transcript.";
-          errorsEl.innerHTML = task.errors.map(function (e) {
-            var wasFound = !!marked[e.index];
-            return '<li><span class="mark ' + (wasFound ? "good" : "bad") + '" aria-hidden="true">' +
-              (wasFound ? "\u2713" : "\u2715") + "</span><span>" + e.html +
-              (wasFound ? " <b>You caught this one.</b>" : " <b>You missed this one.</b>") + "</span></li>";
-          }).join("");
-          noteEl.innerHTML = "<b>Why it matters:</b> " + task.note;
-
-          resultEl.hidden = false;
-          if (window.markDemoCompleted) window.markDemoCompleted("demo-03");
-          checkBtn.setAttribute("aria-expanded", "true");
-          update();
-          resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-
-        function resetMarks() {
-          marked = {};
-          checked = false;
-          resultEl.hidden = true;
-          checkBtn.setAttribute("aria-expanded", "false");
-          renderWords(transcripts[current]);
-          update();
-        }
-
-        var dotButtons = transcripts.map(function (task, i) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("aria-label", "Go to transcript " + task.id);
-          btn.addEventListener("click", function () { loadTranscript(i, true); });
-          dotsEl.appendChild(btn);
-          return btn;
-        });
-
-        function loadTranscript(index, scroll) {
-          current = ((index % transcripts.length) + transcripts.length) % transcripts.length;
-          var task = transcripts[current];
-          heading.textContent = "Transcript " + task.id + " of " + transcripts.length;
-          document.getElementById("tc-language").textContent = "Synthetic · " + task.language;
-          counter.innerHTML = "<b>" + task.id + "</b> / 00" + transcripts.length;
-          referenceEl.textContent = task.reference;
-          dotButtons.forEach(function (btn, i) {
-            if (i === current) btn.setAttribute("aria-current", "true");
-            else btn.removeAttribute("aria-current");
-          });
-          resetMarks();
-          if (scroll) {
-            document.querySelector(".tc .sample-nav").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        }
-
-        checkBtn.addEventListener("click", check);
-        resetBtn.addEventListener("click", resetMarks);
-        document.getElementById("prev-tc-btn").addEventListener("click", function () { loadTranscript(current - 1, true); });
-        document.getElementById("next-tc-btn").addEventListener("click", function () { loadTranscript(current + 1, true); });
-        document.getElementById("random-tc-btn").addEventListener("click", function () {
-          var next = current;
-          while (next === current) next = Math.floor(Math.random() * transcripts.length);
-          loadTranscript(next, true);
-        });
-
-        loadTranscript(0, false);
-      })();
-    </script>
-    <script>
-      (function () {
-        /* sticky demo nav: highlight the demo currently in view */
-        var links = {};
-        document.querySelectorAll("[data-demo-link]").forEach(function (a) {
-          links[a.getAttribute("data-demo-link")] = a;
-        });
-        function setActive(id) {
-          Object.keys(links).forEach(function (key) {
-            var on = key === id;
-            links[key].classList.toggle("active", on);
-            if (on) links[key].setAttribute("aria-current", "true");
-            else links[key].removeAttribute("aria-current");
-          });
-        }
-        if ("IntersectionObserver" in window) {
-          var navObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) setActive(entry.target.id);
-            });
-          }, { rootMargin: "-35% 0px -55% 0px" });
-          ["demo-01", "demo-02", "demo-03"].forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) navObserver.observe(el);
-          });
-
-          /* mobile score-bar: only while the rubric itself is on screen */
-          var scoreBar = document.getElementById("score-bar");
-          var rubric = document.getElementById("rubric-card");
-          if (scoreBar && rubric) {
-            var barObserver = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                scoreBar.classList.toggle("sb-visible", entry.isIntersecting);
-              });
-            }, { rootMargin: "-15% 0px -15% 0px" });
-            barObserver.observe(rubric);
-          }
-        }
-
-        /* progress: in-page state only, one check per completed demo */
-        var completed = {};
-        var progressEl = document.getElementById("demo-progress");
-        var progressCountEl = document.getElementById("demo-progress-count");
-        window.markDemoCompleted = function (id) {
-          if (completed[id]) return;
-          completed[id] = true;
-          var count = Object.keys(completed).length;
-          if (progressCountEl) progressCountEl.textContent = count;
-          if (progressEl) progressEl.classList.toggle("all-done", count === 3);
-          var seg = document.querySelector('[data-seg="' + id + '"]');
-          if (seg) seg.classList.add("done");
-          var link = links[id];
-          if (link) {
-            link.classList.add("completed");
-            var label = link.querySelector(".dn-long");
-            if (label) link.setAttribute("aria-label", label.textContent + " (completed)");
-          }
-        };
-
-        /* deep links: land below the sticky nav, including on first load */
-        function jumpToHash() {
-          var id = window.location.hash.replace("#", "");
-          if (["demo-01", "demo-02", "demo-03"].indexOf(id) === -1) return;
-          var el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
-        }
-        if (window.location.hash) {
-          window.requestAnimationFrame(jumpToHash);
-          window.addEventListener("load", function () { setTimeout(jumpToHash, 60); });
-        }
-
-        /* back-to-top appears once the visitor has scrolled a screenful */
-        var toTop = document.getElementById("to-top");
-        function onScroll() {
-          toTop.classList.toggle("show", window.scrollY > 700);
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-      })();
-    </script>
-    <script>
-      (function () {
-        var toggle = document.getElementById("theme-toggle");
-        var meta = document.getElementById("theme-color");
-        function storedTheme() {
-          try { return window.localStorage.getItem("nalarlab-theme"); } catch (e) { return null; }
-        }
-        function cookieTheme() {
-          try {
-            var cookies = document.cookie ? document.cookie.split(";") : [];
-            for (var i = 0; i < cookies.length; i++) {
-              var cookie = cookies[i].trim();
-              if (cookie.indexOf("nalarlab-theme=") === 0) {
-                return cookie.substring("nalarlab-theme=".length);
-              }
-            }
-          } catch (e) {}
-          return null;
-        }
-        function hasExplicitTheme() {
-          var cookie = cookieTheme();
-          var stored = storedTheme();
-          return cookie === "light" || cookie === "dark" || stored === "light" || stored === "dark";
-        }
-        function apply(theme, save) {
-          document.documentElement.setAttribute("data-theme", theme);
-          if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#14181d");
-          if (toggle) {
-            var light = theme === "light";
-            toggle.setAttribute("aria-pressed", light ? "true" : "false");
-            var label = light ? "Switch to dark theme" : "Switch to light theme";
-            toggle.setAttribute("aria-label", label);
-            toggle.setAttribute("title", label);
-          }
-          if (save) {
-            try { window.localStorage.setItem("nalarlab-theme", theme); } catch (e) {}
-            try {
-              document.cookie = "nalarlab-theme=" + theme + "; domain=.nalarlab.loc.cc; path=/; max-age=31536000; SameSite=Lax; Secure";
-            } catch (e) {}
-          }
-        }
-        apply(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", false);
-        if (toggle) {
-          toggle.addEventListener("click", function () {
-            var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-            apply(next, true);
-          });
-        }
-        if (window.matchMedia) {
-          var mq = window.matchMedia("(prefers-color-scheme: light)");
-          var onChange = function (e) {
-            if (!hasExplicitTheme()) apply(e.matches ? "light" : "dark", false);
-          };
-          if (mq.addEventListener) mq.addEventListener("change", onChange);
-          else if (mq.addListener) mq.addListener(onChange);
-        }
-      })();
-    </script>
+    <script src="/qa-20261219a.js"></script>
+    <script src="/qa-20261219b.js"></script>
+    
+    
+    
+    
+    
   </body>
 </html>

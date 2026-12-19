@@ -17,3 +17,9 @@ Live at https://nalarlab.loc.cc
 ## Deploy
 
 Static sites, deployed to Cloudflare Pages as projects: `nalarlab` (root folder), `nalarqa` (the `qa/` folder), `nalarit` (the `it/` folder), and `nalartemplates` (the `templates/` folder). Any static host works: serve the folder as-is.
+
+## Quality assurance
+
+Manual cross-device QA (mobile phone and desktop) is documented in
+[TESTING.md](TESTING.md) — test cases, environments, and checklist — with
+real defects found and verified fixed in [BUGS.md](BUGS.md).

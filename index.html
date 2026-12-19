@@ -185,6 +185,10 @@
   .sample dl{margin:18px 0 0;display:grid;gap:12px}
   .sample dt{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
   .sample dd{margin:4px 0 0;color:var(--ink-2);line-height:1.58;font-size:.93rem}
+  .sample-wide{grid-column:1/-1}
+  .sample-wide>p{max-width:780px}
+  .sample-wide dl{grid-template-columns:1fr 1fr;gap:12px 32px}
+  .sample .card-link{margin-top:16px}
 
   /* skills */
   .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -252,6 +256,7 @@
     .section{padding-top:58px}
     .section-head{flex-direction:column;align-items:flex-start;gap:6px}
     .cards,.samples{grid-template-columns:1fr}
+    .sample-wide dl{grid-template-columns:1fr}
     .exp-row{grid-template-columns:1fr;gap:8px;padding:22px}
     .contact{margin-top:64px} /* keep wrap centering */
     .toast{top:118px}
@@ -334,7 +339,7 @@
       <div class="proof-item"><div class="proof-num">100<small>+</small></div><div class="proof-lab">Audio / TTS &amp; transcription tasks</div></div>
       <div class="proof-item"><div class="proof-num">C2 <small>87/100</small></div><div class="proof-lab">EF SET English certificate</div></div>
       <div class="proof-item"><div class="proof-num">7</div><div class="proof-lab">Website templates, live demos</div></div>
-      <div class="proof-item"><div class="proof-num">2</div><div class="proof-lab">Interactive evaluation demos</div></div>
+      <div class="proof-item"><div class="proof-num">2</div><div class="proof-lab">Interactive playgrounds to try</div></div>
     </div>
   </div>
 
@@ -344,7 +349,7 @@
       <div>
         <p class="kicker">Live work</p>
         <h2>Selected work, live and on paper</h2>
-        <p class="section-note">Things you can open right now — seven website templates and two interactive demos. No screenshots-only portfolio.</p>
+        <p class="section-note">Things you can open right now — seven website templates and two interactive playgrounds. No screenshots-only portfolio.</p>
       </div>
     </div>
     <div class="cards">
@@ -375,7 +380,7 @@
             <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
             <h3>Interactive Demos</h3>
           </div>
-          <p>Two hands-on demos in one place: evaluate AI responses like an evaluator, or work a support ticket like a technician.</p>
+          <p>Two hands-on playgrounds in one place: evaluate AI responses like an evaluator, or work a support ticket like a technician.</p>
           <div class="tags"><span class="tag">AI Evaluation &amp; QA</span><span class="tag">IT Support</span><span class="tag">Try it yourself</span></div>
           <button type="button" class="card-link card-link-btn" id="demos-btn" aria-expanded="false" aria-controls="demo-chooser">Choose a demo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -396,7 +401,7 @@
           <div class="chooser-opt">
             <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
             <h4>AI Evaluation &amp; QA Playground</h4>
-            <p><strong>Try it:</strong> score a model response with a rubric, compare two answers side by side, and check a transcript for errors.</p>
+            <p><strong>Try it:</strong> four demos — score a model response with a rubric, compare two answers side by side, check a transcript for errors, and audit synthetic business records.</p>
             <a class="btn btn-primary" href="https://qa.nalarlab.loc.cc/" target="_blank" rel="noopener">Open QA Playground
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
           </div>
@@ -418,7 +423,7 @@
       <div>
         <p class="kicker">Evaluation samples</p>
         <h2>How the judgment works</h2>
-        <p class="section-note">Method, not claims — what gets checked, and how a label gets decided, in four kinds of work.</p>
+        <p class="section-note">Method, not claims — what gets checked, and how a label gets decided, in five kinds of work.</p>
       </div>
       <a class="head-link" href="https://qa.nalarlab.loc.cc/" target="_blank" rel="noopener">Try it in the playground
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
@@ -462,6 +467,18 @@
           <div><dt>What I check</dt><dd>Meaning preserved, register and tone, idiom handled naturally, and terms a local reader would actually use.</dd></div>
           <div><dt>How I decide</dt><dd>Read it as the target audience would; if a sentence sounds translated, it gets flagged with a natural alternative.</dd></div>
         </dl>
+      </article>
+
+      <article class="sample sample-wide">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+        <h3>Simulated business record audit</h3>
+        <p>Synthetic business records checked before an AI agent is tested in them — so a failed run points at the agent, not at broken data. Every record in the demo is made up; no client data.</p>
+        <dl>
+          <div><dt>What I check</dt><dd>Numbers and dates that agree across records, a correct outcome that can actually be found in them, a rubric that only asks for what the records support, and no answer leaking into the task itself.</dd></div>
+          <div><dt>How I decide</dt><dd>Approve it only when the task is solvable as written. Otherwise send it back with a short audit note naming the record, the mismatch, and the fix needed before testing.</dd></div>
+        </dl>
+        <a class="card-link" href="https://qa.nalarlab.loc.cc/#demo-04" target="_blank" rel="noopener">Try the record audit — Demo 04
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
       </article>
     </div>
   </section>

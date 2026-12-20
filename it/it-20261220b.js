@@ -667,38 +667,3 @@
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 })();
-
-;
-
-(function(){
-  var btn=document.getElementById("themeToggle"),meta=document.getElementById("themeColor");
-  function storedTheme(){try{return localStorage.getItem("nalarlab-theme");}catch(e){return null;}}
-  function cookieTheme(){try{var cs=document.cookie?document.cookie.split(";"):[];for(var i=0;i<cs.length;i++){var k=cs[i].trim();if(k.indexOf("nalarlab-theme=")===0)return k.substring(15);}}catch(e){}return null;}
-  function hasExplicitTheme(){var c=cookieTheme(),st=storedTheme();return c==="light"||c==="dark"||st==="light"||st==="dark";}
-  function apply(t,persist){
-    document.documentElement.setAttribute("data-theme",t);
-    document.documentElement.style.colorScheme=t;
-    if(meta)meta.setAttribute("content",t==="light"?"#ffffff":"#14181d");
-    var light=t==="light";
-    if(btn){
-      btn.setAttribute("aria-pressed",light?"true":"false");
-      var label=light?"Switch to dark theme":"Switch to light theme";
-      btn.setAttribute("aria-label",label);
-      btn.setAttribute("title",label);
-    }
-    if(persist){
-      try{localStorage.setItem("nalarlab-theme",t);}catch(e){}
-      try{document.cookie="nalarlab-theme="+t+"; domain=.nalarlab.loc.cc; path=/; max-age=31536000; SameSite=Lax; Secure";}catch(e){}
-    }
-  }
-  apply(document.documentElement.getAttribute("data-theme")==="light"?"light":"dark",false);
-  if(btn)btn.addEventListener("click",function(){
-    apply(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light",true);
-  });
-  if(window.matchMedia){
-    var mq=window.matchMedia("(prefers-color-scheme: light)");
-    var onChange=function(e){if(!hasExplicitTheme())apply(e.matches?"light":"dark",false);};
-    if(mq.addEventListener)mq.addEventListener("change",onChange);
-    else if(mq.addListener)mq.addListener(onChange);
-  }
-})();

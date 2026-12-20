@@ -180,7 +180,7 @@
   .sticky-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;line-height:1.25;white-space:nowrap;transition:background .15s ease,color .15s ease}
   .sticky-nav a:hover{color:var(--text);background:var(--blue-soft)}
   .sticky-nav a.active{color:#fff;background:var(--blue)}
-  .sticky-nav a:focus-visible,.theme-toggle:focus-visible,.to-top:focus-visible,.next-demo:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+  .sticky-nav a:focus-visible,.to-top:focus-visible,.next-demo:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
   .sticky-nav .sn-num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--blue-bright)}
   .sticky-nav a.active .sn-num{color:rgba(255,255,255,.85)}
   .sticky-nav .sn-check{display:none;place-items:center;width:18px;height:18px;border-radius:50%;flex:none;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.55);color:#6ee7b7;font-size:11px;font-weight:700;line-height:1}
@@ -247,12 +247,6 @@
   [data-theme="light"] .sticky-nav a.active.done .sn-check{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6);color:#fff}
   [data-theme="light"] .to-top{background:rgba(255,255,255,.95);box-shadow:0 14px 34px rgba(15,23,42,.16)}
   [data-theme="light"] :focus-visible{outline-color:#1d4ed8}
-  .theme-toggle{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel);color:var(--muted);cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
-  .theme-toggle:hover{color:var(--blue-bright);border-color:var(--blue)}
-  .theme-toggle .icon-moon{display:none}
-  [data-theme="light"] .theme-toggle .icon-sun{display:none}
-  [data-theme="light"] .theme-toggle .icon-moon{display:block}
-  [data-theme="light"] .theme-toggle:focus-visible,[data-theme="light"] .to-top:focus-visible{outline-color:#1d4ed8}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Style A industrial catalogue skin (2026-12-20) */

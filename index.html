@@ -50,6 +50,8 @@ h3{font-size:1.08rem;font-weight:700;margin:0 0 6px}
 .btn.primary{background:#14181a;color:#f6f8f7}
 .btn.primary:hover{background:#d97706;border-color:#d97706;color:#14181a}
 .btn:not(.primary):hover{background:#14181a;color:#f6f8f7}
+.btn svg{width:19px;height:19px;flex:none}
+.contact-actions{margin-bottom:8px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #14181a;border-bottom:1px solid #d8dedb}
 .stat{padding:20px 18px 20px 0;border-right:1px solid #e2e8e5}
 .stat+.stat{padding-left:18px}
@@ -66,7 +68,7 @@ a.row:hover{background:#eef2f0}
 .row .go::after{content:" →";color:#d97706}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
 .tags span{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid #c3ccc7;padding:4px 9px;color:#46514b}
-.row img.thumb{width:100%;max-width:520px;border:1px solid #d8dedb;margin-top:14px}
+.row img.thumb{width:100%;max-width:520px;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid #d8dedb;margin-top:14px}
 .sample{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:24px 4px;border-bottom:1px solid #d8dedb}
 .sample p{margin:0 0 10px;color:#46514b;max-width:52em}
 .sample .pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
@@ -151,7 +153,7 @@ footer{border-top:1px solid #d8dedb;margin-top:56px;padding-top:20px;display:fle
       <p class="lede">Generalist AI evaluator and trainer working across AI safety, Indonesian language, and audio — who also builds interactive demos and website templates, so the judgment behind the work is something you can open, click, and check.</p>
       <div class="cta-row">
         <a class="btn primary" href="#work">View live work</a>
-        <a class="btn" href="/Yanuar_Ramadhan_CV.pdf">Download CV</a>
+        <a class="btn" href="/Yanuar_Ramadhan_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>Download CV</a>
       </div>
       <div class="stats" aria-label="Proof in numbers">
         <div class="stat"><div class="num"><span data-count="90">90</span><span class="plus">+</span></div><div class="lbl">AI safety evaluation tasks</div></div>
@@ -295,9 +297,10 @@ footer{border-top:1px solid #d8dedb;margin-top:56px;padding-top:20px;display:fle
         <div class="crow"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/yanuar-ramadhan">linkedin.com/in/yanuar-ramadhan</a></div>
         <div class="crow"><span class="k">CV</span><a href="/Yanuar_Ramadhan_CV.pdf">Download CV (PDF)</a></div>
       </div>
-      <div class="cta-row">
-        <a class="btn primary" href="mailto:ramadhan.yanuar58@gmail.com">Send an email</a>
-        <a class="btn" href="https://www.linkedin.com/in/yanuar-ramadhan">Connect on LinkedIn</a>
+      <div class="cta-row contact-actions">
+        <a class="btn primary" href="mailto:ramadhan.yanuar58@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>Send an email</a>
+        <a class="btn" href="https://www.linkedin.com/in/yanuar-ramadhan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.09h4.56V23H.22V8.09ZM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09Z"/></svg>Connect on LinkedIn</a>
+        <a class="btn" href="/Yanuar_Ramadhan_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>Download CV</a>
       </div>
     </section>
     <footer>

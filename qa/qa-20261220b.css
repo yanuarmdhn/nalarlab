@@ -862,19 +862,7 @@
         .score-row { flex-wrap: wrap; }
       }
 
-      /* theme toggle */
       .topbar-actions { display: inline-flex; align-items: center; gap: 10px; }
-      .theme-toggle {
-        width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-        display: inline-grid; place-items: center;
-        border-radius: 50%; border: 1px solid var(--line);
-        background: var(--panel); color: var(--muted); cursor: pointer;
-        transition: color .15s ease, border-color .15s ease, background .15s ease;
-      }
-      .theme-toggle:hover { color: var(--blue-bright); border-color: rgba(59,130,246,.55); }
-      .theme-toggle .icon-moon { display: none; }
-      html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-      html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
       body { transition: background-color .2s ease, color .2s ease; }
 
       /* light theme: white background, black text, blue accents.
@@ -952,7 +940,6 @@
       }
       @media (max-width: 640px) {
         .topbar a { display: none; }
-        .topbar .theme-toggle { display: inline-grid; }
       }
 
       /* simulated business record audit */

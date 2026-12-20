@@ -1,40 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" id="theme-color" content="#f6f8f7" />
-    <script>
-      (function () {
-        var theme = "dark";
-        var cookieTheme = null;
-        try {
-          var cookies = document.cookie ? document.cookie.split(";") : [];
-          for (var i = 0; i < cookies.length; i++) {
-            var cookie = cookies[i].trim();
-            if (cookie.indexOf("nalarlab-theme=") === 0) {
-              cookieTheme = cookie.substring("nalarlab-theme=".length);
-              break;
-            }
-          }
-        } catch (e) {}
-        if (cookieTheme === "light" || cookieTheme === "dark") {
-          theme = cookieTheme;
-        } else {
-          try {
-            var stored = window.localStorage.getItem("nalarlab-theme");
-            if (stored === "light" || stored === "dark") theme = stored;
-            else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
-          } catch (e) {
-            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
-          }
-        }
-        document.documentElement.setAttribute("data-theme", theme);
-        var meta = document.getElementById("theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#14181d");
-      })();
-    </script>
     <meta name="description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, transcript checker, and simulated business record audit demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <link rel="canonical" href="https://qa.nalarlab.loc.cc/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -52,7 +22,7 @@
     <meta name="twitter:description" content="nalarqa — AI Evaluation & QA Playground. Try the rubric scorer, side-by-side comparison, transcript checker, and simulated business record audit demos on synthetic samples. A learning project by Yanuar Ramadhan." />
     <meta name="twitter:image" content="https://qa.nalarlab.loc.cc/og-image.png" />
     <title>nalarqa — AI Evaluation &amp; QA Playground</title>
-    <link rel="stylesheet" href="/qa-20261220a.css" />
+    <link rel="stylesheet" href="/qa-20261220b.css" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   </head>
   <body>
@@ -67,15 +37,6 @@
           </svg>
           Back to nalarlab portfolio
         </a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-        </button>
         </span>
       </header>
 
@@ -751,7 +712,7 @@
     </div>
 
     <script src="/qa-20261219a.js"></script>
-    <script src="/qa-20261219b.js"></script>
+    <script src="/qa-20261220b.js"></script>
     
     
     

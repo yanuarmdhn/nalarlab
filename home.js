@@ -2,12 +2,22 @@
   var menuBtn=document.getElementById('menu-btn');
   var menu=document.getElementById('mobile-menu');
   if(menuBtn&&menu){
-    menuBtn.addEventListener('click',function(){
-      var open=menu.classList.toggle('open');
+    var setMenu=function(open){
+      menu.classList.toggle('open',open);
       menuBtn.setAttribute('aria-expanded',open?'true':'false');
+      menuBtn.textContent=open?'Close':'Menu';
+    };
+    menuBtn.addEventListener('click',function(){
+      setMenu(!menu.classList.contains('open'));
     });
     menu.addEventListener('click',function(e){
-      if(e.target.closest('a')){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
+      if(e.target.closest('a'))setMenu(false);
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false);
+    });
+    window.addEventListener('resize',function(){
+      if(window.innerWidth>860&&menu.classList.contains('open'))setMenu(false);
     });
   }
   // Count-up stats

@@ -41,7 +41,7 @@ backend — these are static sites with synthetic demo data.
 | TC-03 | Theme across subdomains | Set dark on the homepage; open qa and it subdomains | Both playgrounds open in the same theme without re-toggling |
 | TC-04 | Demo chooser | Tap the Interactive Demos card; choose QA Playground; repeat for IT Support | Chooser panel opens; each choice navigates to the correct subdomain |
 | TC-05 | Evaluation samples | Open each sample card on the homepage | Sample text matches the live demo it describes; no stale demo names or counts |
-| TC-06 | CV download | Tap Download CV on mobile and desktop | The current two-page CV PDF downloads/opens; no older version served from cache |
+| TC-06 | View CV | Tap View CV (PDF) on mobile and desktop | The current two-page CV PDF opens for viewing in a new tab; no forced download; no older version served from cache |
 | TC-07 | Demo 01 gate | Score fewer than five criteria, then write under 15 words of justification | Reveal stays locked until all five criteria are scored and the justification reaches 15 words |
 | TC-08 | Demo 02 gate | Pick a preference without a reason; then add a 15-word reason | Reveal unlocks only after preference plus reason are present |
 | TC-09 | Demo 03 marking | Mark words in the ASR output; check marks | Correct marks, false alarms, and missed errors are distinguished; word error rate updates |

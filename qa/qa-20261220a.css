@@ -1117,3 +1117,21 @@
       }
       html[data-theme="light"] .scale input:checked,
       html[data-theme="light"] .pref-options input:checked { background: var(--blue); border-color: var(--blue); }
+
+/* Style A industrial catalogue skin (2026-12-20) */
+:root,html[data-theme="light"],html[data-theme="dark"]{
+  color-scheme:light;
+  --bg:#f6f8f7;--panel:#ffffff;--panel-2:#eef2f0;--panel-3:#e6ece9;
+  --line:#c3ccc7;--line-soft:#d8dedb;--text:#14181a;--muted:#333c38;--faint:#46514b;
+  --blue:#b45309;--blue-bright:#92400e;--blue-dim:rgba(217,119,6,.12);
+  --green:#065f46;--amber:#92400e;--red:#991b1b;
+}
+body{background:#f6f8f7!important;color:#14181a;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.backdrop{display:none!important}
+*{border-radius:0!important;box-shadow:none!important}
+.demo-nav{background:#f6f8f7!important;border:1px solid #14181a;backdrop-filter:none}
+.to-top,.reread{background:#ffffff!important}
+.btn-primary{background:#14181a!important;color:#f6f8f7!important}
+.btn-primary:hover{background:#d97706!important;color:#14181a!important}
+::selection{background:#d97706;color:#14181a}
+:focus-visible{outline:2px solid #b45309;outline-offset:2px}

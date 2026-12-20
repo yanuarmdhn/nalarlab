@@ -3,7 +3,7 @@
   :root{--bg:#14181d;--panel:#1b2129;--panel-2:#1e2631;--panel-3:#232e3b;--line:#2a3442;--line-strong:#3a4759;--text:#eef2f7;--muted:#bccddd;--faint:#9fb4ca;--blue:#3b82f6;--blue-bright:#60a5fa;--blue-soft:rgba(59,130,246,.14);--green:#34d399;--green-soft:rgba(52,211,153,.12);--amber-soft:rgba(251,191,36,.12)}
   html,body{margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:radial-gradient(720px 420px at 85% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(560px 380px at -10% 110%,rgba(59,130,246,.10),transparent 60%),var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(720px 420px at 85% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(560px 380px at -10% 110%,rgba(59,130,246,.10),transparent 60%),var(--bg);color:var(--text);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
   button{font:inherit}
   .wrap{max-width:920px;margin:0 auto;padding:16px 22px 56px}
   .statusbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em;color:var(--faint);padding-bottom:18px;border-bottom:1px solid var(--line)}

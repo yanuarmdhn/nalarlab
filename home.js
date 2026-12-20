@@ -46,19 +46,41 @@
   }
   // Scrollspy square marker
   var links=document.querySelectorAll('[data-spy]');
-  var map={};
-  links.forEach(function(a){map[a.getAttribute('data-spy')]=a;});
-  var spy=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        links.forEach(function(a){a.classList.remove('active');});
-        var a=map[en.target.id];
-        if(a)a.classList.add('active');
-      }
+  var ids=['work','samples','skills','record','contact'];
+  var sections=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var clickedId=null,clickTimer=null;
+  function setActive(id){
+    links.forEach(function(a){
+      var on=a.getAttribute('data-spy')===id;
+      a.classList.toggle('active',on);
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
-  },{rootMargin:'-30% 0px -60% 0px'});
-  ['work','samples','skills','record','contact'].forEach(function(id){
-    var s=document.getElementById(id);
-    if(s)spy.observe(s);
+  }
+  function spyUpdate(){
+    if(clickedId){setActive(clickedId);return;}
+    var doc=document.documentElement;
+    var atBottom=window.scrollY+window.innerHeight>=doc.scrollHeight-4;
+    if(atBottom){setActive('contact');return;}
+    var line=window.innerHeight*0.4,current=null;
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top<=line)current=s.id;
+    });
+    setActive(current);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      clickedId=a.getAttribute('data-spy');
+      setActive(clickedId);
+      clearTimeout(clickTimer);
+      // Hold the clicked state while smooth-scroll settles, then hand back to scrollspy.
+      clickTimer=setTimeout(function(){clickedId=null;spyUpdate();},1200);
+    });
   });
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){ticking=false;spyUpdate();});
+  },{passive:true});
+  window.addEventListener('resize',spyUpdate);
+  spyUpdate();
 })();

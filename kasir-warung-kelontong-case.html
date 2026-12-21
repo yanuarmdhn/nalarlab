@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg?v=20261220c" type="image/svg+xml">
-<title>Kasir Warung Kelontong — nalarlab</title>
-<meta name="description" content="A point-of-sale app for Indonesian neighbourhood shops: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, profit kept separate from cash in the drawer.">
 <link rel="canonical" href="https://nalarlab.loc.cc/kasir-warung-kelontong-case">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kasir Warung Kelontong — nalarlab">
-<meta property="og:description" content="A point-of-sale app for Indonesian neighbourhood shops: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, profit kept separate from cash in the drawer.">
+<meta property="og:description" content="Aplikasi kasir buat warung kelontong: hutang mati kecuali pemilik menghidupkannya, stok dibeli per dus dan dijual per sachet, laba dipisah dari uang kas di laci.">
 <meta property="og:url" content="https://nalarlab.loc.cc/kasir-warung-kelontong-case">
 <meta property="og:image" content="https://nalarlab.loc.cc/kasir-case-assets/desktop-kasir-20261221a.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f8f7">
+<title>Kasir Warung Kelontong — nalarlab</title>
+<meta name="description" content="A point-of-sale app for Indonesian neighbourhood shops: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, profit kept separate from cash in the drawer.">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261220f">
 <style>
 :root{
@@ -25,7 +25,7 @@
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -72,6 +72,8 @@ em.term{font-style:normal;font-weight:600}
 .btn.solid:hover{background:#2c3230}
 .btn.ghost{background:var(--paper)}
 .btn.ghost:hover{background:#eef1ef}
+.btn.planned{background:transparent;border-style:dashed;color:var(--muted);cursor:default}
+.btn .soon{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:2px 6px;font-weight:600}
 .demo-note{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:58ch}
 .hero-shot{border:1px solid var(--line-dark);background:var(--paper);align-self:start}
 .hero-shot img{width:100%}
@@ -143,16 +145,25 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
 .lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .lb img{max-width:100%;max-height:100%;border:1px solid #3a403e}
 
+.langsw{display:flex;border:1px solid var(--line-dark);background:var(--paper);width:max-content;max-width:100%}
+.langsw button{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;background:none;border:0;min-width:52px;min-height:44px;padding:8px 14px;cursor:pointer;color:var(--muted)}
+.langsw button+button{border-left:1px solid var(--line-dark)}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.langsw button:hover:not([aria-pressed="true"]){background:#eef1ef;color:var(--ink)}
+.rail .langsw{width:100%}
+.rail .langsw button{flex:1}
+td,li,p,h2,h3{overflow-wrap:break-word}
 .topbar{display:none}
 @media (max-width:920px){
   .shell{grid-template-columns:1fr;border:0}
   .rail{display:none}
   .topbar{display:block;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line-dark)}
-  .topbar .in{display:flex;align-items:center;gap:12px;padding:10px 18px}
+  .topbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 18px}
   .topbar .brand{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
   .topbar .brand b{background:var(--amber);padding:1px 5px}
-  .topbar select{margin-left:auto;font:inherit;font-family:"IBM Plex Mono",monospace;font-size:13px;min-height:44px;border:1px solid var(--line-dark);background:var(--paper);padding:6px 10px;max-width:68%}
-  section{padding:38px 18px;scroll-margin-top:72px}
+  .topbar .langsw{margin-left:auto}
+  .topbar select{flex:1 1 100%;min-width:0;font:inherit;font-family:"IBM Plex Mono",monospace;font-size:13px;min-height:44px;border:1px solid var(--line-dark);background:var(--paper);padding:6px 10px;max-width:100%}
+  section{padding:38px 18px;scroll-margin-top:128px}
   .hero-top{padding:12px 18px}
   .hero-grid{grid-template-columns:1fr;padding:34px 18px;gap:30px}
   .hero-shot{max-width:330px}
@@ -192,7 +203,11 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
 <div class="shell">
 
   <aside class="rail">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit"><b>nalar</b>lab</a>
+    <div class="brand"><b>nalar</b>lab</div>
+    <div class="langsw" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <div class="cat">
       <span>CATALOGUE / PROJECTS</span>
       <span>ITEM KWK-01</span>
@@ -215,7 +230,11 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
   <main>
     <div class="topbar">
       <div class="in">
-        <a class="brand" href="/" style="text-decoration:none;color:inherit"><b>nalar</b>lab</a>
+        <span class="brand"><b>nalar</b>lab</span>
+        <div class="langsw" role="group" aria-label="Bahasa / Language">
+          <button type="button" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <select id="jump" aria-label="Jump to section">
           <option value="">Index…</option>
           <option value="problem">01 · The problem</option>
@@ -243,20 +262,20 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
           <p class="one">A point-of-sale app for Indonesian neighbourhood shops — <em class="term">warung kelontong</em> — built around how a warung actually works: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, and profit kept separate from the cash in the drawer.</p>
 
           <div class="status" aria-label="Project status">
-            <div class="row"><span class="k">Status</span><span>A working app, with a public demo on example data. <b>Not deployed to a real shop</b> — no users, no revenue, no payment processing, no Android version yet.</span></div>
+            <div class="row"><span class="k">Status</span><span>A working private preview. <b>Not deployed to a real shop</b> — no users, no revenue, no payment processing, no Android version yet.</span></div>
             <div class="row"><span class="k">My role</span><span>Product owner and manual QA. I set the business rules and tested every package against exact numbers; the code was built with AI assistance.</span></div>
             <div class="row"><span class="k">Data shown</span><span>Seeded example data, labelled as such — about 1,014 transactions over 90 days, so reports and restock advice can be judged. Not a real shop's records.</span></div>
           </div>
 
           <div class="ctas">
-            <a class="btn solid" href="https://kasir.nalarlab.loc.cc/demo">Try the demo</a>
-            <a class="btn ghost" href="https://kasir.nalarlab.loc.cc"><span class="lbl">Product page</span></a>
+            <a class="btn solid" id="cta-demo" href="https://kasir.nalarlab.loc.cc/demo/">Try the demo</a>
+            <a class="btn ghost" id="cta-product" href="https://kasir.nalarlab.loc.cc/?lang=en"><span class="lbl">Product page — kasir.nalarlab.loc.cc</span></a>
           </div>
-          <p class="demo-note">The demo runs on seeded example data — the same catalogue and transactions shown in the screenshots below. Nothing you enter there touches a real shop.</p>
+          <p class="demo-note">The product page is at <span class="mono">kasir.nalarlab.loc.cc</span>, and the clickable demo, with example data, at <span class="mono">kasir.nalarlab.loc.cc/demo</span>. The demo itself is in Indonesian, like the app.</p>
         </div>
 
         <figure class="hero-shot">
-          <img src="/kasir-case-assets/mobile-kasir-20261221a.jpg" width="390" height="844" alt="The register on a phone: a grid of staple and snack products with prices and stock counts">
+          <img src="/kasir-case-assets/mobile-kasir-20261221a.jpg" alt="The register on a phone: a grid of staple and snack products with prices and stock counts">
           <figcaption><span>FIG. 01 — REGISTER, PHONE</span><span>EXAMPLE DATA</span></figcaption>
         </figure>
       </div>
@@ -395,7 +414,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
           <tr><td>Stock decrements on every sale, credit included</td><td data-k="Why">The rice left the shelf whether or not money came back (when credit is enabled).</td><td data-k="Prevents">Phantom stock, wrong restock advice, and selling what is not there.</td></tr>
           <tr><td>Revenue and profit once, on the sale date; cash on the payment date</td><td data-k="Why">Omzet answers “how is the shop doing”; the drawer answers “where is the money”. One number cannot do both.</td><td data-k="Prevents">Double-counted revenue when a debt is settled, and a drawer that never reconciles.</td></tr>
           <tr><td>WhatsApp reminders never auto-send</td><td data-k="Why">When credit is on, chasing a neighbour's debt is a social act. The app prepares the message; the owner decides.</td><td data-k="Prevents">A robot dunning someone the owner would have given another week. No fake phone numbers are seeded either.</td></tr>
-          <tr><td>Preview before deploy, always</td><td data-k="Why">Nothing goes live on my projects without me testing it on a phone first and saying so explicitly.</td><td data-k="Prevents">Shipping untested work.</td></tr>
+          <tr><td>Preview before deploy, always</td><td data-k="Why">Nothing goes live on my projects without me testing it on a phone first and saying so explicitly.</td><td data-k="Prevents">Shipping untested work — including this page, which is a preview.</td></tr>
         </tbody>
       </table>
     </section>
@@ -526,8 +545,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
     <footer>
       <span>NALARLAB · KWK-01</span>
       <span>YANUAR RAMADHAN — PRODUCT OWNER &amp; MANUAL QA</span>
-      <a href="https://kasir.nalarlab.loc.cc">PRODUCT PAGE</a>
-      <a href="https://kasir.nalarlab.loc.cc/demo">TRY THE DEMO</a>
+      <span>PRODUCT PAGE + DEMO LIVE</span>
     </footer>
   </main>
 </div>
@@ -537,6 +555,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)
   <div class="stage"><img id="lb-img" alt=""></div>
 </div>
 
-<script src="/kasir-case-20261221a.js"></script>
+<script src="/kasir-case-20261221b.js" defer></script>
 </body>
 </html>

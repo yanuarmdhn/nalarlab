@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kasir.nalarlab.loc.cc/sitemap.xml

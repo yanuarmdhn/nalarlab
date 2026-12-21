@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261221a">
+<link rel="canonical" href="https://kasir.nalarlab.loc.cc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasir Warung Kelontong">
+<meta property="og:title" content="Kasir Warung Kelontong — Stok jelas. Laba kelihatan. Kas rapi.">
+<meta property="og:description" content="Demo kasir untuk warung kelontong: stok jelas, laba kelihatan, kas rapi.">
+<meta property="og:url" content="https://kasir.nalarlab.loc.cc/">
+<meta property="og:image" content="https://kasir.nalarlab.loc.cc/assets/desktop-kasir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Kasir Warung Kelontong: aplikasi kasir untuk warung</title>
+<meta name="description" content="Demo kasir untuk warung kelontong: stok jelas, laba kelihatan, kas rapi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfbf8;--ink:#17202b;--muted:#4c596b;--faint:#647084;--line:#d8dee6;--line2:#e3e7ec;--amber:#f2b705;--amber-ink:#8a5d00;--blue:#315f96;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(rgba(77,132,196,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(230,126,160,.09) 1px,transparent 1px);
+  background-size:28px 28px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:600}
+.eyebrow{color:var(--amber-ink);margin:0}
+section{scroll-margin-top:76px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,251,248,.95);border-bottom:1px solid #dfe3e8;backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:8px 0}
+.brand{font-weight:900;letter-spacing:-.02em;text-decoration:none;line-height:1.12;font-size:1.02rem;min-height:44px;display:inline-flex;align-items:center}
+.brand span{color:#b77900}
+.brand-wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.home{min-height:44px;display:inline-flex;align-items:center;gap:7px;font-weight:900;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;font-size:1.02rem}
+.home .arrow{color:#b77900;font-weight:800}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.brand-sep{flex:0 0 1px;width:1px;height:24px;background:var(--line)}
+.links{display:flex;gap:18px;align-items:center}
+.links>a{text-decoration:none;font-size:.94rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.links>a:hover{text-decoration:underline;text-underline-offset:4px}
+.links>a.btn:hover{text-decoration:none}
+.lang{display:inline-flex;border:1px solid var(--ink);background:var(--white);flex:0 0 auto}
+.lang button{min-width:44px;min-height:44px;padding:8px 10px;border:0;border-radius:0;background:transparent;font:inherit;font-weight:800;font-size:.86rem;letter-spacing:.04em;cursor:pointer;color:var(--muted)}
+.lang button+button{border-left:1px solid var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 20px;border:1px solid var(--ink);background:var(--amber);color:var(--ink);font:inherit;font-weight:800;font-size:.98rem;text-decoration:none;box-shadow:4px 4px 0 var(--ink);border-radius:0;text-align:center}
+.btn.ghost{background:var(--white);box-shadow:4px 4px 0 rgba(23,32,43,.16)}
+nav .btn{min-height:44px;padding:9px 14px;font-size:.92rem;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.hero{padding:70px 0 60px}
+h1{font-size:clamp(2.6rem,6.2vw,5.1rem);line-height:.99;letter-spacing:-.045em;font-weight:900;margin:18px 0 22px;max-width:920px}
+h1 .hl{box-shadow:inset 0 -.32em 0 rgba(242,183,5,.55)}
+.lead{font-size:clamp(1.08rem,2vw,1.3rem);max-width:760px;color:#435064;margin:0}
+.status{display:inline-block;margin:22px 0 0;padding:9px 12px;background:var(--white);border:1px solid #d9c27a;font-size:.94rem;box-shadow:3px 3px 0 rgba(217,194,122,.45)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 14px}
+.note{color:var(--faint);font-size:.93rem;margin:0}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);background:var(--white);margin-top:34px}
+.proof div{padding:16px 18px}
+.proof div+div{border-left:1px solid var(--line)}
+.proof b{display:block;font-size:1.55rem;letter-spacing:-.03em;line-height:1.1}
+.proof span{color:var(--muted);font-size:.9rem}
+figure{margin:0}
+.shot{border:1px solid var(--ink);box-shadow:8px 8px 0 rgba(23,32,43,.14);background:var(--white)}
+.shot img{display:block;width:100%}
+.hero-shot{margin-top:34px}
+.hero-shot img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+figcaption{padding:10px 14px;border-top:1px solid #e2e6ea;color:#5b6778;font-size:.9rem;background:var(--white)}
+section{padding:68px 0;border-top:1px solid #dfe3e8}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.038em;font-weight:900;margin:12px 0 30px;max-width:760px}
+h3{margin:0 0 8px;font-size:1.18rem;letter-spacing:-.015em;line-height:1.25}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);padding:24px}
+.card p{color:var(--muted);margin:0}
+.icon{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;display:block}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;padding:38px 0;border-top:1px solid var(--line2)}
+.feature.first{border-top:0;padding-top:6px}
+.feature h3{font-size:clamp(1.45rem,2.6vw,1.9rem);letter-spacing:-.03em;margin:10px 0 12px}
+.feature p{color:var(--muted);margin:0 0 12px;max-width:480px}
+.feature p:last-child{margin-bottom:0}
+.tag{color:var(--amber-ink)}
+.feature figure{border:1px solid #ccd4dd;background:var(--white);box-shadow:6px 6px 0 rgba(23,32,43,.10)}
+.feature figure img{width:100%;display:block}
+.feature figure.phone{max-width:322px;width:100%;margin:0 auto}
+.feature figure.phone img{aspect-ratio:390/660;object-fit:cover;object-position:top}
+.feature figure.phone.crop img{aspect-ratio:390/400}
+.feature figure.wide img{aspect-ratio:1200/683;object-fit:cover;object-position:top}
+.rule{border:1px solid var(--ink);background:var(--white);padding:16px 18px;margin-top:18px;max-width:480px;box-shadow:4px 4px 0 rgba(242,183,5,.7)}
+.rule p{color:var(--ink);font-size:.96rem;margin:0}
+.ledger{border:1px solid var(--ink);background:var(--white);box-shadow:6px 6px 0 rgba(23,32,43,.10);max-width:440px;width:100%;margin:0 auto}
+.ledger .head{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ledger .head .mono{color:var(--amber)}
+.ledger ul{list-style:none;margin:0;padding:8px 18px 14px}
+.ledger li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.ledger li:last-child{border-bottom:0}
+.ledger li b{font-weight:700}
+.ledger li span{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;text-align:right;padding-top:3px}
+.ledger .total{background:#fdf6dd;margin:0 -18px -14px;padding:15px 18px;border-top:1px solid var(--ink)}
+.small-features{margin-top:26px}
+.small-features .card{border-top:4px solid var(--amber)}
+.steps .step{background:var(--ink);color:#fff;padding:26px}
+.step p{color:#d6dde7;margin:0}
+.step .num{color:var(--amber);margin:0 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery figure{background:var(--white);border:1px solid var(--line)}
+.gallery img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;display:block}
+details{background:var(--white);border:1px solid var(--line);margin:12px 0}
+summary{min-height:58px;padding:15px 18px;cursor:pointer;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.chev{flex:0 0 20px;width:20px;height:20px;stroke:var(--amber-ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+details p{padding:0 18px 18px;margin:0;color:var(--muted);max-width:820px}
+.final{background:var(--ink);color:#fff;border-top:0}
+.final h2{margin-bottom:16px}
+.final .body{color:#d6dde7;max-width:720px;margin:0}
+.final .btn.ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,.22)}
+footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between}
+.foot-home{min-height:44px;display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.foot-home .arrow{color:#b77900}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:1080px){
+  .links>a:not(.btn){display:none}
+}
+@media(max-width:900px){
+  .links>a:not(.btn){display:none}
+  .grid3{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .feature{grid-template-columns:1fr;gap:22px;padding:32px 0}
+  .feature figure,.feature .ledger{order:2}
+  .hero{padding:46px 0 48px}
+  section{padding:50px 0}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .grid3{grid-template-columns:1fr}
+  .proof{grid-template-columns:1fr}
+  .proof div+div{border-left:0;border-top:1px solid var(--line)}
+  .proof div{padding:13px 16px;display:flex;align-items:baseline;gap:12px}
+  .proof b{font-size:1.3rem;white-space:nowrap}
+  .cta .btn{width:100%}
+  h1{font-size:2.55rem}
+  nav{gap:8px}
+  .brand,.brand-sep{display:none}
+  .home{font-size:.98rem}
+  .links{gap:8px}
+  nav .btn{padding:8px 10px;font-size:.84rem;min-height:44px}
+  .lang button{min-width:44px;min-height:44px;padding:8px 7px;font-size:.8rem}
+  .gallery{gap:12px}
+  .shot{box-shadow:5px 5px 0 rgba(23,32,43,.14)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Utama" data-t-aria="ariaNav">
+  <div class="brand-wrap">
+    <a class="home" href="https://nalarlab.loc.cc/" data-t-aria="ariaHome" aria-label="Kembali ke homepage nalarlab"><span class="arrow" aria-hidden="true">&larr;</span> nalarlab</a>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <a class="brand" href="#top">Kasir&nbsp;<span>Warung Kelontong</span></a>
+  </div>
+  <div class="links">
+    <a href="#problems" data-t="navProblems">Masalah</a><a href="#features" data-t="navFeatures">Fitur</a><a href="#how" data-t="navHow">Cara kerja</a><a href="#faq" data-t="navFaq">FAQ</a>
+    <div class="lang" role="group" aria-label="Pilih bahasa" data-t-aria="ariaLang">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="https://kasir.nalarlab.loc.cc/demo/" target="_blank" rel="noopener" data-t="tryDemo">Coba demo</a>
+  </div>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="mono eyebrow" data-t="heroEyebrow">Aplikasi kasir untuk warung kelontong</p>
+  <h1 data-t="heroTitle">Stok jelas. Laba kelihatan. <span class="hl">Kas rapi.</span></h1>
+  <p class="lead" data-t="heroLead">Kasir Warung Kelontong mencatat penjualan, stok, laba, dan uang di laci kas dalam satu tempat. Pemilik jadi tahu persis bagaimana kondisi warungnya, tanpa menebak-nebak dari buku catatan.</p>
+  <p class="status" data-t="heroStatus"><strong>Statusnya terus terang:</strong> ini demo untuk dicoba, belum dijual untuk menjalankan warung sungguhan.</p>
+  <div class="cta">
+    <a class="btn" href="https://kasir.nalarlab.loc.cc/demo/" target="_blank" rel="noopener" data-t="tryDemo">Coba demo</a>
+    <a class="btn ghost case-link" href="https://nalarlab.loc.cc/kasir-warung-kelontong-case?lang=id" target="_blank" rel="noopener" data-t="readCase">Baca cerita pembuatannya</a>
+  </div>
+  <p class="note" data-t="heroNote">Demo jalan langsung di browser, dengan produk contoh.</p>
+  <div class="proof" aria-label="Isi demonya" data-t-aria="ariaProof">
+    <div><b>36</b><span data-t="proof1">produk contoh di rak, dari beras sampai LPG</span></div>
+    <div><b>41</b><span data-t="proof2">test case terdokumentasi, dicek dengan angka pasti</span></div>
+    <div><b data-t="proof3b">Mati</b><span data-t="proof3">hutang pembeli secara bawaan. Hanya pemilik yang bisa menyalakannya</span></div>
+  </div>
+  <figure class="shot hero-shot">
+    <img src="assets/desktop-kasir.jpg" data-t-alt="altHero" alt="Layar kasir Kasir Warung Kelontong di desktop: daftar produk warung dengan harga dan jumlah stok, dan keranjang senilai Rp 36.500">
+    <figcaption data-t="heroCaption">Layar kasirnya: pilih produk, periksa keranjang, lalu terima pembayaran.</figcaption>
+  </figure>
+</div>
+
+<section id="problems"><div class="wrap">
+  <p class="mono eyebrow" data-t="probEyebrow">Masalah sehari-hari</p>
+  <h2 data-t="probH2">Warung kecil, catatan gampang tercecer</h2>
+  <div class="grid3">
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+      <h3 data-t="prob1h">Stok cuma tebakan</h3><p data-t="prob1p">Barang habis tanpa ada yang sadar, lalu pembeli berikutnya pulang dengan tangan kosong.</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg>
+      <h3 data-t="prob2h">Laba tidak pernah jelas</h3><p data-t="prob2p">Uang masuk tiap hari, tapi laba bersihnya berapa, tidak ada yang tahu pasti.</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M8 10h8M8 14h5"/></svg>
+      <h3 data-t="prob3h">Hutang menumpuk</h3><p data-t="prob3p">Hutang pembeli, yang "bayar nanti", terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <p class="mono eyebrow" data-t="featEyebrow">Fitur utama</p>
+  <h2 data-t="featH2">Dibuat untuk meja kasir, bukan meja kantor</h2>
+
+  <div class="feature first">
+    <div>
+      <p class="mono tag" data-t="f1tag">Kasir &amp; barcode</p>
+      <h3 data-t="f1h">Pindai, periksa keranjang, terima pembayaran</h3>
+      <p data-t="f1p1">Produk bisa ditambah lewat barcode atau diketuk dari daftar. Keranjang diperiksa dulu sebelum pembayaran, jadi kesalahan ketahuan selagi masih gampang diperbaiki.</p>
+      <p data-t="f1p2">Tunai, QRIS, e-wallet, dan transfer bank bisa dipilih saat pembayaran. Pembayaran QRIS, e-wallet, dan transfer <strong>hanya dicatat, tidak diproses</strong>. Aplikasi mencatat cara pembeli membayar, uangnya sendiri tidak lewat aplikasi ini.</p>
+    </div>
+    <figure class="phone"><img src="assets/mobile-kasir.jpg" data-t-alt="altF1" alt="Kasir di HP, dengan daftar produk, harga, dan jumlah stok" loading="lazy"><figcaption data-t="f1cap">Kasir yang sama, di HP.</figcaption></figure>
+  </div>
+
+  <div class="feature">
+    <figure class="phone"><img src="assets/mobile-stok-belanja.jpg" data-t-alt="altF2" alt="Layar stok dan belanja yang menunjukkan nilai stok di rak, per kategori" loading="lazy"><figcaption data-t="f2cap">Nilai stok per kategori, dan apa yang perlu dibeli berikutnya.</figcaption></figure>
+    <div>
+      <p class="mono tag" data-t="f2tag">Stok &amp; belanja</p>
+      <h3 data-t="f2h">Tahu apa yang mulai habis</h3>
+      <p data-t="f2p1">Jumlah stok berubah sendiri setiap ada barang terjual. Barang yang menipis muncul di daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.</p>
+      <p data-t="f2p2">Rak warung juga ada angkanya: berapa nilai stok yang tersimpan di sana, per kategori.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <p class="mono tag" data-t="f3tag">Laporan laba</p>
+      <h3 data-t="f3h">Lihat berapa yang dihasilkan warung</h3>
+      <p data-t="f3p1">Laporan harian, mingguan, dan bulanan memisahkan omzet dari laba. Pemilik bisa membedakan hari yang ramai dari hari yang benar-benar menguntungkan.</p>
+      <p data-t="f3p2">Harga modal, pengeluaran, dan stok yang hilang masuk ke laporan yang sama. Angka labanya tidak dibuat kelihatan bagus dengan menyembunyikan biaya.</p>
+    </div>
+    <figure class="wide"><img src="assets/desktop-laporan.jpg" data-t-alt="altF3" alt="Layar laporan bulanan yang memisahkan omzet, harga modal, laba kotor, dan pengeluaran" loading="lazy"><figcaption data-t="f3cap">Omzet bukan laba. Laporan ini memisahkan keduanya.</figcaption></figure>
+  </div>
+
+  <div class="feature">
+    <div class="ledger" role="img" data-t-aria="ariaLedger" aria-label="Diagram tutup kas: hitungan awal ditambah penjualan tunai menghasilkan uang yang seharusnya ada di laci, lalu hasil hitungan saat tutup dibandingkan dengannya dan selisihnya ditampilkan">
+      <div class="head"><strong data-t="ledgerHead">Tutup kas</strong><span class="mono" data-t="ledgerEach">Tiap hari</span></div>
+      <ul>
+        <li><b data-t="l1b">Hitungan awal</b><span data-t="l1s">dihitung saat buka</span></li>
+        <li><b data-t="l2b">+ Penjualan tunai</b><span data-t="l2s">dari kasir</span></li>
+        <li><b data-t="l3b">= Seharusnya di laci</b><span data-t="l3s">hasil hitungan</span></li>
+        <li><b data-t="l4b">Dihitung saat tutup</b><span data-t="l4s">dihitung lagi</span></li>
+        <li class="total"><b data-t="l5b">Selisih, kalau ada</b><span data-t="l5s">ditampilkan, tidak disembunyikan</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mono tag" data-t="f4tag">Laci kas</p>
+      <h3 data-t="f4h">Buka dan tutup kas dengan rapi</h3>
+      <p data-t="f4p">Setiap hari dimulai dan diakhiri dengan menghitung uang kas. Kalau isi laci dan catatan tidak cocok, selisihnya langsung kelihatan, selagi kejadiannya masih gampang diingat.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <p class="mono tag" data-t="f5tag">Hutang pembeli</p>
+      <h3 data-t="f5h">Hutang mati secara bawaan</h3>
+      <p data-t="f5p">Hutang tidak sehat untuk warung kecil, jadi fiturnya mulai dalam keadaan mati. Setiap penjualan dibayar lunas, sampai pemilik memutuskan lain.</p>
+      <div class="rule"><p data-t="f5rule"><strong>Kalau pemilik menyalakannya:</strong> hanya pemilik yang bisa, batasnya <strong>Rp 50.000</strong>, dan hutang baru tidak bisa dibuka selama hutang lama belum lunas. Pengingatnya dikirim manual, tidak pernah otomatis.</p></div>
+    </div>
+    <figure class="phone crop"><img src="assets/mobile-hutang.jpg" data-t-alt="altF5" alt="Layar hutang pembeli, dalam keadaan menyala, dengan batas Rp 50.000 dan sisa hutang" loading="lazy"><figcaption data-t="f5cap">Di sini hutang sedang dinyalakan pemilik. Bawaannya mati.</figcaption></figure>
+  </div>
+
+  <div class="grid3 small-features">
+    <article class="card"><h3 data-t="s1h">Label harga</h3><p data-t="s1p">Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama.</p></article>
+    <article class="card"><h3 data-t="s2h">PIN karyawan</h3><p data-t="s2p">PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.</p></article>
+    <article class="card"><h3 data-t="s3h">Ekspor &amp; backup</h3><p data-t="s3p">Data penjualan dan stok bisa diekspor dan di-backup, jadi catatan warung tidak pernah terkunci di satu layar.</p></article>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <p class="mono eyebrow" data-t="howEyebrow">Cara kerja</p>
+  <h2 data-t="howH2">Tiga langkah di meja kasir</h2>
+  <div class="grid3 steps">
+    <article class="step"><p class="mono num" data-t="step1n">Langkah 1</p><h3 data-t="step1h">Masukkan barangnya</h3><p data-t="step1p">Pindai barcode atau ketuk produknya. Periksa keranjang sebelum pembayaran.</p></article>
+    <article class="step"><p class="mono num" data-t="step2n">Langkah 2</p><h3 data-t="step2h">Terima pembayaran</h3><p data-t="step2p">Tunai dihitung beserta kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.</p></article>
+    <article class="step"><p class="mono num" data-t="step3n">Langkah 3</p><h3 data-t="step3h">Baca hasil harinya</h3><p data-t="step3p">Stok, laba, dan kas berubah bersamaan. Tutup kas, lalu lihat ringkasan hari itu dalam satu laporan.</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="mono eyebrow" data-t="galEyebrow">Screenshot</p>
+  <h2 data-t="galH2">Lihat isi aplikasinya</h2>
+  <div class="gallery">
+    <figure><img src="assets/mobile-kasir.jpg" data-t-alt="altG1" alt="Layar kasir di HP" loading="lazy"><figcaption data-t="g1">Kasir di HP</figcaption></figure>
+    <figure><img src="assets/mobile-keranjang.jpg" data-t-alt="altG2" alt="Pemeriksaan keranjang sebelum pembayaran, senilai Rp 36.500" loading="lazy"><figcaption data-t="g2">Keranjang, diperiksa sebelum pembayaran</figcaption></figure>
+    <figure><img src="assets/mobile-laporan.jpg" data-t-alt="altG3" alt="Laporan laba di HP" loading="lazy"><figcaption data-t="g3">Laporan laba</figcaption></figure>
+    <figure><img src="assets/mobile-laporan-terkunci.jpg" data-t-alt="altG4" alt="Layar laporan terkunci yang meminta PIN pemilik" loading="lazy"><figcaption data-t="g4">Laporan tetap di balik PIN</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <p class="mono eyebrow" data-t="faqEyebrow">FAQ terus terang</p>
+  <h2 data-t="faqH2">Pertanyaan, dijawab apa adanya</h2>
+  <details><summary><span data-t="q1">Bisa dipakai menjalankan warung sungguhan sekarang?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a1">Belum. Ini demo untuk dicoba, bukan produk yang dijual untuk menjalankan warung sungguhan. Demonya menunjukkan cara kasir ini bekerja, dengan produk dan penjualan contoh.</p></details>
+  <details><summary><span data-t="q2">Perlu internet?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a2">Demo ini jalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.</p></details>
+  <details><summary><span data-t="q3">Pembayaran QRIS, e-wallet, atau transfer diproses di sini?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a3">Tidak. Pembayaran itu dicatat, bukan diproses. Pembeli membayar lewat aplikasi atau banknya sendiri, Kasir hanya mencatat caranya supaya catatan hari itu cocok.</p></details>
+  <details><summary><span data-t="q4">Hutang pembeli bekerja bagaimana?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a4">Bawaannya mati. Hanya pemilik yang bisa menyalakannya, batasnya Rp 50.000, dan hutang baru tidak bisa dibuka selama masih ada yang belum lunas. Pengingat dikirim manual oleh pemilik, tidak pernah otomatis.</p></details>
+  <details><summary><span data-t="q5">Data ini milik siapa?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a5">Milik warung. Produk, penjualan, dan stok bisa diekspor dan di-backup, jadi catatannya bisa dibawa keluar aplikasi kapan pun pemilik mau.</p></details>
+  <details><summary><span data-t="q6">Berapa harganya?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a6">Belum ada yang dijual, jadi belum ada harga yang bisa disebutkan. Kalau nanti berbayar, harganya akan ditulis jelas di sini sebelum siapa pun membayar.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <p class="mono" style="color:#f2b705;margin:0" data-t="finalEyebrow">Coba dulu, nilai sendiri</p>
+  <h2 data-t="finalH2">Lihat kasirnya sebelum percaya</h2>
+  <p class="body" data-t="finalBody">Demonya memakai produk contoh, jadi aman dicoba sepuasnya. Buka demonya, jual beberapa barang, tutup kas, lalu baca laporannya. Kalau lebih ingin melihat bagaimana aplikasi ini dirancang dan diuji, cerita pembuatannya menceritakan sisi itu.</p>
+  <div class="cta">
+    <a class="btn" href="https://kasir.nalarlab.loc.cc/demo/" target="_blank" rel="noopener" data-t="tryDemo">Coba demo</a>
+    <a class="btn ghost case-link" href="https://nalarlab.loc.cc/kasir-warung-kelontong-case?lang=id" target="_blank" rel="noopener" data-t="readCase">Baca cerita pembuatannya</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <span data-t="footer">Kasir Warung Kelontong, proyek nalarlab, Desember 2026. Belum ada yang dijual.</span>
+  <a class="foot-home" href="https://nalarlab.loc.cc/"><span class="arrow" aria-hidden="true">&larr;</span> <span data-t="footerHome">Kembali ke nalarlab</span></a>
+</div></footer>
+
+<script>
+var I18N = {
+id: {
+  _title:"Kasir Warung Kelontong: aplikasi kasir untuk warung",
+  _desc:"Demo kasir untuk warung kelontong: stok jelas, laba kelihatan, kas rapi.",
+  ariaNav:"Utama", ariaLang:"Pilih bahasa", ariaProof:"Isi demonya", ariaHome:"Kembali ke homepage nalarlab", footerHome:"Kembali ke nalarlab",
+  ariaLedger:"Diagram tutup kas: hitungan awal ditambah penjualan tunai menghasilkan uang yang seharusnya ada di laci, lalu hasil hitungan saat tutup dibandingkan dengannya dan selisihnya ditampilkan",
+  navProblems:"Masalah", navFeatures:"Fitur", navHow:"Cara kerja", navFaq:"FAQ",
+  tryDemo:"Coba demo", readCase:"Baca cerita pembuatannya",
+  heroEyebrow:"Aplikasi kasir untuk warung kelontong",
+  heroTitle:'Stok jelas. Laba kelihatan. <span class="hl">Kas rapi.</span>',
+  heroLead:"Kasir Warung Kelontong mencatat penjualan, stok, laba, dan uang di laci kas dalam satu tempat. Pemilik jadi tahu persis bagaimana kondisi warungnya, tanpa menebak-nebak dari buku catatan.",
+  heroStatus:"<strong>Statusnya terus terang:</strong> ini demo untuk dicoba, belum dijual untuk menjalankan warung sungguhan.",
+  heroNote:"Demo jalan langsung di browser, dengan produk contoh.",
+  proof1:"produk contoh di rak, dari beras sampai LPG",
+  proof2:"test case terdokumentasi, dicek dengan angka pasti",
+  proof3b:"Mati", proof3:"hutang pembeli secara bawaan. Hanya pemilik yang bisa menyalakannya",
+  heroCaption:"Layar kasirnya: pilih produk, periksa keranjang, lalu terima pembayaran.",
+  altHero:"Layar kasir Kasir Warung Kelontong di desktop: daftar produk warung dengan harga dan jumlah stok, dan keranjang senilai Rp 36.500",
+  probEyebrow:"Masalah sehari-hari", probH2:"Warung kecil, catatan gampang tercecer",
+  prob1h:"Stok cuma tebakan", prob1p:"Barang habis tanpa ada yang sadar, lalu pembeli berikutnya pulang dengan tangan kosong.",
+  prob2h:"Laba tidak pernah jelas", prob2p:"Uang masuk tiap hari, tapi laba bersihnya berapa, tidak ada yang tahu pasti.",
+  prob3h:"Hutang menumpuk", prob3p:'Hutang pembeli, yang "bayar nanti", terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.',
+  featEyebrow:"Fitur utama", featH2:"Dibuat untuk meja kasir, bukan meja kantor",
+  f1tag:"Kasir &amp; barcode", f1h:"Pindai, periksa keranjang, terima pembayaran",
+  f1p1:"Produk bisa ditambah lewat barcode atau diketuk dari daftar. Keranjang diperiksa dulu sebelum pembayaran, jadi kesalahan ketahuan selagi masih gampang diperbaiki.",
+  f1p2:"Tunai, QRIS, e-wallet, dan transfer bank bisa dipilih saat pembayaran. Pembayaran QRIS, e-wallet, dan transfer <strong>hanya dicatat, tidak diproses</strong>. Aplikasi mencatat cara pembeli membayar, uangnya sendiri tidak lewat aplikasi ini.",
+  f1cap:"Kasir yang sama, di HP.", altF1:"Kasir di HP, dengan daftar produk, harga, dan jumlah stok",
+  f2tag:"Stok &amp; belanja", f2h:"Tahu apa yang mulai habis",
+  f2p1:"Jumlah stok berubah sendiri setiap ada barang terjual. Barang yang menipis muncul di daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.",
+  f2p2:"Rak warung juga ada angkanya: berapa nilai stok yang tersimpan di sana, per kategori.",
+  f2cap:"Nilai stok per kategori, dan apa yang perlu dibeli berikutnya.",
+  altF2:"Layar stok dan belanja yang menunjukkan nilai stok di rak, per kategori",
+  f3tag:"Laporan laba", f3h:"Lihat berapa yang dihasilkan warung",
+  f3p1:"Laporan harian, mingguan, dan bulanan memisahkan omzet dari laba. Pemilik bisa membedakan hari yang ramai dari hari yang benar-benar menguntungkan.",
+  f3p2:"Harga modal, pengeluaran, dan stok yang hilang masuk ke laporan yang sama. Angka labanya tidak dibuat kelihatan bagus dengan menyembunyikan biaya.",
+  f3cap:"Omzet bukan laba. Laporan ini memisahkan keduanya.",
+  altF3:"Layar laporan bulanan yang memisahkan omzet, harga modal, laba kotor, dan pengeluaran",
+  ledgerHead:"Tutup kas", ledgerEach:"Tiap hari",
+  l1b:"Hitungan awal", l1s:"dihitung saat buka",
+  l2b:"+ Penjualan tunai", l2s:"dari kasir",
+  l3b:"= Seharusnya di laci", l3s:"hasil hitungan",
+  l4b:"Dihitung saat tutup", l4s:"dihitung lagi",
+  l5b:"Selisih, kalau ada", l5s:"ditampilkan, tidak disembunyikan",
+  f4tag:"Laci kas", f4h:"Buka dan tutup kas dengan rapi",
+  f4p:"Setiap hari dimulai dan diakhiri dengan menghitung uang kas. Kalau isi laci dan catatan tidak cocok, selisihnya langsung kelihatan, selagi kejadiannya masih gampang diingat.",
+  f5tag:"Hutang pembeli", f5h:"Hutang mati secara bawaan",
+  f5p:"Hutang tidak sehat untuk warung kecil, jadi fiturnya mulai dalam keadaan mati. Setiap penjualan dibayar lunas, sampai pemilik memutuskan lain.",
+  f5rule:"<strong>Kalau pemilik menyalakannya:</strong> hanya pemilik yang bisa, batasnya <strong>Rp 50.000</strong>, dan hutang baru tidak bisa dibuka selama hutang lama belum lunas. Pengingatnya dikirim manual, tidak pernah otomatis.",
+  f5cap:"Di sini hutang sedang dinyalakan pemilik. Bawaannya mati.",
+  altF5:"Layar hutang pembeli, dalam keadaan menyala, dengan batas Rp 50.000 dan sisa hutang",
+  s1h:"Label harga", s1p:"Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama.",
+  s2h:"PIN karyawan", s2p:"PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.",
+  s3h:"Ekspor &amp; backup", s3p:"Data penjualan dan stok bisa diekspor dan di-backup, jadi catatan warung tidak pernah terkunci di satu layar.",
+  howEyebrow:"Cara kerja", howH2:"Tiga langkah di meja kasir",
+  step1n:"Langkah 1", step1h:"Masukkan barangnya", step1p:"Pindai barcode atau ketuk produknya. Periksa keranjang sebelum pembayaran.",
+  step2n:"Langkah 2", step2h:"Terima pembayaran", step2p:"Tunai dihitung beserta kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.",
+  step3n:"Langkah 3", step3h:"Baca hasil harinya", step3p:"Stok, laba, dan kas berubah bersamaan. Tutup kas, lalu lihat ringkasan hari itu dalam satu laporan.",
+  galEyebrow:"Screenshot", galH2:"Lihat isi aplikasinya",
+  g1:"Kasir di HP", g2:"Keranjang, diperiksa sebelum pembayaran", g3:"Laporan laba", g4:"Laporan tetap di balik PIN",
+  altG1:"Layar kasir di HP", altG2:"Pemeriksaan keranjang sebelum pembayaran, senilai Rp 36.500",
+  altG3:"Laporan laba di HP", altG4:"Layar laporan terkunci yang meminta PIN pemilik",
+  faqEyebrow:"FAQ terus terang", faqH2:"Pertanyaan, dijawab apa adanya",
+  q1:"Bisa dipakai menjalankan warung sungguhan sekarang?",
+  a1:"Belum. Ini demo untuk dicoba, bukan produk yang dijual untuk menjalankan warung sungguhan. Demonya menunjukkan cara kasir ini bekerja, dengan produk dan penjualan contoh.",
+  q2:"Perlu internet?",
+  a2:"Demo ini jalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.",
+  q3:"Pembayaran QRIS, e-wallet, atau transfer diproses di sini?",
+  a3:"Tidak. Pembayaran itu dicatat, bukan diproses. Pembeli membayar lewat aplikasi atau banknya sendiri, Kasir hanya mencatat caranya supaya catatan hari itu cocok.",
+  q4:"Hutang pembeli bekerja bagaimana?",
+  a4:"Bawaannya mati. Hanya pemilik yang bisa menyalakannya, batasnya Rp 50.000, dan hutang baru tidak bisa dibuka selama masih ada yang belum lunas. Pengingat dikirim manual oleh pemilik, tidak pernah otomatis.",
+  q5:"Data ini milik siapa?",
+  a5:"Milik warung. Produk, penjualan, dan stok bisa diekspor dan di-backup, jadi catatannya bisa dibawa keluar aplikasi kapan pun pemilik mau.",
+  q6:"Berapa harganya?",
+  a6:"Belum ada yang dijual, jadi belum ada harga yang bisa disebutkan. Kalau nanti berbayar, harganya akan ditulis jelas di sini sebelum siapa pun membayar.",
+  finalEyebrow:"Coba dulu, nilai sendiri", finalH2:"Lihat kasirnya sebelum percaya",
+  finalBody:"Demonya memakai produk contoh, jadi aman dicoba sepuasnya. Buka demonya, jual beberapa barang, tutup kas, lalu baca laporannya. Kalau lebih ingin melihat bagaimana aplikasi ini dirancang dan diuji, cerita pembuatannya menceritakan sisi itu.",
+  footer:"Kasir Warung Kelontong, proyek nalarlab, Desember 2026. Belum ada yang dijual."
+},
+en: {
+  _title:"Kasir Warung Kelontong — Landing Page",
+  _desc:"A point-of-sale demo for Indonesian grocery stalls: clear stock, visible profit, tidy cash.",
+  ariaNav:"Main", ariaLang:"Choose language", ariaProof:"What is in the demo", ariaHome:"Back to the nalarlab homepage", footerHome:"Back to nalarlab",
+  ariaLedger:"Diagram of a till closing: opening count plus cash sales gives the expected cash; the counted cash is compared with it, and any gap is shown",
+  navProblems:"Problems", navFeatures:"Features", navHow:"How it works", navFaq:"FAQ",
+  tryDemo:"Try the demo", readCase:"Read how it was built",
+  heroEyebrow:"Point of sale for Indonesian grocery stalls",
+  heroTitle:'Clear stock. Visible profit. <span class="hl">Tidy cash.</span>',
+  heroLead:"Kasir Warung Kelontong is a till for a <em>warung kelontong</em> — a small Indonesian grocery stall. It keeps sales, stock, profit, and the cash drawer in one place, so the owner can see how the shop is really doing.",
+  heroStatus:"<strong>Honest status:</strong> a demo to try, not yet sold for running a real shop.",
+  heroNote:"The demo runs in your browser, with sample products.",
+  proof1:"sample products on the shelves, from rice to LPG",
+  proof2:"documented test cases, checked with exact numbers",
+  proof3b:"Off", proof3:"customer credit by default — only the owner can switch it on",
+  heroCaption:"The till screen: pick products, check the cart, then take payment. The app itself is in Indonesian, the language of the counter.",
+  altHero:"Kasir Warung Kelontong desktop till screen: a grid of grocery products with prices and stock counts, and a cart totalling Rp 36,500",
+  probEyebrow:"The everyday problems", probH2:"Small shop, easy to lose track",
+  prob1h:"Stock is a guess", prob1p:"Something runs out, nobody noticed, and the next customer leaves empty-handed.",
+  prob2h:"Profit stays unclear", prob2p:"Money comes in every day, but what the shop actually earned is hard to say.",
+  prob3h:"Credit piles up", prob3p:"<em>Hutang</em> — customer credit, or “pay later” — grows in a notebook until nobody knows the real total.",
+  featEyebrow:"Main features", featH2:"Built around the counter, not the office",
+  f1tag:"Till &amp; barcode", f1h:"Scan, check the cart, take payment",
+  f1p1:"Products can be added by barcode or tapped from the grid. The cart is reviewed before payment, so mistakes are caught while they are still easy to fix.",
+  f1p2:"Cash, QRIS, e-wallet, and bank transfer can be chosen at checkout. QRIS, e-wallet, and transfer payments are <strong>recorded, not processed</strong> — the app notes how the customer paid; it does not move the money.",
+  f1cap:"The same till, on a phone.", altF1:"The till on a phone, with product tiles, prices, and stock counts",
+  f2tag:"Stock &amp; shopping", f2h:"Know what is running low",
+  f2p1:"Stock counts update as items sell. Low items surface on a shopping list, so restocking starts from facts instead of memory.",
+  f2p2:"The shelves have a number too: what the stock on them is worth, category by category.",
+  f2cap:"Stock value by category, and what to buy next.",
+  altF2:"Stock and shopping screen showing the value of stock on the shelves, by category",
+  f3tag:"Profit reports", f3h:"See what the shop earned",
+  f3p1:"Daily, weekly, and monthly reports separate sales from profit. The owner can tell a busy day from a profitable one.",
+  f3p2:"Costs, expenses, and stock losses sit in the same report, so the profit figure is not flattered by leaving them out.",
+  f3cap:"Sales are not profit. The report keeps them apart.",
+  altF3:"Monthly report screen separating sales, cost of goods, gross profit, and expenses",
+  ledgerHead:"Closing the till", ledgerEach:"Each day",
+  l1b:"Opening count", l1s:"counted in",
+  l2b:"+ Cash sales", l2s:"from the till",
+  l3b:"= Expected in the drawer", l3s:"worked out",
+  l4b:"Counted at close", l4s:"counted again",
+  l5b:"Any gap", l5s:"shown, not hidden",
+  f4tag:"Cash drawer", f4h:"Open and close the till cleanly",
+  f4p:"Each day starts and ends with a cash count. If the drawer and the records disagree, the gap is visible straight away — while the day is still fresh enough to explain it.",
+  f5tag:"Customer credit", f5h:"Hutang is off by default",
+  f5p:"Credit is unhealthy for a small shop, so <em>hutang</em> starts switched off. Every sale is paid in full until the owner decides otherwise.",
+  f5rule:"<strong>If the owner switches it on:</strong> only the owner can, the limit is <strong>Rp 50,000</strong>, and no new credit opens while an old balance is still unpaid. Reminders are sent manually — never automatically.",
+  f5cap:"Shown switched on by the owner. It arrives off.",
+  altF5:"Customer credit screen, shown switched on, with the Rp 50,000 limit and the outstanding balance",
+  s1h:"Price labels", s1p:"Print shelf labels from the same product list the till uses, so shelf and screen agree.",
+  s2h:"Staff PIN", s2p:"A PIN keeps owner-only areas — reports, settings, credit — away from the everyday till screen.",
+  s3h:"Export &amp; backup", s3p:"Sales and stock data can be exported and backed up, so the shop’s records are never trapped in one screen.",
+  howEyebrow:"How it works", howH2:"Three steps at the counter",
+  step1n:"Step 1", step1h:"Add the items", step1p:"Scan the barcode or tap the product. Check the cart before payment.",
+  step2n:"Step 2", step2h:"Take payment", step2p:"Cash is counted with change. QRIS, e-wallet, and transfer are recorded as the payment method.",
+  step3n:"Step 3", step3h:"Read the day", step3p:"Stock, profit, and cash update together. Close the till and see the day in one report.",
+  galEyebrow:"Screenshots", galH2:"A look around the app",
+  g1:"The till on a phone", g2:"The cart, checked before payment", g3:"Profit report", g4:"Reports stay behind the PIN",
+  altG1:"Mobile till screen", altG2:"Cart review before payment, totalling Rp 36,500",
+  altG3:"Profit report on a phone", altG4:"Locked report screen asking for the owner PIN",
+  faqEyebrow:"Honest FAQ", faqH2:"Questions, answered plainly",
+  q1:"Can I run my real shop on this today?",
+  a1:"Not yet. This is a demo to try, not a product sold for running a real shop. It shows how the till would work, with sample products and sales.",
+  q2:"Does it need the internet?",
+  a2:"The demo runs in the browser. A version for daily shop use would need to keep selling when the connection drops — that is part of what a real release still has to prove.",
+  q3:"Does it process QRIS, e-wallet, or transfer payments?",
+  a3:"No. Those payments are recorded, not processed. The customer pays through their own app or bank; Kasir only notes the method so the day’s records match.",
+  q4:"How does hutang (customer credit) work?",
+  a4:"It is off by default. Only the owner can switch it on, the limit is Rp 50,000, and no new credit opens while a balance is unpaid. Reminders are sent manually by the owner — never automatically.",
+  q5:"Whose data is it?",
+  a5:"The shop’s. Products, sales, and stock can be exported and backed up, so the records can leave the app whenever the owner wants.",
+  q6:"What does it cost?",
+  a6:"Nothing is for sale yet, so there is no price to quote. Any future price would be stated here plainly before anyone pays.",
+  finalEyebrow:"Try it, then judge it", finalH2:"See the till before you trust it",
+  finalBody:"The demo uses sample products, so nothing real is at risk. Open it, sell a few items, close the till, and read the report. If you would rather see how it was designed and tested, the case study tells that side of the story.",
+  footer:"Kasir Warung Kelontong — a nalarlab project, December 2026. Nothing here is for sale yet."
+}
+};
+
+function applyLang(lang, save){
+  if(lang !== "en" && lang !== "id") lang = "id";
+  var t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t._title;
+  var meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute("content", t._desc);
+  document.querySelectorAll("[data-t]").forEach(function(el){
+    var v = t[el.getAttribute("data-t")]; if(v != null) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-t-alt]").forEach(function(el){
+    var v = t[el.getAttribute("data-t-alt")]; if(v != null) el.setAttribute("alt", v);
+  });
+  document.querySelectorAll("[data-t-aria]").forEach(function(el){
+    var v = t[el.getAttribute("data-t-aria")]; if(v != null) el.setAttribute("aria-label", v);
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  document.querySelectorAll(".case-link").forEach(function(a){
+    a.href = "https://nalarlab.loc.cc/kasir-warung-kelontong-case?lang=" + lang;
+  });
+  if(save){
+    /* Cookie on the parent domain so the choice carries between
+       kasir.nalarlab.loc.cc and nalarlab.loc.cc; localStorage is the
+       fallback for previews on other hosts. */
+    try{
+      document.cookie = "nalarlab-lang=" + lang + "; domain=.nalarlab.loc.cc; path=/; max-age=31536000; SameSite=Lax" +
+        (window.location.protocol === "https:" ? "; Secure" : "");
+    }catch(e){}
+    try{ localStorage.setItem("nalarlab-lang", lang); }catch(e){}
+    try{
+      var u = new URL(window.location.href);
+      u.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", u.toString());
+    }catch(e){}
+  }
+}
+
+(function(){
+  /* Priority: ?lang= param, then parent-domain cookie, then
+     localStorage, then Indonesian. */
+  var lang = null;
+  try{ lang = new URLSearchParams(window.location.search).get("lang"); }catch(e){}
+  if(lang !== "id" && lang !== "en"){
+    var m = document.cookie.match(/(?:^|;\s*)nalarlab-lang=(id|en)(?:;|$)/);
+    lang = m ? m[1] : null;
+  }
+  if(lang !== "id" && lang !== "en"){
+    try{ lang = localStorage.getItem("nalarlab-lang"); }catch(e){}
+  }
+  if(lang !== "id" && lang !== "en") lang = "id";
+  applyLang(lang, false);
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
+  });
+})();
+</script>
+</body>
+</html>

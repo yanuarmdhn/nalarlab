@@ -197,13 +197,20 @@ td,li,p,h2,h3{overflow-wrap:break-word}
   .shot img{height:300px}
   .ctas .btn{width:100%;justify-content:center}
 }
+a.home-brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink)}
+a.home-brand .home-arrow{margin-right:7px;font-size:14px;letter-spacing:0}
+a.home-brand .home-hint{margin-left:9px;padding-left:9px;border-left:1px solid var(--line);font-size:11px;letter-spacing:.06em;color:var(--muted);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+a.home-brand:hover .home-hint{color:var(--ink)}
+a.home-brand:focus-visible,footer a.footer-home:focus-visible{outline:2px solid var(--amber-ink);outline-offset:2px}
+footer a.footer-home{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line-dark);background:var(--paper);padding:6px 14px;text-decoration:none}
+footer a.footer-home:hover{background:#eef1ef}
 </style>
 </head>
 <body>
 <div class="shell">
 
   <aside class="rail">
-    <div class="brand"><b>nalar</b>lab</div>
+    <a class="brand home-brand" href="https://nalarlab.loc.cc/" aria-label="Back to nalarlab homepage"><span class="home-arrow" aria-hidden="true">←</span><b>nalar</b>lab<span class="home-hint" data-home-hint>Homepage</span></a>
     <div class="langsw" role="group" aria-label="Bahasa / Language">
       <button type="button" data-lang="id" aria-pressed="true">ID</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -230,7 +237,7 @@ td,li,p,h2,h3{overflow-wrap:break-word}
   <main>
     <div class="topbar">
       <div class="in">
-        <span class="brand"><b>nalar</b>lab</span>
+        <a class="brand home-brand" href="https://nalarlab.loc.cc/" aria-label="Back to nalarlab homepage"><span class="home-arrow" aria-hidden="true">←</span><b>nalar</b>lab<span class="home-hint" data-home-hint>Homepage</span></a>
         <div class="langsw" role="group" aria-label="Bahasa / Language">
           <button type="button" data-lang="id" aria-pressed="true">ID</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -543,6 +550,7 @@ td,li,p,h2,h3{overflow-wrap:break-word}
     </section>
 
     <footer>
+      <a class="footer-home" id="footer-home" href="https://nalarlab.loc.cc/">← Back to nalarlab homepage</a>
       <span>NALARLAB · KWK-01</span>
       <span>YANUAR RAMADHAN — PRODUCT OWNER &amp; MANUAL QA</span>
       <span>PRODUCT PAGE + DEMO LIVE</span>
@@ -555,6 +563,6 @@ td,li,p,h2,h3{overflow-wrap:break-word}
   <div class="stage"><img id="lb-img" alt=""></div>
 </div>
 
-<script src="/kasir-case-20261221b.js" defer></script>
+<script src="/kasir-case-20261221c.js" defer></script>
 </body>
 </html>

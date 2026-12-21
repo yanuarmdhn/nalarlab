@@ -24,3 +24,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /kasir-case-20261221b.js
   Cache-Control: public, max-age=31536000, immutable
+/kasir-case-20261221c.js
+  Cache-Control: public, max-age=31536000, immutable

@@ -119,6 +119,35 @@ footer{border-top:1px solid #d8dedb;margin-top:56px;padding-top:20px;display:fle
   .skill:nth-child(even){padding-left:0}
   .rec{grid-template-columns:1fr;gap:6px}
 }
+.highlight{border:1px solid #14181a;border-top:6px solid #d97706;background:#ffffff;margin:22px 0 6px;padding:clamp(20px,3.5vw,34px);display:flex;flex-direction:column}
+.hl-head{order:1}
+.hl-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#92400e;margin:0 0 14px}
+.hl-label .sq{width:8px;height:8px;background:#d97706;flex:none}
+.highlight h3{font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.15;letter-spacing:-.018em;margin:0 0 12px}
+.hl-sentence{font-size:1.06rem;color:#333c38;max-width:46em;margin:0}
+.hl-shots{order:2;margin-top:26px}
+.hl-shots figure{margin:0;min-width:0}
+.hl-shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;border:1px solid #c3ccc7}
+.hl-shots figcaption{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#5b6660;margin-top:8px}
+.hl-proof{order:3;margin-top:28px}
+.hl-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #14181a;border-bottom:1px solid #d8dedb}
+.hl-stats .stat{padding:18px 16px 18px 0}
+.hl-stats .stat+.stat{padding-left:16px}
+.hl-stats .num{font-size:1.9rem}
+.hl-rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#92400e;margin:16px 0 0;line-height:1.7}
+.hl-rules .sq{width:8px;height:8px;background:#d97706;flex:none}
+.hl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:860px){
+  .hl-shots{order:1;margin-top:0}
+  .hl-head{order:2;margin-top:26px}
+  .hl-proof{order:3;margin-top:24px}
+  .hl-stats{grid-template-columns:1fr}
+  .hl-stats .stat{border-right:0;padding:14px 0;display:flex;align-items:baseline;gap:16px}
+  .hl-stats .stat+.stat{padding-left:0;border-top:1px solid #e2e8e5}
+  .hl-stats .num{font-size:1.7rem;min-width:2.2ch}
+  .hl-stats .lbl{margin-top:0}
+  .hl-actions .btn{flex:1 1 100%;justify-content:center;min-height:52px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Yanuar Ramadhan","jobTitle":"Generalist AI Evaluator & AI Trainer","address":{"@type":"PostalAddress","addressLocality":"Bekasi","addressCountry":"ID"},"url":"https://nalarlab.loc.cc/","email":"ramadhan.yanuar58@gmail.com","sameAs":["https://www.linkedin.com/in/yanuar-ramadhan"]}
@@ -163,8 +192,33 @@ footer{border-top:1px solid #d8dedb;margin-top:56px;padding-top:20px;display:fle
     <section id="work">
       <p class="kicker" data-decrypt>Index — Live work</p>
       <h2>Selected work, live and on paper</h2>
-      <p class="sub">Things you can open right now — seven website templates and two interactive playgrounds. No screenshots-only portfolio.</p>
+      <p class="sub">A product app built and tested end to end, plus website templates and two interactive playgrounds you can open and check yourself.</p>
       <div class="index">
+        <article class="highlight" aria-labelledby="kasir-title">
+          <div class="hl-head">
+            <p class="hl-label"><span class="sq" aria-hidden="true"></span> POS · Product + Manual QA · December 2026</p>
+            <h3 id="kasir-title">Kasir Warung Kelontong</h3>
+            <p class="hl-sentence">A point-of-sale app for Indonesian grocery stalls (<em>warung kelontong</em>), built around the rules a real warung runs on — customer credit off unless the owner turns it on, and then capped at Rp 50,000; no cancellations once a buyer has paid; and stock that decrements with every sale.</p>
+          </div>
+          <div class="hl-shots">
+            <figure class="shot-desktop">
+              <img src="/kasir-case-assets/desktop-kasir-20261221a.jpg" alt="Kasir Warung Kelontong on desktop: product catalogue with prices beside the current cart" width="1200" height="683" loading="lazy" decoding="async" />
+              <figcaption>Desktop — the till</figcaption>
+            </figure>
+          </div>
+          <div class="hl-proof">
+            <div class="hl-stats" aria-label="Kasir Warung Kelontong in numbers">
+              <div class="stat"><div class="num">36</div><div class="lbl">Products in the catalogue</div></div>
+              <div class="stat"><div class="num">41</div><div class="lbl">Documented test cases</div></div>
+              <div class="stat"><div class="num">7</div><div class="lbl">Security holes found and closed</div></div>
+            </div>
+            <p class="hl-rules"><span class="sq" aria-hidden="true"></span>Credit off by default · owner opt-in · Rp 50,000 cap</p>
+            <div class="hl-actions">
+              <a class="btn primary" href="https://kasir.nalarlab.loc.cc">View product page</a>
+              <a class="btn" href="/kasir-warung-kelontong-case">Read the case</a>
+            </div>
+          </div>
+        </article>
         <a class="row" href="https://templates.nalarlab.loc.cc/">
           <span class="code">NL-001</span>
           <span><h3>Website Templates</h3>

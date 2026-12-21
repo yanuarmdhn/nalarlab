@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg?v=20261220c" type="image/svg+xml">
+<title>Kasir Warung Kelontong — nalarlab</title>
+<meta name="description" content="A point-of-sale app for Indonesian neighbourhood shops: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, profit kept separate from cash in the drawer.">
+<link rel="canonical" href="https://nalarlab.loc.cc/kasir-warung-kelontong-case">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kasir Warung Kelontong — nalarlab">
+<meta property="og:description" content="A point-of-sale app for Indonesian neighbourhood shops: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, profit kept separate from cash in the drawer.">
+<meta property="og:url" content="https://nalarlab.loc.cc/kasir-warung-kelontong-case">
+<meta property="og:image" content="https://nalarlab.loc.cc/kasir-case-assets/desktop-kasir-20261221a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8f7">
+<link rel="stylesheet" href="/fonts/fonts.css?v=20261220f">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f8f7; --paper:#ffffff; --ink:#16191a; --muted:#5b6360;
+  --line:#d8dedb; --line-dark:#16191a; --amber:#e8a00c; --amber-ink:#7a5200;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--amber);color:#16191a}
+
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:232px 1fr;min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.rail{border-right:1px solid var(--line);padding:28px 22px 40px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px;overflow:auto}
+.rail .brand{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.rail .brand b{background:var(--amber);padding:1px 5px;font-weight:600}
+.rail .cat{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);line-height:1.9}
+.rail .cat span{display:block}
+.rail nav{display:flex;flex-direction:column;border-top:1px solid var(--line-dark)}
+.rail nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 2px;text-decoration:none;font-size:13.5px;font-weight:500;border-bottom:1px solid var(--line)}
+.rail nav a i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--muted)}
+.rail nav a:hover{background:#eef1ef}
+.rail nav a.on i{color:var(--amber-ink);font-weight:600}
+.rail nav a.on{box-shadow:inset 3px 0 0 var(--amber);padding-left:8px;font-weight:700;background:#eef1ef}
+.rail .foot{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);line-height:1.8}
+main{min-width:0}
+section{padding:52px 48px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--line-dark);padding-bottom:12px;margin-bottom:28px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;background:var(--amber);padding:2px 7px;flex:none}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.sec-head .tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-align:right;flex:none}
+.lede{font-size:17px;max-width:64ch;color:#2c3230}
+em.term{font-style:normal;font-weight:600}
+
+.hero{padding:0;border-bottom:2px solid var(--line-dark)}
+.hero-top{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 48px;border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-top b{color:var(--ink);font-weight:600}
+.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:44px;padding:48px}
+.hero h1{font-size:clamp(38px,5.2vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hero h1 .hl{box-shadow:inset 0 -.32em 0 var(--amber)}
+.hero .one{font-size:19px;line-height:1.5;margin-top:20px;max-width:56ch;color:#2c3230}
+.status{margin-top:26px;border:1px solid var(--line-dark);background:var(--paper)}
+.status .row{display:grid;grid-template-columns:128px 1fr;gap:16px;padding:11px 16px;font-size:14px}
+.status .row+.row{border-top:1px solid var(--line)}
+.status .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line-dark);max-width:100%;text-align:center}
+.btn .lbl{overflow-wrap:anywhere}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#2c3230}
+.btn.ghost{background:var(--paper)}
+.btn.ghost:hover{background:#eef1ef}
+.demo-note{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:58ch}
+.hero-shot{border:1px solid var(--line-dark);background:var(--paper);align-self:start}
+.hero-shot img{width:100%}
+.hero-shot figcaption,.shot figcaption{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:9px 12px;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:10px;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark)}
+.stats div{padding:18px 24px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-dark);background:var(--paper)}
+.grid article{padding:24px 26px}
+.grid article:nth-child(odd){border-right:1px solid var(--line)}
+.grid article:nth-child(n+3){border-top:1px solid var(--line)}
+.grid h3{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-top:6px}
+.grid h3 svg{width:19px;height:19px;flex:none;stroke:var(--ink)}
+.grid .code{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--amber-ink);font-weight:600;letter-spacing:.08em}
+.grid p{font-size:14.5px;color:#3a403e;margin-top:8px}
+.grid ul{list-style:none;margin-top:10px}
+.grid li{font-size:14px;color:#3a403e;padding:5px 0 5px 18px;position:relative;border-top:1px dotted var(--line)}
+.grid li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--amber)}
+
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line-dark);font-size:14.5px}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:12px 16px;border-bottom:2px solid var(--line-dark);background:#eef1ef}
+td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:#2c3230}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+td .num{font-family:"IBM Plex Mono",monospace;font-size:13.5px;white-space:nowrap}
+td:first-child{font-weight:600;color:var(--ink);width:27%}
+.verdict{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.verdict::before{content:"■ ";color:var(--amber)}
+
+.gal-tools{display:flex;flex-wrap:wrap;border:1px solid var(--line-dark);width:max-content;max-width:100%;margin-bottom:22px;background:var(--paper)}
+.gal-tools button{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;min-height:44px;padding:8px 18px;cursor:pointer;color:var(--muted)}
+.gal-tools button+button{border-left:1px solid var(--line)}
+.gal-tools button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shot{border:1px solid var(--line-dark);background:var(--paper);font:inherit;cursor:pointer;padding:0;display:block;width:100%}
+.shot:hover{outline:2px solid var(--amber);outline-offset:-2px}
+.shot .frame{background:#e7ebe9;display:block;overflow:hidden}
+.shot img{width:100%;height:340px;object-fit:cover;object-position:top}
+.shot.wide{grid-column:span 2}
+.gal-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+.process{counter-reset:step;border:1px solid var(--line-dark);background:var(--paper);margin-bottom:26px}
+.process li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:6px;padding:15px 20px 15px 0;font-size:14.5px;color:#2c3230}
+.process li+li{border-top:1px solid var(--line)}
+.process li::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--amber-ink);text-align:center;padding-top:2px}
+.process b{color:var(--ink)}
+.callout{border:1px solid var(--line-dark);background:var(--ink);color:#eef1ef;padding:26px 28px;margin-top:26px}
+.callout .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.callout p{font-size:17px;margin-top:10px;max-width:66ch;line-height:1.55}
+.plain{list-style:none;border:1px solid var(--line-dark);background:var(--paper)}
+.plain li{padding:14px 20px 14px 38px;position:relative;font-size:14.5px;color:#2c3230}
+.plain li+li{border-top:1px solid var(--line)}
+.plain li::before{content:"";position:absolute;left:20px;top:22px;width:7px;height:7px;background:var(--amber)}
+.plain b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+h3.sub{font-size:16px;font-weight:800;letter-spacing:-.01em;margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+h3.sub::after{content:"";flex:1;border-top:1px solid var(--line)}
+.two h3.sub{margin-top:0}
+footer{padding:34px 48px 52px;display:flex;flex-wrap:wrap;gap:6px 34px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
+footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+
+.lb{position:fixed;inset:0;background:rgba(16,19,20,.94);display:none;z-index:50;padding:20px}
+.lb.open{display:flex;flex-direction:column}
+.lb .bar{display:flex;align-items:center;gap:14px;color:#eef1ef;font-family:"IBM Plex Mono",monospace;font-size:12px;padding-bottom:14px}
+.lb .bar button{margin-left:auto;font:inherit;background:none;border:1px solid #eef1ef;color:#fff;min-width:44px;min-height:44px;cursor:pointer;font-size:16px;flex:none}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;border:1px solid #3a403e}
+
+.topbar{display:none}
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr;border:0}
+  .rail{display:none}
+  .topbar{display:block;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line-dark)}
+  .topbar .in{display:flex;align-items:center;gap:12px;padding:10px 18px}
+  .topbar .brand{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .topbar .brand b{background:var(--amber);padding:1px 5px}
+  .topbar select{margin-left:auto;font:inherit;font-family:"IBM Plex Mono",monospace;font-size:13px;min-height:44px;border:1px solid var(--line-dark);background:var(--paper);padding:6px 10px;max-width:68%}
+  section{padding:38px 18px;scroll-margin-top:72px}
+  .hero-top{padding:12px 18px}
+  .hero-grid{grid-template-columns:1fr;padding:34px 18px;gap:30px}
+  .hero-shot{max-width:330px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div{padding:15px 18px}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid,.two{grid-template-columns:1fr}
+  .grid article:nth-child(odd){border-right:0}
+  .grid article:nth-child(n+2){border-top:1px solid var(--line)}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .shot.wide{grid-column:span 2}
+  .shot img{height:260px}
+  .ctas{flex-direction:column;align-items:stretch}
+  .ctas .btn{justify-content:center}
+  .sec-head .tag{display:none}
+  .status .row{grid-template-columns:96px 1fr;gap:12px}
+    footer{padding:28px 18px 46px}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:5px 16px}
+  td:first-child{width:100%;padding-top:10px}
+  td[data-k]::before{content:attr(data-k);display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  td .num{white-space:normal}
+}
+@media (max-width:420px){
+  .gallery{grid-template-columns:1fr}
+  .shot.wide{grid-column:span 1}
+  .shot img{height:300px}
+  .ctas .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit"><b>nalar</b>lab</a>
+    <div class="cat">
+      <span>CATALOGUE / PROJECTS</span>
+      <span>ITEM KWK-01</span>
+      <span>POINT OF SALE · WEB APP</span>
+      <span>DECEMBER 2026</span>
+    </div>
+    <nav id="railnav" aria-label="Sections">
+      <a href="#problem"><i>01</i>The problem</a>
+      <a href="#screens"><i>02</i>Screenshots</a>
+      <a href="#features"><i>03</i>Feature map</a>
+      <a href="#decisions"><i>04</i>Business decisions</a>
+      <a href="#qa"><i>05</i>QA &amp; evidence</a>
+      <a href="#bugs"><i>06</i>Bugs fixed</a>
+      <a href="#security"><i>07</i>Security</a>
+      <a href="#limits"><i>08</i>Limits</a>
+    </nav>
+    <div class="foot">PRODUCT OWNER + MANUAL QA<br>YANUAR RAMADHAN<br>CODE BUILT WITH AI ASSISTANCE</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="in">
+        <a class="brand" href="/" style="text-decoration:none;color:inherit"><b>nalar</b>lab</a>
+        <select id="jump" aria-label="Jump to section">
+          <option value="">Index…</option>
+          <option value="problem">01 · The problem</option>
+          <option value="screens">02 · Screenshots</option>
+          <option value="features">03 · Feature map</option>
+          <option value="decisions">04 · Business decisions</option>
+          <option value="qa">05 · QA &amp; evidence</option>
+          <option value="bugs">06 · Bugs fixed</option>
+          <option value="security">07 · Security</option>
+          <option value="limits">08 · Limits</option>
+        </select>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero-top">
+        <span><b>KWK-01</b> · Project</span>
+        <span>Point of sale</span>
+        <span>Phone-first web app</span>
+        <span>December 2026</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Kasir <span class="hl">Warung</span> Kelontong</h1>
+          <p class="one">A point-of-sale app for Indonesian neighbourhood shops — <em class="term">warung kelontong</em> — built around how a warung actually works: customer credit off unless the owner turns it on, stock bought by the carton and sold by the sachet, and profit kept separate from the cash in the drawer.</p>
+
+          <div class="status" aria-label="Project status">
+            <div class="row"><span class="k">Status</span><span>A working app, with a public demo on example data. <b>Not deployed to a real shop</b> — no users, no revenue, no payment processing, no Android version yet.</span></div>
+            <div class="row"><span class="k">My role</span><span>Product owner and manual QA. I set the business rules and tested every package against exact numbers; the code was built with AI assistance.</span></div>
+            <div class="row"><span class="k">Data shown</span><span>Seeded example data, labelled as such — about 1,014 transactions over 90 days, so reports and restock advice can be judged. Not a real shop's records.</span></div>
+          </div>
+
+          <div class="ctas">
+            <a class="btn solid" href="https://kasir.nalarlab.loc.cc/demo">Try the demo</a>
+            <a class="btn ghost" href="https://kasir.nalarlab.loc.cc"><span class="lbl">Product page</span></a>
+          </div>
+          <p class="demo-note">The demo runs on seeded example data — the same catalogue and transactions shown in the screenshots below. Nothing you enter there touches a real shop.</p>
+        </div>
+
+        <figure class="hero-shot">
+          <img src="/kasir-case-assets/mobile-kasir-20261221a.jpg" width="390" height="844" alt="The register on a phone: a grid of staple and snack products with prices and stock counts">
+          <figcaption><span>FIG. 01 — REGISTER, PHONE</span><span>EXAMPLE DATA</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div><b>36</b><span>Products, generic labels</span></div>
+        <div><b>6</b><span>Modules, register to PIN</span></div>
+        <div><b>41</b><span>Exact-figure test cases</span></div>
+        <div><b>7</b><span>Security holes found &amp; closed</span></div>
+      </div>
+    </header>
+
+    <section id="problem">
+      <div class="sec-head"><span class="no">01</span><h2>Generic POS software does not understand a warung</h2><span class="tag">WHY THIS EXISTS</span></div>
+      <p class="lede">A warung kelontong is the small shop on the corner selling rice by the kilo, eggs by the piece, and coffee by the sachet. Its rules are social before they are commercial, and off-the-shelf registers get them wrong in predictable places.</p>
+      <div class="grid" style="margin-top:28px">
+        <article>
+          <span class="code">P-01 · HUTANG</span>
+          <h3>Credit is off until the owner says otherwise</h3>
+          <p><em class="term">Hutang</em> — take now, pay later — is how neighbours shop between paydays. Untracked, it quietly eats the shop's working capital, so the app ships with credit off: every sale is paid in full. If the owner deliberately turns it on, enforced limits come with it — Rp 50,000 per customer, one open debt at a time, and a second one rejected even if the name is typed with different capitalisation or spacing. Switching it off again stops new credit; balances already open stay collectible until they are settled.</p>
+        </article>
+        <article>
+          <span class="code">P-02 · UNITS</span>
+          <h3>Bought by the dus, sold by the bungkus</h3>
+          <p>Instant noodles arrive in a <em class="term">dus</em> (carton) of 40 and sell one <em class="term">bungkus</em> (pack) at a time. Coffee comes in a strip of 10, rice in a 25 kg sack, eggs in a tray of 30. Buying two cartons of noodles must add 80 packs to stock — and the sale price never changes unit.</p>
+        </article>
+        <article>
+          <span class="code">P-03 · OMZET VS CASH</span>
+          <h3>Revenue is not money in the drawer</h3>
+          <p><em class="term">Omzet</em> (revenue) and cash are different numbers the moment a sale is not paid in cash. When credit is on, a debt counts as revenue on the sale date and as cash on the payment date — never twice. At closing, the drawer is checked against expected cash, and the difference is shown, not hidden.</p>
+        </article>
+        <article>
+          <span class="code">P-04 · MODAL</span>
+          <h3>Supplier prices move</h3>
+          <p><em class="term">Harga modal</em> (cost price) is a weighted average across purchases, so profit stays honest when a supplier raises prices. Each sale snapshots its own cost, which means last month's report never changes after the fact.</p>
+        </article>
+        <article>
+          <span class="code">P-05 · EXPIRY</span>
+          <h3>Bread goes stale on the shelf</h3>
+          <p>Stock is tracked in batches with expiry dates. What is close to expiring is flagged; what has spoiled is written off, and the lost cost appears in the report as a stock loss instead of vanishing.</p>
+        </article>
+        <article>
+          <span class="code">P-06 · PHONE-FIRST</span>
+          <h3>The counter is a phone</h3>
+          <p>Most warung have no counter computer. Selling and stock — and credit, when the owner enables it — are designed for one phone, big touch targets, and short Indonesian words — with the desktop view as the wider second screen, not the original.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="sec-head"><span class="no">02</span><h2>Screenshots</h2><span class="tag">EXAMPLE DATA · TAP TO ENLARGE</span></div>
+      <p class="lede" style="margin-bottom:22px">The hutang screen shows the opt-in mode; credit is off by default.</p>
+      <div class="gal-tools" role="group" aria-label="Filter screenshots">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="phone" aria-pressed="false">Phone</button>
+        <button type="button" data-f="desktop" aria-pressed="false">Desktop</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="gal-note">Every screen shows seeded example data. Product illustrations use generic labels — no real brand names or logos — and no real phone numbers appear anywhere.</p>
+    </section>
+
+    <section id="features">
+      <div class="sec-head"><span class="no">03</span><h2>Feature map</h2><span class="tag">SIX MODULES</span></div>
+      <div class="grid">
+        <article>
+          <span class="code">M-01</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13"/><path d="M3 21h18M7 8h4M7 12h2"/></svg>Kasir — register, barcode, receipt</h3>
+          <ul>
+            <li>36 staples and snacks, search and categories, stock-capped cart</li>
+            <li>Camera or manual barcode entry; seeded codes can be replaced with the real ones on the packaging</li>
+            <li>Cash with change; QRIS, e-wallet, and transfer recorded as payment methods, never processed</li>
+            <li>Receipt (<em class="term">struk</em>) as copyable text or 58/80&nbsp;mm thermal PDF, reprintable from history</li>
+          </ul>
+        </article>
+        <article>
+          <span class="code">M-02</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21z"/><path d="M9 8h6M9 12h6"/></svg>Hutang — credit book, off by default</h3>
+          <ul>
+            <li>Off by default; only the owner can switch it on, and a cashier cannot change that</li>
+            <li>When on: Rp 50,000 cap on the unpaid remainder and one open debt per customer, enforced on the server</li>
+            <li>Split payment, instalments with a payment ledger, due dates overdue first, per-customer history, and a WhatsApp reminder the owner sends — never auto-sent</li>
+            <li>Switching it off blocks new credit; open balances stay collectible until settled</li>
+          </ul>
+        </article>
+        <article>
+          <span class="code">M-03</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Untung &amp; kas — profit and cash</h3>
+          <ul>
+            <li>Daily, weekly, and monthly reports with period navigation and comparison</li>
+            <li>Revenue, cost, gross profit, expenses, stock losses, margin</li>
+            <li>Best sellers shown separately from most profitable</li>
+            <li>Drawer open/close with expected cash and the variance spelled out</li>
+          </ul>
+        </article>
+        <article>
+          <span class="code">M-04</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Stok pintar — smart stock</h3>
+          <ul>
+            <li>Suppliers, multi-item purchases, supplier debt, tiered units</li>
+            <li>Weighted-average cost; stock purchases are inventory, not operating expense</li>
+            <li>Restock advice from 30-day sales velocity, with the reasoning shown</li>
+            <li>Expiry batches, reasoned corrections, movement history, inventory value</li>
+          </ul>
+        </article>
+        <article>
+          <span class="code">M-05</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16v2H4z"/></svg>Data — export and backup</h3>
+          <ul>
+            <li>Real 7-sheet Excel export per period; numbers stay numbers, dates stay dates</li>
+            <li>Monthly A4 PDF report for the owner</li>
+            <li>Passphrase-encrypted backup by default, restore preview, typed confirmation</li>
+            <li>CSV product import with row review, and a clean-start reset that removes example data for good</li>
+          </ul>
+        </article>
+        <article>
+          <span class="code">M-06</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>Shelf labels &amp; owner PIN</h3>
+          <ul>
+            <li>A4 label sheets, large or small, with scannable Code 128 barcodes</li>
+            <li>Owner PIN with a server-enforced cashier mode for staffed shops</li>
+            <li>Costs, profit, exports, and price edits stay locked; selling keeps working</li>
+            <li>Store settings carried into receipts, reports, Excel, and WhatsApp messages</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <div class="sec-head"><span class="no">04</span><h2>The decisions were mine</h2><span class="tag">BUSINESS RULES</span></div>
+      <p class="lede">The code was AI-assisted. These rules were not. Each one came from asking how a warung actually runs, and several of them delete a feature a generic register would ship by default.</p>
+      <table style="margin-top:26px">
+        <thead><tr><th>Decision</th><th>Why</th><th>What it prevents</th></tr></thead>
+        <tbody>
+          <tr><td>No cancel-transaction button, anywhere</td><td data-k="Why">Once paid, a sale is done. A void button does not match warung practice and is the classic cashier-fraud hole.</td><td data-k="Prevents">Quiet reversals after the customer leaves. Mistakes are caught before payment instead: barcode entry plus cart review.</td></tr>
+          <tr><td>Credit off by default; owner opt-in, then capped</td><td data-k="Why">Hutang is trust, but unbounded trust drains working capital — and for many warung the healthiest amount of it is none. The default protects cash flow; turning credit on is a deliberate owner decision, and the caps apply from the first transaction: Rp 50,000, one open debt per customer.</td><td data-k="Prevents">Credit creeping in by habit, debt stacking — including the same name typed with different case or spacing — and new debts after switch-off. Open balances stay collectible. Enforced in the interface and on the server.</td></tr>
+          <tr><td>Stock decrements on every sale, credit included</td><td data-k="Why">The rice left the shelf whether or not money came back (when credit is enabled).</td><td data-k="Prevents">Phantom stock, wrong restock advice, and selling what is not there.</td></tr>
+          <tr><td>Revenue and profit once, on the sale date; cash on the payment date</td><td data-k="Why">Omzet answers “how is the shop doing”; the drawer answers “where is the money”. One number cannot do both.</td><td data-k="Prevents">Double-counted revenue when a debt is settled, and a drawer that never reconciles.</td></tr>
+          <tr><td>WhatsApp reminders never auto-send</td><td data-k="Why">When credit is on, chasing a neighbour's debt is a social act. The app prepares the message; the owner decides.</td><td data-k="Prevents">A robot dunning someone the owner would have given another week. No fake phone numbers are seeded either.</td></tr>
+          <tr><td>Preview before deploy, always</td><td data-k="Why">Nothing goes live on my projects without me testing it on a phone first and saying so explicitly.</td><td data-k="Prevents">Shipping untested work.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="qa">
+      <div class="sec-head"><span class="no">05</span><h2>QA process and evidence</h2><span class="tag">MANUAL QA · EXACT NUMBERS</span></div>
+      <p class="lede">There is no automated test suite, and the test record says so. What there is: every feature package tested in a sandbox separate from the live data, against hand calculations, down to the rupiah and the individual egg.</p>
+
+      <h3 class="sub" style="margin-top:28px">How each package was tested</h3>
+      <ol class="process">
+        <li><span><b>Exact-figure sandbox tests.</b> Specific transactions entered; results had to match hand calculations.</span></li>
+        <li><span><b>Boundary testing.</b> Values exactly at a limit and one step beyond it.</span></li>
+        <li><span><b>Negative testing.</b> What must be rejected was tested as seriously as what must be accepted.</span></li>
+        <li><span><b>Idempotency.</b> Seeding, backfills, and migrations run repeatedly to confirm no duplication.</span></li>
+        <li><span><b>Phone and desktop probes.</b> Overflow, 44px touch targets, aligned chevrons, unclipped text.</span></li>
+        <li><span><b>Copywriting check every release.</b> Every visible string read back; technical terms in plain words.</span></li>
+        <li><span><b>Outputs read back.</b> Excel reopened and totalled, PDF text extracted, label barcodes decoded from rendered pixels. A file that was created is not automatically correct.</span></li>
+        <li><span><b>Destructive tests only in a test database.</b> Reset, restore, and PIN locking never touched real data — and live counts were verified intact afterwards.</span></li>
+      </ol>
+
+      <h3 class="sub">Evidence, with the numbers</h3>
+      <table>
+        <thead><tr><th>Case</th><th>Input</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Stock decrement, cash then credit (opt-in on)</td><td data-k="Input">Sell 3 kg rice for cash, then 2 kg on credit</td><td data-k="Result"><span class="num">47 → 44 → 42 kg</span> <span class="verdict">PASS</span></td></tr>
+          <tr><td>Credit cap, both sides of the line (opt-in on)</td><td data-k="Input">Debt of <span class="num">Rp 50,000</span>, then <span class="num">Rp 50,001</span> and <span class="num">Rp 95,000</span></td><td data-k="Result">Exact limit accepted; both over-limit debts rejected, stock unchanged <span class="verdict">PASS</span></td></tr>
+          <tr><td>One debt per customer (opt-in on)</td><td data-k="Input">Second debt, name typed with different case and spacing</td><td data-k="Result">Rejected. Accepted only after the first debt was settled <span class="verdict">PASS</span></td></tr>
+          <tr><td>Split payment and instalments (opt-in on)</td><td data-k="Input">Total <span class="num">Rp 95,000</span>; later pay <span class="num">Rp 20,000</span></td><td data-k="Result"><span class="num">Rp 45,000</span> cash + <span class="num">Rp 50,000</span> debt; <span class="num">Rp 30,000</span> remains; overpayment rejected <span class="verdict">PASS</span></td></tr>
+          <tr><td>Profit</td><td data-k="Input">2 kg rice + 2 noodle packs</td><td data-k="Result">Revenue <span class="num">Rp 37,000</span>, cost <span class="num">Rp 33,400</span>, profit <span class="num">Rp 3,600</span> <span class="verdict">PASS</span></td></tr>
+          <tr><td>Cash drawer</td><td data-k="Input">Opening <span class="num">Rp 200,000</span> + <span class="num">37,000</span> + <span class="num">15,000</span> − expense <span class="num">10,000</span></td><td data-k="Result">Expected <span class="num">Rp 242,000</span>. Counted 240,000 — short 2,000, shown as such <span class="verdict">PASS</span></td></tr>
+          <tr><td>Weighted-average cost</td><td data-k="Input">Buy 2 cartons of noodles for <span class="num">Rp 248,000</span> cash</td><td data-k="Result">Stock <span class="num">119 → 199</span> packs, cost <span class="num">Rp 2,900 → 2,980</span>, drawer reduced <span class="verdict">PASS</span></td></tr>
+          <tr><td>Restock advice</td><td data-k="Input">Eggs: 89 left, about 11.8 sold per day</td><td data-k="Result">Runs out in about 8 days; buy 3 trays <span class="verdict">PASS</span></td></tr>
+          <tr><td>Excel export, read back</td><td data-k="Input">Current month, reopened with openpyxl</td><td data-k="Result">7 sheets, total <span class="num">Rp 7,668,500</span> — exactly the report's revenue <span class="verdict">PASS</span></td></tr>
+          <tr><td>Label barcodes</td><td data-k="Input">Render the label PDF, decode the pixels</td><td data-k="Result">Read back as <span class="num">WRG-0001</span> and <span class="num">WRG-0002</span> — scannable, not decoration <span class="verdict">PASS</span></td></tr>
+          <tr><td>Backup and restore</td><td data-k="Input">Restore after rice stock changed; then a corrupt file</td><td data-k="Result">Rice <span class="num">44 → 47 kg</span> restored; corrupt file rejected with no changes <span class="verdict">PASS</span></td></tr>
+          <tr><td>Remove example data</td><td data-k="Input">Run in the test database, reload</td><td data-k="Result">Exactly the owner's records remain; example data does not return <span class="verdict">PASS</span></td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Credit switch, re-tested in the sandbox</h3>
+      <p style="font-size:14.5px;color:#2c3230;margin-bottom:16px;max-width:68ch">The credit cases above ran with the owner's opt-in switched on. The off-by-default switch itself has since been tested end to end — off, forced, unlocked, switched back off with money still owed, and through reset and backup.</p>
+      <table>
+        <thead><tr><th>Case</th><th>Input</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Off by default</td><td data-k="Input">Fresh setup, open checkout</td><td data-k="Result">Only Tunai, QRIS, E-wallet, and Transfer offered — no hutang, no split payment <span class="verdict">PASS</span></td></tr>
+          <tr><td>Credit forced past the interface</td><td data-k="Input">A crafted hutang checkout sent straight to the server while credit is off</td><td data-k="Result">Rejected server-side with “Warung ini tidak menerima hutang” (this shop does not take credit); stock unchanged <span class="verdict">PASS</span></td></tr>
+          <tr><td>Selling unaffected, no PIN</td><td data-k="Input">Cash sale <span class="num">Rp 15,000</span>, paid <span class="num">Rp 20,000</span></td><td data-k="Result">Accepted with <span class="num">Rp 5,000</span> change, no PIN involved <span class="verdict">PASS</span></td></tr>
+          <tr><td>Only the unlocked owner can switch it</td><td data-k="Input">Toggle attempted while locked, then with a fake session key</td><td data-k="Result">Both rejected. The switch answers only to the owner with the PIN unlocked <span class="verdict">PASS</span></td></tr>
+          <tr><td>Caps apply from the first transaction</td><td data-k="Input">Credit switched on; debts of <span class="num">Rp 50,001</span> and <span class="num">Rp 50,000</span></td><td data-k="Result">Over the line rejected, exact limit accepted <span class="verdict">PASS</span></td></tr>
+          <tr><td>Split payment, one debt at a time</td><td data-k="Input">Total <span class="num">Rp 60,000</span> with <span class="num">Rp 10,000</span> paid; then a second debt</td><td data-k="Result">Split accepted with <span class="num">Rp 50,000</span> owed; second debt blocked <span class="verdict">PASS</span></td></tr>
+          <tr><td>Switched off with money still owed</td><td data-k="Input">Balance <span class="num">Rp 50,000</span>; pay a <span class="num">Rp 20,000</span> instalment, then try new credit</td><td data-k="Result">Instalment accepted, <span class="num">Rp 30,000</span> remains collectible; new debt blocked <span class="verdict">PASS</span></td></tr>
+          <tr><td>Tab, reset, backup, suppliers</td><td data-k="Input">Settle to zero while off; reset; back up and restore an older file; buy on supplier credit</td><td data-k="Result">Hutang tab hides at zero balance; reset returns credit off; backup carries <span class="num">hutangAktif</span> and older backups read as off, with no PIN material inside; supplier credit unaffected <span class="verdict">PASS</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px;font-size:14px;color:var(--muted)">That makes 41 documented test cases: 21 from the original packages, 9 security re-tests, and 11 for the credit switch. The full 41-case record is kept in TESTING.md.</p>
+    </section>
+
+    <section id="bugs">
+      <div class="sec-head"><span class="no">06</span><h2>Bugs found and fixed</h2><span class="tag">SIX FINDINGS · NOT PADDED</span></div>
+      <table>
+        <thead><tr><th>Finding</th><th>Found by</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Packaging labels clipped — MIE GORENG, KACANG, KOPI SUSU, GULA PASIR</td><td data-k="Found by">Phone UI probe</td><td data-k="Fix">Label text size and placement fixed per package</td></tr>
+          <tr><td>Low-stock banner opened the Report screen</td><td data-k="Found by">Flow test: tapping a warning should reach the products</td><td data-k="Fix">Now opens Products with the low-stock filter active, least stock first</td></tr>
+          <tr><td>A “cancel transaction” menu existed</td><td data-k="Found by">Owner review — a design defect, not a code defect</td><td data-k="Fix">Removed everywhere: receipt, history, server. Prevention moved before payment</td></tr>
+          <tr><td>Seeded example credit (opt-in mode) broke its own rules</td><td data-k="Found by">Re-check after the Rp 50,000 cap was set</td><td data-k="Fix">18 transactions converted to cash, 6 marked settled. Revenue unchanged</td></tr>
+          <tr><td>Small shelf labels overlapped</td><td data-k="Found by">Inspecting the rendered PDF, not just the code</td><td data-k="Fix">Layout fixed, then barcodes decoded from pixels to verify</td></tr>
+          <tr><td>Status column clipped in the report PDF</td><td data-k="Found by">Extracting and inspecting the PDF output</td><td data-k="Fix">Column widths fixed</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <span class="k">Recurring lesson</span>
+        <p>Three of the six findings would not have been caught by reading code or looking at the app screen. They surfaced by opening the files the app produced, and by tapping through flows the way a user would.</p>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="sec-head"><span class="no">07</span><h2>Seven holes, written down first, then closed</h2><span class="tag">SECURITY REVIEW · DECEMBER 2026</span></div>
+      <p class="lede">The PIN, backup, restore, and delete paths got a deliberate security review. The holes were written down in SECURITY.md exactly as they were, not softened — then fixed at my request and re-tested with exact numbers.</p>
+      <table style="margin-top:26px">
+        <thead><tr><th>Hole</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>No PIN meant everyone was the owner</td><td data-k="Fix"><b>Locked by default.</b> Owner areas are refused server-side until a PIN is set and entered; the first PIN can only be created by the authenticated owner. Selling keeps working.</td></tr>
+          <tr><td>Cashier payloads leaked costs, expenses, and phone numbers</td><td data-k="Fix"><b>Payload redaction.</b> Costs, purchases, suppliers, and expenses never reach a cashier screen; phones are masked (<span class="num">0812••••7890</span>); the cashier's drawer close is a blind count.</td></tr>
+          <tr><td>Cashier discount up to 100%</td><td data-k="Fix"><b>20% cap, server-side,</b> and the total can never reach zero. Tested: 21% and 100% rejected while locked; the owner may go to 40%, never 100%.</td></tr>
+          <tr><td>Seed and setup actions unguarded</td><td data-k="Fix"><b>All 37 actions audited;</b> the guard matrix is written down in SECURITY.md. Seeding, expenses, and due-date changes are owner-only.</td></tr>
+          <tr><td>Weak PIN: 4 digits, light hashing, flat lockout</td><td data-k="Fix"><b>6–8 digits, PBKDF2 at 600,000 iterations</b> (OWASP level), exponential lockout — 1, 2, 4 minutes up to 60.</td></tr>
+          <tr><td>Checkout not atomic; duplicate lines could oversell</td><td data-k="Fix"><b>Atomic and idempotent.</b> Duplicate lines merge before the stock check (bread 5+4 against stock 8: rejected), a double submit sells once, stock can never go negative.</td></tr>
+          <tr><td>Backups plaintext and unsigned</td><td data-k="Fix"><b>AES-256-GCM passphrase backup by default.</b> One changed character and the file is rejected; no product name, phone, or PIN material inside.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">What honestly remains</h3>
+      <ul class="plain">
+        <li>A cashier still sees transaction totals and history — needed for history and, when credit is on, debt — so a determined cashier can sum turnover even though costs and profit are locked.</li>
+        <li>Debt payments (when credit is on) and drawer open/close trust the cashier. There is <b>no audit log</b> of who did what.</li>
+        <li>The owner PIN is a lock inside the app, <b>not a substitute for real authentication</b>. A standalone deployment needs proper login in front of it.</li>
+        <li>QRIS, e-wallet, and transfer are recorded payment methods — never processed or verified.</li>
+      </ul>
+    </section>
+
+    <section id="limits">
+      <div class="sec-head"><span class="no">08</span><h2>Limits</h2><span class="tag">HONEST EDGES</span></div>
+
+      <div class="two">
+        <div>
+          <h3 class="sub">Not yet verified on a real phone</h3>
+          <ul class="plain">
+            <li>Camera barcode scanning</li>
+            <li>The WhatsApp button (when credit is on) landing in WhatsApp with the message prefilled</li>
+            <li>File downloads and the file picker</li>
+            <li>Printed shelf labels scanned from paper</li>
+            <li>The 10-minute auto-lock, waited out in full</li>
+            <li>Creating the first owner PIN and restoring an encrypted backup on the owner's phone</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Boundaries and the next decision</h3>
+          <ul class="plain">
+            <li><b>Customer credit is off by default and owner opt-in only.</b> That is a product decision, not a missing feature.</li>
+            <li><b>One shop, one device, online only.</b> Receipt printing is a PDF download; direct Bluetooth thermal printing is not implemented.</li>
+            <li><b>The source does not run standalone as-is</b> — it was built for a hosted runtime whose SDK is not on npm. The documentation says this plainly and includes the porting map.</li>
+            <li><b>Android, offline, Bluetooth printing</b> is a separate project with its own technology decision: product for real shops, portfolio piece, or both. That choice comes before any code.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>NALARLAB · KWK-01</span>
+      <span>YANUAR RAMADHAN — PRODUCT OWNER &amp; MANUAL QA</span>
+      <a href="https://kasir.nalarlab.loc.cc">PRODUCT PAGE</a>
+      <a href="https://kasir.nalarlab.loc.cc/demo">TRY THE DEMO</a>
+    </footer>
+  </main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <div class="bar"><span id="lb-cap"></span><button type="button" id="lb-close" aria-label="Close">✕</button></div>
+  <div class="stage"><img id="lb-img" alt=""></div>
+</div>
+
+<script src="/kasir-case-20261221a.js"></script>
+</body>
+</html>

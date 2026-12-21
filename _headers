@@ -14,3 +14,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /home.js
   Cache-Control: public, max-age=31536000, immutable
+/kasir-warung-kelontong-case
+  Cache-Control: public, max-age=0, must-revalidate
+/kasir-warung-kelontong-case.html
+  Cache-Control: public, max-age=0, must-revalidate
+/kasir-case-assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/kasir-case-20261221a.js
+  Cache-Control: public, max-age=31536000, immutable

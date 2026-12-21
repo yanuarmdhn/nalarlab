@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Kasir Warung Kelontong — Demo</title>
@@ -11,7 +11,8 @@
 <style>
 :root{--bg:#f5f8fc;--surface:#fff;--ink:#17263f;--dim:#5b6b82;--border:#dbe5f0;--blue:#1d6fe0;--blue-d:#1559b8;--pink:#d94f83;--tint:#eaf2fd;--tintp:#fdeef4;--danger:#c22e63;--ok:#177a42;--warn:#9a6206;--warnbg:#fdf3e0}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);
 background-image:linear-gradient(to right,rgba(29,111,224,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(29,111,224,.055) 1px,transparent 1px);background-size:28px 28px;
 padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -34,7 +35,10 @@ input,select{font:inherit;min-height:44px}
 .footnav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
 @media(max-width:420px){.exit-in{padding-left:12px;padding-right:12px}.exitlink{font-size:13px}}
 /* kepala */
-.top{position:sticky;top:0;z-index:30;background:rgba(245,248,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+/* Tanpa backdrop-filter: blur di kepala yang menempel memaksa WebView
+   Android menggambar ulang area di bawahnya tiap ada perubahan cat,
+   dan itu ikut terasa sebagai kedip selagi mengetik. Latarnya pekat. */
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--border)}
 .top-in{max-width:1240px;margin:0 auto;padding:12px 16px 0}
 .brandrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{width:42px;height:42px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:#fff;flex:none}
@@ -167,10 +171,20 @@ p.lede{color:var(--dim);font-size:14px;margin:0 0 16px;line-height:1.6;max-width
 .simnote{display:flex;gap:11px;background:#fff;border:1px dashed #c3d3e8;border-radius:14px;padding:15px 17px;font-size:13.5px;line-height:1.65;margin-top:14px}
 .simnote svg{flex:none;color:var(--pink);margin-top:2px}
 /* modal */
-.overlay{position:fixed;inset:0;background:rgba(15,26,45,.52);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
-.sheet{background:#fff;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:rise .18s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}.card,.tx .chev{transition:none}}
+/* Lembar pembayaran sengaja diam total. Tidak ada animasi naik, tidak
+   ada transisi, tidak ada blur, tidak ada bayangan besar. Overlaynya
+   PEKAT, bukan tembus pandang, dan selama lembar terbuka seluruh
+   halaman di belakangnya visibility:hidden: kisi 36 ilustrasi SVG,
+   latar kertas bergaris, kepala yang menempel, dan bilah keranjang
+   tidak ikut digambar ulang sama sekali. Di HP Android, overlay
+   tembus pandang di atas semua itu membuat tiap digit yang diketik
+   mengecat ulang halaman di belakangnya, dan di situlah kedipnya.
+   visibility (bukan display) supaya posisi gulir halaman tidak hilang
+   saat lembar ditutup. */
+.overlay{position:fixed;inset:0;background:#3e4c63;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+#app.ada-modal>:not(.overlay){visibility:hidden}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92%;overflow-y:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(prefers-reduced-motion:reduce){.card,.tx .chev{transition:none}}
 .sheet h2{font-size:18px;margin:0}
 .sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .x{margin-left:auto;width:44px;height:44px;border:1px solid var(--border);background:#fff;border-radius:10px;display:grid;place-items:center;padding:0;flex:none}
@@ -189,6 +203,17 @@ label.f span{font-weight:500;color:var(--dim)}
 .change{display:flex;justify-content:space-between;align-items:center;background:#e7f5ec;border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px}
 .change b{font-size:17px;color:var(--ok)}
 .change.short{background:var(--tintp)} .change.short b{color:var(--danger)}
+/* Kotak kembalian/sisa selalu ada sejak lembar dibuka, dengan tinggi
+   yang sama dalam keadaan apa pun, jadi mengetik tidak pernah
+   mengubah tinggi lembar dan tidak ada yang melompat. Slot pesan di
+   bawahnya juga dicadangkan dua baris sejak awal: isinya berganti
+   antara petunjuk dan peringatan, tingginya tidak. */
+.change{min-height:47px}
+.change.kosong{background:#eef2f7;color:var(--dim)} .change.kosong b{color:var(--dim)}
+.slot-pesan{margin-top:10px;border:1px solid var(--border);background:#f2f6fc;color:var(--dim);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;min-height:62px;display:flex;align-items:center}
+.slot-pesan.ingat{background:#fdeef4;border-color:#f3c9da;color:#9c1c4e}
+.err-sembunyi{visibility:hidden}
+.money button:disabled{opacity:.45;cursor:not-allowed}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .mode{border:1.5px solid var(--border);background:#fff;border-radius:13px;padding:13px 14px;text-align:left;min-height:64px}
 .mode b{display:block;font-size:14.5px}
@@ -219,7 +244,7 @@ label.f span{font-weight:500;color:var(--dim)}
  .cols{grid-template-columns:1fr}
  .cart{display:none}
  .cart.as-sheet{display:block;position:static;border:0;border-radius:0}
- .cartbar{display:flex;position:fixed;left:12px;right:12px;z-index:40;background:var(--ink);color:#fff;border:0;border-radius:15px;padding:10px 12px 10px 18px;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(15,26,45,.35);
+ .cartbar{display:flex;position:fixed;left:12px;right:12px;z-index:40;background:var(--ink);color:#fff;border:0;border-radius:15px;padding:10px 12px 10px 18px;align-items:center;gap:12px;
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:62px;text-align:left}
  .cartbar .n{background:var(--pink);font-weight:800;min-width:27px;height:27px;border-radius:99px;display:grid;place-items:center;font-size:13px;padding:0 7px}
  .cartbar .t{font-weight:800;font-size:16px}
@@ -233,6 +258,8 @@ label.f span{font-weight:500;color:var(--dim)}
 </head>
 <body>
 <div id="app"></div>
-<script src="/demo/demo-20261221a.js"></script><script src="/demo/demo-20261221b.js"></script><script src="/demo/demo-20261221d.js"></script>
+<script src="/demo/demo-20261221a.js"></script>
+<script src="/demo/demo-20261221b.js"></script>
+<script src="/demo/demo-20261222a.js"></script>
 </body>
 </html>

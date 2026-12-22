@@ -1,4 +1,3 @@
-
 "use strict";
 /* Kasir Warung Kelontong — demo statis.
    Semua data contoh hidup di browser pengunjung. Tidak ada server,
@@ -8,6 +7,7 @@
    maksimal Rp 50.000 dan satu hutang belum lunas per pelanggan.
    Diskon kasir maksimal 20%, keranjang
    dibatasi stok, dan transaksi yang sudah dibayar tidak dibatalkan. */
+
 
 var HUTANG_MAX = 50000, DISKON_MAX = 20, KUNCI = "kasir-warung-demo-v1";
 
@@ -54,6 +54,121 @@ var KATALOG = [
 var METODE = [["tunai","Tunai"],["qris","QRIS"],["ewallet","E-wallet"],["transfer","Transfer"]];
 function namaMetode(m){ for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return m; }
 function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function cleanName(v){ return String(v||"").trim().replace(/\s+/g," "); }
+function normName(v){ return cleanName(v).toLowerCase(); }
+function awalHari(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+function tgl(ts){ return new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}); }
+function tglJam(ts){ return tgl(ts)+" · "+new Date(ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":"); }
+function isoHari(ts){ var d=new Date(ts); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+/* ---------- data contoh ---------- */
+function prng(seed){ var a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+function buatTx(id, ts, baris, discPct, ekstra){
+  var sub=0; baris.forEach(function(b){ sub+=b.price*b.qty; });
+  var discAmt=Math.round(sub*discPct/100);
+  var tx={id:id,ts:ts,items:baris,subtotal:sub,discPct:discPct,discAmt:discAmt,total:sub-discAmt,
+    method:"tunai",paidNow:sub-discAmt,customer:null,hutang:null,cashGiven:null,change:null};
+  if (ekstra) for (var k in ekstra) tx[k]=ekstra[k];
+  return tx;
+}
+function barisDari(p,qty){ return {pid:p.id,nm:p.nm,unit:p.unit,price:p.price,cost:p.cost,qty:qty,art:p.art}; }
+
+
+"use strict";
+/* Kasir Warung Kelontong — demo statis.
+   Semua data contoh hidup di browser pengunjung. Tidak ada server,
+   tidak ada pembayaran yang diproses. Aturan warungnya sama dengan
+   aplikasi aslinya: hutang pelanggan mati secara bawaan dan hanya
+   pemilik yang bisa menyalakannya; kalau hidup, sekali hutang
+   maksimal Rp 50.000 dan satu hutang belum lunas per pelanggan.
+   Diskon kasir maksimal 20%, keranjang
+   dibatasi stok, dan transaksi yang sudah dibayar tidak dibatalkan.
+   Versi ini menambahkan Paket Cepat (tombol nominal tunai,
+   pembulatan tunai pilihan pemilik yang mati secara bawaan, struk
+   WhatsApp yang dikirim manual, stok minimum per barang), jumlah
+   label harga per barang, dan beras curah yang ditimbang. Minyak,
+   gula, dan tepung tetap dijual per kemasan sebagai barang terpisah. */
+
+var HUTANG_MAX = 50000, DISKON_MAX = 20, KUNCI = "kasir-warung-demo-v2";
+var MIN_STOK_BAWAAN = 10, LABEL_MAKS = 500;
+
+/* Ilustrasi kemasan per ukuran: gambar dasarnya sama, tulisan
+   ukurannya diganti supaya cocok dengan barangnya. */
+if (typeof ART!=="undefined"){
+  if (ART.minyak){
+    ART["minyak-500"]=ART.minyak
+      .replace('<circle cx="82" cy="30" r="8.5"','<circle cx="82" cy="30" r="11.5"')
+      .replace('font-size="7" font-weight="700" letter-spacing="0.4" fill="#fff">1 L',
+        'font-size="6" font-weight="700" letter-spacing="0" fill="#fff">500 ml');
+    ART["minyak-2l"]=ART.minyak.replace(">1 L<",">2 L<");
+  }
+  if (ART.gula){
+    ART["gula-250"]=ART.gula.replace(">PASIR 1 kg<",">PASIR 250 g<");
+    ART["gula-500"]=ART.gula.replace(">PASIR 1 kg<",">PASIR 500 g<");
+  }
+  if (ART.tepung) ART["tepung-500"]=ART.tepung.replace(">TERIGU 1 kg<",">TERIGU 500 g<");
+}
+
+/* Katalog contoh: nama barang generik, tanpa merek asli.
+   [nama, kategori, satuan, harga jual, harga modal, stok, gambar]
+   Beras satu-satunya barang curah: harganya per kg dan jumlahnya
+   ditimbang. Minyak, gula, dan tepung kemasan, tiap ukuran barang
+   sendiri-sendiri. */
+var KATALOG = [
+["Beras premium curah","Sembako","kg",15000,13800,48,"beras"],
+["Minyak goreng 500 ml","Sembako","pouch",10500,9500,20,"minyak-500"],
+["Minyak goreng 1 L","Sembako","pouch",19000,17500,24,"minyak"],
+["Minyak goreng 2 L","Sembako","pouch",37500,34500,10,"minyak-2l"],
+["Gula pasir 250 g","Sembako","bungkus",5000,4200,36,"gula-250"],
+["Gula pasir 500 g","Sembako","bungkus",9500,8400,28,"gula-500"],
+["Gula pasir 1 kg","Sembako","bungkus",18000,16500,30,"gula"],
+["Telur ayam","Sembako","butir",3000,2600,90,"telur"],
+["Tepung terigu 500 g","Sembako","bungkus",7000,5900,22,"tepung-500"],
+["Tepung terigu 1 kg","Sembako","bungkus",13000,11500,18,"tepung"],
+["Gas LPG 3 kg (isi ulang)","Sembako","tabung",22000,20500,4,"gas"],
+["Garam dapur 250 g","Sembako","bungkus",3000,2200,40,"garam"],
+["Kecap manis 275 ml","Sembako","botol",12000,10000,16,"kecap"],
+["Saus sambal sachet","Sembako","sachet",1000,700,120,"saus"],
+["Mie goreng","Makanan","bungkus",3500,2900,120,"mie-goreng"],
+["Mie kuah ayam","Makanan","bungkus",3500,2900,96,"mie-kuah"],
+["Sarden kaleng 155 g","Makanan","kaleng",11000,9500,14,"sarden"],
+["Roti tawar","Makanan","bungkus",15000,12000,8,"roti"],
+["Biskuit kelapa","Jajan","bungkus",10000,8000,20,"biskuit"],
+["Keripik kentang 68 g","Jajan","bungkus",12000,9500,22,"keripik"],
+["Wafer cokelat","Jajan","pcs",3000,2200,60,"wafer"],
+["Cokelat susu 25 g","Jajan","batang",9000,7000,6,"cokelat"],
+["Permen kopi","Jajan","bungkus",5000,3500,50,"permen"],
+["Kacang gurih","Jajan","bungkus",4000,3000,44,"kacang"],
+["Air mineral 600 ml","Minuman","botol",4000,2500,72,"air"],
+["Air galon 19 L (isi ulang)","Minuman","galon",20000,16000,9,"galon"],
+["Teh botol 450 ml","Minuman","botol",6000,4500,36,"teh-botol"],
+["Teh celup isi 25","Minuman","kotak",8000,6200,15,"teh-celup"],
+["Kopi hitam sachet","Minuman","sachet",1500,1000,150,"kopi"],
+["Kopi susu sachet","Minuman","sachet",2000,1400,110,"kopi-susu"],
+["Susu kental manis kaleng","Minuman","kaleng",13000,11000,18,"susu"],
+["Es krim stick cokelat","Minuman","pcs",5000,3500,28,"eskrim"],
+["Deterjen bubuk 800 g","Rumah Tangga","bungkus",18000,15000,15,"deterjen"],
+["Sabun cuci piring 650 ml","Rumah Tangga","botol",13000,10500,12,"cuci-piring"],
+["Tisu wajah 250 lembar","Rumah Tangga","bungkus",9000,7000,26,"tisu"],
+["Obat nyamuk bakar","Rumah Tangga","kotak",6000,4500,5,"obat-nyamuk"],
+["Korek api gas","Rumah Tangga","pcs",3000,1800,44,"korek"],
+["Sabun mandi batang","Perawatan","pcs",5000,3800,38,"sabun"],
+["Sampo sachet","Perawatan","sachet",1000,650,200,"sampo"],
+["Pasta gigi 75 g","Perawatan","tube",9000,7200,17,"pasta-gigi"],
+["Minyak kayu putih 30 ml","Perawatan","botol",12000,9500,7,"kayu-putih"]
+];
+var METODE = [["tunai","Tunai"],["qris","QRIS"],["ewallet","E-wallet"],["transfer","Transfer"]];
+function namaMetode(m){ for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return m; }
+function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
+/* Jumlah barang: utuh untuk kemasan, pecahan kg untuk beras curah.
+   Ditulis dengan koma desimal, misalnya 1,5. */
+function fmtQty(q){
+  var v=Math.round((+q||0)*100)/100;
+  return String(v).replace(".",",");
+}
+function bulatkan2(q){ return Math.round(q*100)/100; }
 /* Kolom uang dan diskon sengaja BUKAN type="number". Di Chrome,
    selectionStart kolom number selalu null, jadi sesudah layar digambar
    ulang kursor tidak bisa dikembalikan dan jatuh ke awal kolom:
@@ -117,18 +232,29 @@ function buatTx(id, ts, baris, discPct, ekstra){
   var sub=0; baris.forEach(function(b){ sub+=b.price*b.qty; });
   var discAmt=Math.round(sub*discPct/100);
   var tx={id:id,ts:ts,items:baris,subtotal:sub,discPct:discPct,discAmt:discAmt,total:sub-discAmt,
-    method:"tunai",paidNow:sub-discAmt,customer:null,hutang:null,cashGiven:null,change:null};
+    method:"tunai",paidNow:sub-discAmt,customer:null,hutang:null,cashGiven:null,change:null,
+    pembulatan:0,totalDibayar:sub-discAmt};
   if (ekstra) for (var k in ekstra) tx[k]=ekstra[k];
   return tx;
 }
-function barisDari(p,qty){ return {pid:p.id,nm:p.nm,unit:p.unit,price:p.price,cost:p.cost,qty:qty,art:p.art}; }
+function barisDari(p,qty){ return {pid:p.id,nm:p.nm,unit:p.unit,price:p.price,cost:p.cost,qty:qty,art:p.art,curah:!!p.curah}; }
 
 function dataContoh(){
-  var produk=KATALOG.map(function(c,i){ return {id:i+1,nm:c[0],cat:c[1],unit:c[2],price:c[3],cost:c[4],stock:c[5],art:c[6]}; });
+  var produk=KATALOG.map(function(c,i){
+    return {id:i+1,nm:c[0],cat:c[1],unit:c[2],price:c[3],cost:c[4],stock:c[5],art:c[6],
+      minStok:MIN_STOK_BAWAAN, curah:i===0, kode:"WRG-"+String(i+1).padStart(4,"0")};
+  });
+  var perNama={}; produk.forEach(function(p){ perNama[p.nm]=p; });
   var rnd=prng(20261221), txs=[], id=1, hari=86400000, kini=Date.now();
   /* barang yang paling sering dibeli di warung */
-  var laris=[10,10,11,24,24,25,4,4,20,34,1,16,19,27,23,9,2,3,18,15,21,33,13,26,30,6,8,28,36,12];
-  function pilih(){ return produk[laris[Math.floor(rnd()*laris.length)]-1]; }
+  var laris=["Mie goreng","Mie goreng","Mie kuah ayam","Kopi hitam sachet","Kopi hitam sachet",
+    "Kopi susu sachet","Telur ayam","Telur ayam","Air mineral 600 ml","Sampo sachet",
+    "Beras premium curah","Wafer cokelat","Kacang gurih","Es krim stick cokelat","Teh celup isi 25",
+    "Saus sambal sachet","Minyak goreng 1 L","Gula pasir 1 kg","Permen kopi","Keripik kentang 68 g",
+    "Air galon 19 L (isi ulang)","Sabun mandi batang","Roti tawar","Susu kental manis kaleng",
+    "Tisu wajah 250 lembar","Gas LPG 3 kg (isi ulang)","Kecap manis 275 ml","Deterjen bubuk 800 g",
+    "Minyak kayu putih 30 ml","Sarden kaleng 155 g"];
+  function pilih(){ return perNama[laris[Math.floor(rnd()*laris.length)]]; }
   for (var d=13; d>=0; d--){
     var jumlah = d===0 ? 5 : 7+Math.floor(rnd()*6);
     for (var i=0;i<jumlah;i++){
@@ -152,7 +278,7 @@ function dataContoh(){
      tidak menekan pengunjung dengan sisa hutang; riwayat lunasnya
      tetap kelihatan di Riwayat dan Laporan. */
   function hutangContoh(hariLalu, barisSpec, nama, dibayar, tempoHari, cicilan){
-    var baris=barisSpec.map(function(s){ return barisDari(produk[s[0]-1],s[1]); });
+    var baris=barisSpec.map(function(s){ return barisDari(perNama[s[0]],s[1]); });
     var ts=awalHari(kini-hariLalu*hari)+10*3600000+15*60000;
     var tx=buatTx(id++,ts,baris,0,{method:"tunai",customer:nama});
     var sisa=tx.total-dibayar;
@@ -162,12 +288,13 @@ function dataContoh(){
     tx.hutang={awal:tx.total-dibayar,sisa:sisa,jatuhTempo:awalHari(kini+tempoHari*hari),payments:payments};
     txs.push(tx); return tx;
   }
-  hutangContoh(9, [[1,2],[2,1]], "Bu Sari", 0, 5, [[3,49000,"tunai"]]);   /* 49.000, lunas dicicil sekali */
-  hutangContoh(5, [[10,5],[4,10],[24,6]], "Pak Dedi", 10000, 7, [[2,10000,"tunai"],[1,36500,"tunai"]]); /* 56.500, lunas */
-  hutangContoh(1, [[21,1],[10,2],[34,4]], "Mbak Rina", 0, 7, [[0,31000,"tunai"]]); /* 31.000, lunas hari ini */
+  hutangContoh(9, [["Beras premium curah",2],["Minyak goreng 1 L",1]], "Bu Sari", 0, 5, [[3,49000,"tunai"]]);   /* 49.000, lunas dicicil sekali */
+  hutangContoh(5, [["Mie goreng",5],["Telur ayam",10],["Kopi hitam sachet",6]], "Pak Dedi", 10000, 7, [[2,10000,"tunai"],[1,36500,"tunai"]]); /* 56.500, lunas */
+  hutangContoh(1, [["Air galon 19 L (isi ulang)",1],["Mie goreng",2],["Sampo sachet",4]], "Mbak Rina", 0, 7, [[0,31000,"tunai"]]); /* 31.000, lunas hari ini */
   txs.sort(function(a,b){ return a.ts-b.ts; });
   txs.forEach(function(t,i){ t.id=i+1; });
-  return {produk:produk, txs:txs, nextId:txs.length+1, pengaturan:{hutang:false}};
+  /* Pembulatan tunai mati secara bawaan; pemilik yang menyalakannya. */
+  return {produk:produk, txs:txs, nextId:txs.length+1, pengaturan:{hutang:false,pembulatan:0}};
 }
 
 /* ---------- simpan di browser pengunjung ---------- */
@@ -175,9 +302,18 @@ var memori=null;
 function muat(){
   try{ var s=localStorage.getItem(KUNCI); if (s){ var d=JSON.parse(s);
     if (d && d.produk && d.txs){
-      /* Data demo lama belum punya pengaturan: hutang dianggap mati.
-         Sisa hutang lama tidak dihapus dan tetap bisa ditagih. */
-      if (!d.pengaturan || typeof d.pengaturan.hutang!=="boolean"){ d.pengaturan={hutang:false}; simpan(d); }
+      /* Data demo lama belum punya pengaturan: hutang dan pembulatan
+         dianggap mati. Sisa hutang lama tidak dihapus dan tetap
+         bisa ditagih. Stok minimum yang belum ada diisi bawaannya. */
+      if (!d.pengaturan) d.pengaturan={hutang:false,pembulatan:0};
+      if (typeof d.pengaturan.hutang!=="boolean") d.pengaturan.hutang=false;
+      if ([0,100,500].indexOf(d.pengaturan.pembulatan)<0) d.pengaturan.pembulatan=0;
+      d.produk.forEach(function(p,i){
+        if (typeof p.minStok!=="number") p.minStok=MIN_STOK_BAWAAN;
+        if (typeof p.curah!=="boolean") p.curah=(i===0);
+        if (!p.kode) p.kode="WRG-"+String(p.id).padStart(4,"0");
+      });
+      simpan(d);
       return d;
     } } }catch(e){}
   if (memori) return memori;
@@ -197,8 +333,32 @@ function hutangAktif(nama){
 }
 function hutangDiizinkan(){ return !!(DB.pengaturan && DB.pengaturan.hutang); }
 function aturHutang(hidup){
-  if (!DB.pengaturan) DB.pengaturan={hutang:false};
+  if (!DB.pengaturan) DB.pengaturan={hutang:false,pembulatan:0};
   DB.pengaturan.hutang=!!hidup; simpan(DB); return DB.pengaturan.hutang;
+}
+/* Pembulatan tunai: pilihan pemilik, mati secara bawaan (0), atau
+   dibulatkan ke Rp100 / Rp500 terdekat. Hanya untuk pembayaran
+   tunai lunas; QRIS, e-wallet, transfer, dan hutang tetap persis. */
+function langkahPembulatan(){
+  var v=DB.pengaturan?DB.pengaturan.pembulatan:0;
+  return (v===100||v===500)?v:0;
+}
+function aturPembulatan(v){
+  if (!DB.pengaturan) DB.pengaturan={hutang:false,pembulatan:0};
+  DB.pengaturan.pembulatan=(v===100||v===500)?v:0; simpan(DB);
+  return DB.pengaturan.pembulatan;
+}
+function totalDibulatkan(total){
+  var langkah=langkahPembulatan();
+  if (!langkah || !(total>0)) return total;
+  return Math.max(langkah, Math.round(total/langkah)*langkah);
+}
+function minStok(p){ return typeof p.minStok==="number"?p.minStok:MIN_STOK_BAWAAN; }
+function stokMenipis(p){ return p.stock<=minStok(p); }
+function aturMinStok(id, nilai){
+  var p=produk(id); if (!p) return null;
+  p.minStok=Math.max(0, Math.min(999, Math.round(nilai)));
+  simpan(DB); return p.minStok;
 }
 function modalTx(t){ return t.items.reduce(function(s,b){ return s+b.cost*b.qty; },0); }
 function ringkas(txs){
@@ -213,7 +373,13 @@ function checkout(o){
   for (var pid in o.cart){
     var p=produk(+pid), qty=o.cart[pid];
     if (!p || qty<=0) continue;
-    if (qty>p.stock) return {error:"Stok "+p.nm+" tinggal "+p.stock+" "+p.unit+". Kurangi jumlahnya di keranjang."};
+    if (p.curah){
+      qty=bulatkan2(qty);
+      if (qty<0.1) return {error:p.nm+" ditimbang mulai 0,1 kg. Tambah sedikit lagi, atau keluarkan dari keranjang."};
+    } else if (qty!==Math.round(qty)){
+      return {error:p.nm+" dijual per "+p.unit+" utuh, tidak bisa pecahan. Bulatkan jumlahnya di keranjang."};
+    }
+    if (qty>p.stock) return {error:"Stok "+p.nm+" tinggal "+fmtQty(p.stock)+" "+p.unit+". Kurangi jumlahnya di keranjang."};
     baris.push(barisDari(p,qty));
   }
   if (!baris.length) return {error:"Keranjangnya masih kosong."};
@@ -245,12 +411,20 @@ function checkout(o){
   } else {
     tx.paidNow=tx.total;
     if (o.method==="tunai"){
+      /* Pembulatan hanya di sini: tunai dan lunas. Selisihnya
+         tercatat di transaksi dan struk, kembalian dihitung dari
+         total yang sudah dibulatkan. */
+      tx.totalDibayar=totalDibulatkan(tx.total);
+      tx.pembulatan=tx.totalDibayar-tx.total;
+      tx.paidNow=tx.totalDibayar;
       var g=+o.cashGiven;
-      if (!g || g<tx.total) return {error:"Uang yang diterima masih kurang. Totalnya "+rp(tx.total)+"."};
-      tx.cashGiven=g; tx.change=g-tx.total;
+      if (!g || g<tx.totalDibayar)
+        return {error:"Uang yang diterima masih kurang. Yang harus dibayar "+rp(tx.totalDibayar)
+          +(tx.pembulatan?" (total "+rp(tx.total)+" dibulatkan tunai)":"")+"."};
+      tx.cashGiven=g; tx.change=g-tx.totalDibayar;
     }
   }
-  baris.forEach(function(b){ produk(b.pid).stock-=b.qty; });
+  baris.forEach(function(b){ var pr=produk(b.pid); pr.stock=bulatkan2(pr.stock-b.qty); });
   DB.txs.push(tx); DB.nextId++; simpan(DB);
   return {tx:tx};
 }
@@ -268,7 +442,8 @@ function resetDemo(){ DB=dataContoh(); simpan(DB); return DB; }
 
 /* ---------- tampilan ---------- */
 var ui={tab:"kasir",cat:"Semua",q:"",cart:{},disc:"",modal:null,pay:null,cicil:null,openTx:null,periode:"7",salin:"",
-  receipt:null,strukBaru:true,cetak:{buka:false,kertas:58,diunduh:false}};
+  receipt:null,strukBaru:true,cetak:{buka:false,kertas:58,diunduh:false},
+  curah:null,label:null,wa:{buka:false,nomor:""}};
 var I={
  cart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>',
  book:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
@@ -295,16 +470,27 @@ function isiKeranjang(){
 function hitungKeranjang(){
   var baris=isiKeranjang(), sub=0, n=0;
   baris.forEach(function(b){ sub+=b.p.price*b.qty; n+=b.qty; });
+  sub=Math.round(sub); n=bulatkan2(n);
   var pct=ui.disc===""?0:+ui.disc;
   var valid = pct>=0 && pct<=DISKON_MAX;
   var discAmt=valid?Math.round(sub*pct/100):0;
-  return {baris:baris,sub:sub,n:n,pct:pct,valid:valid,discAmt:discAmt,total:sub-discAmt};
+  /* jenis = jumlah macam barang. Jumlah satuan bisa pecahan karena
+     beras ditimbang, jadi yang ditulis sebagai "barang" macamnya. */
+  return {baris:baris,sub:sub,n:n,jenis:baris.length,pct:pct,valid:valid,discAmt:discAmt,total:sub-discAmt};
 }
 function tambah(id,delta){
-  var p=produk(id), q=(ui.cart[id]||0)+delta;
+  var p=produk(id), q=bulatkan2((ui.cart[id]||0)+delta);
   if (q>p.stock) q=p.stock;
   if (q<=0) delete ui.cart[id]; else ui.cart[id]=q;
   render();
+}
+/* Beras curah masuk keranjang lewat timbangan, bukan ketukan kartu.
+   Jumlahnya menambah yang sudah ada, dibatasi stok. */
+function masukCurah(id, kg){
+  var p=produk(id); if (!p) return;
+  var q=bulatkan2((ui.cart[id]||0)+kg);
+  if (q>p.stock) q=p.stock;
+  ui.cart[id]=q;
 }
 
 /* ---------- perbarui di tempat selagi mengetik ----------
@@ -376,7 +562,7 @@ function vKasir(){
   h+='<div data-live="daftar-barang">'+htmlDaftarBarang()+'</div>';
   h+='</section><aside class="cart" id="cart-desktop">'+vKeranjang()+'</aside></div>';
   var k=hitungKeranjang();
-  if (k.n) h+='<button class="cartbar" data-act="open-cart"><span class="n">'+k.n+'</span><span><span class="t" data-live="total-keranjang">'+rp(k.total)+'</span></span><span class="go">Lihat keranjang</span></button>';
+  if (k.n) h+='<button class="cartbar" data-act="open-cart"><span class="n">'+k.jenis+'</span><span><span class="t" data-live="total-keranjang">'+rp(k.total)+'</span></span><span class="go">Lihat keranjang</span></button>';
   return h;
 }
 /* Kartu barang dibangun sekali per kategori. Selagi mencari tidak
@@ -387,15 +573,20 @@ function htmlDaftarBarang(){
   var q=ui.q.trim().toLowerCase(), ada=false;
   var daftar=DB.produk.filter(function(p){ return ui.cat==="Semua"||p.cat===ui.cat; });
   var kartu=daftar.map(function(p){
-    var q2=ui.cart[p.id]||0, habis=p.stock<=0, teks=(p.nm+" "+p.cat).toLowerCase(), cocok=cocokCari(teks,q);
+    var q2=ui.cart[p.id]||0, habis=p.stock<=0, menipis=!habis&&stokMenipis(p),
+      teks=(p.nm+" "+p.cat+(p.curah?" curah timbang":"")).toLowerCase(), cocok=cocokCari(teks,q);
     if (cocok) ada=true;
     return '<button class="card" data-act="add" data-id="'+p.id+'" data-cari="'+esc(teks)+'" '
-      +(habis?"disabled ":"")+(cocok?"":"hidden ")+'aria-label="Tambah '+esc(p.nm)+' ke keranjang">'
-      +(q2?'<span class="qty">'+q2+'</span>':"")
+      +(habis?"disabled ":"")+(cocok?"":"hidden ")
+      +'aria-label="'+(p.curah?"Timbang "+esc(p.nm):"Tambah "+esc(p.nm)+" ke keranjang")+'">'
+      +(q2?'<span class="qty">'+fmtQty(q2)+'</span>':"")
       +'<span class="art">'+art(p.art)+'</span>'
-      +'<span class="nm">'+esc(p.nm)+'</span>'
+      +'<span class="nm">'+esc(p.nm)+(p.curah?' <span class="pill blue">Curah</span>':"")+'</span>'
       +'<span class="pr">'+rp(p.price)+' <span>/ '+esc(p.unit)+'</span></span>'
-      +'<span class="st'+(habis?" out":p.stock<=8?" low":"")+'">'+(habis?"Stok habis":p.stock<=8?"Tinggal "+p.stock+" "+esc(p.unit):"Stok "+p.stock+" "+esc(p.unit))+'</span></button>';
+      +'<span class="st'+(habis?" out":menipis?" low":"")+'">'
+      +(habis?"Stok habis":menipis?"Tinggal "+fmtQty(p.stock)+" "+esc(p.unit)+" · min. "+fmtQty(minStok(p))
+        :"Stok "+fmtQty(p.stock)+" "+esc(p.unit))
+      +(p.curah?" · ketuk untuk menimbang":"")+'</span></button>';
   }).join("");
   return '<div class="grid">'+kartu+'</div>'
     +'<div class="empty" data-live="cari-kosong"'+(ada?" hidden":"")+'>'+esc(pesanCariKosong())+'</div>';
@@ -417,7 +608,7 @@ function perbaruiCari(){
 }
 function vKeranjang(){
   var k=hitungKeranjang();
-  var h='<div class="cart-h"><h2>Keranjang</h2>'+(k.n?'<span class="c">'+k.n+' barang</span>':"")
+  var h='<div class="cart-h"><h2>Keranjang</h2>'+(k.n?'<span class="c">'+k.jenis+' macam barang</span>':"")
     +(k.n?'<button class="btn small" style="margin-left:auto" data-act="clear-cart">Kosongkan</button>':"")+'</div>';
   if (!k.baris.length)
     return h+'<div class="cart-empty">Belum ada barang.<br>Ketuk kartu barang untuk mulai jualan.</div>';
@@ -425,9 +616,9 @@ function vKeranjang(){
     var penuh=b.qty>=b.p.stock;
     return '<div class="ci"><div class="art">'+art(b.p.art)+'</div><div style="flex:1;min-width:0">'
       +'<div class="nm">'+esc(b.p.nm)+'</div><div class="un">'+rp(b.p.price)+' / '+esc(b.p.unit)+(penuh?' · semua stok sudah masuk keranjang':"")+'</div>'
-      +'<div class="stepper"><button data-act="dec" data-id="'+b.p.id+'" aria-label="Kurangi '+esc(b.p.nm)+'">−</button>'
-      +'<span class="q">'+b.qty+'</span>'
-      +'<button data-act="inc" data-id="'+b.p.id+'" aria-label="Tambah '+esc(b.p.nm)+'" '+(penuh?'disabled style="opacity:.35"':"")+'>+</button></div></div>'
+      +'<div class="stepper"><button data-act="dec" data-id="'+b.p.id+'" aria-label="Kurangi '+esc(b.p.nm)+(b.p.curah?" setengah kg":"")+'">−</button>'
+      +'<span class="q">'+fmtQty(b.qty)+(b.p.curah?" kg":"")+'</span>'
+      +'<button data-act="inc" data-id="'+b.p.id+'" aria-label="Tambah '+esc(b.p.nm)+(b.p.curah?" setengah kg":"")+'" '+(penuh?'disabled style="opacity:.35"':"")+'>+</button></div></div>'
       +'<div class="lt">'+rp(b.p.price*b.qty)+'</div></div>';
   }).join("")+'</div>';
   h+='<div class="cart-f">'
@@ -439,6 +630,60 @@ function vKeranjang(){
     +'<button class="btn primary paybtn" data-act="pay" '+(k.valid?"":"disabled")+'>Bayar</button>'
     +'<p class="note" style="margin:10px 0 0;font-size:12px">Periksa keranjang sebelum dibayar. Transaksi yang sudah dibayar tidak dibatalkan, sama seperti di warung aslinya.</p>'
     +'</div>';
+  return h;
+}
+
+/* ----- beras curah -----
+   Beras ditimbang, jadi ketukan kartunya membuka timbangan ini,
+   bukan langsung menambah satu. Pilihan cepatnya 0,5 sampai 10 kg,
+   atau ketik sendiri misalnya 2,25. Minyak, gula, dan tepung tidak
+   ikut ditimbang: mereka kemasan dengan ukuran masing-masing. */
+var PILIHAN_CURAH=[0.5,1,1.5,2,2.5,3,5,10];
+function bukaCurah(id){
+  ui.curah={id:id,kg:1,ketik:"",error:""};
+  ui.modal="curah"; render();
+}
+function kgCurah(){
+  var c=ui.curah;
+  if (c.ketik!==""){
+    var v=parseFloat(String(c.ketik).replace(",","."));
+    return isNaN(v)?0:bulatkan2(v);
+  }
+  return c.kg;
+}
+function keadaanCurah(){
+  var p=produk(ui.curah.id), kg=kgCurah(), sudah=ui.cart[p.id]||0;
+  if (!(kg>0)) return ["slot-pesan ingat","Isi dulu beratnya, misalnya 1,5."];
+  if (kg<0.1) return ["slot-pesan ingat","Paling sedikit 0,1 kg sekali timbang."];
+  if (bulatkan2(sudah+kg)>p.stock)
+    return ["slot-pesan ingat","Stok "+p.nm+" tinggal "+fmtQty(p.stock)+" kg"
+      +(sudah?", dan "+fmtQty(sudah)+" kg sudah ada di keranjang":"")+". Kurangi beratnya."];
+  return ["slot-pesan","Harga "+rp(p.price)+" per kg. Stok tersedia "+fmtQty(p.stock)+" kg"
+    +(sudah?"; "+fmtQty(sudah)+" kg sudah ada di keranjang, ini menambah":"")+"."];
+}
+function perbaruiCurah(){
+  var p=produk(ui.curah.id), kg=kgCurah();
+  perbaruiPesan("pesan-curah", keadaanCurah());
+  teksLive("total-curah", kg>0?fmtQty(kg)+" kg · "+rp(p.price*kg):"—");
+  sembunyikanSalah("salah-curah");
+}
+function vCurah(){
+  var p=produk(ui.curah.id), c=ui.curah, kg=kgCurah();
+  var h='<div class="hd"><h2>Timbang '+esc(p.nm)+'</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
+    +'<p class="note" style="margin:8px 0 0">'+rp(p.price)+' per kg · stok '+fmtQty(p.stock)+' kg. Minyak, gula, dan tepung dijual per kemasan, jadi pilih ukurannya di daftar barang.</p>'
+    +'<label class="f">Berat yang dibeli</label><div class="preset">'
+    +PILIHAN_CURAH.map(function(v){
+        var mati=bulatkan2((ui.cart[p.id]||0)+v)>p.stock;
+        return '<button data-act="curah-pilih" data-v="'+v+'" aria-pressed="'+(c.ketik===""&&c.kg===v)+'"'+(mati?" disabled":"")+'>'
+          +'<b>'+fmtQty(v)+' kg</b><span>'+rp(p.price*v)+'</span></button>';
+      }).join("")
+    +'</div>'
+    +'<label class="f" for="curah-kg">Atau ketik berat sendiri <span>— dalam kg, misalnya 2,25</span></label>'
+    +'<input class="inp" id="curah-kg" type="text" inputmode="decimal" autocomplete="off" placeholder="Misalnya 2,25" value="'+esc(c.ketik)+'">'
+    +htmlPesan("pesan-curah", keadaanCurah())
+    +htmlSalah("salah-curah", c.error)
+    +'<button class="btn primary paybtn" data-act="curah-masuk">Masukkan ke keranjang · <span data-live="total-curah">'
+    +(kg>0?fmtQty(kg)+" kg · "+rp(p.price*kg):"—")+'</span></button>';
   return h;
 }
 
@@ -477,18 +722,33 @@ function htmlChipsMetode(){
   }).join("")+'</div>'
   +(p.method!=="tunai"?'<p class="note" style="margin:9px 0 0">Pembayaran '+namaMetode(p.method)+' hanya dicatat di kasir. Uangnya tetap diterima lewat aplikasi pembayaran warung, demo ini tidak memproses pembayaran apa pun.</p>':"");
 }
-/* Tombol nominalnya selalu empat dan labelnya tidak pernah berganti,
-   jadi barisnya tidak pernah berubah tinggi. Yang mengikuti angka
-   hanya nilai tersembunyi tombol "Uang pas". */
+/* Paket Cepat: tombol nominal tunai. Uang pas mengikuti yang harus
+   dibayar; nominal di bawahnya mati, tidak bisa diketuk. Total di
+   atas Rp100.000 dapat nominal yang lebih besar. Label tombol tidak
+   berganti selagi mengetik, jadi barisnya tidak berubah tinggi;
+   yang berubah hanya hidup-matinya. */
+function nominalCepat(harus){
+  var daftar=[10000,20000,50000,100000];
+  if (harus>100000){
+    var atas=Math.ceil(harus/50000)*50000;
+    daftar.push(atas);
+    if (atas===harus) daftar.push(atas+50000);
+  }
+  return daftar;
+}
 function htmlChipsUang(harus){
   return '<button data-act="cashchip" data-uang-pas="1" data-v="'+harus+'"'+(harus>0?"":" disabled")+'>Uang pas</button>'
-    +[20000,50000,100000].map(function(v){
-        return '<button data-act="cashchip" data-v="'+v+'">'+rp(v)+'</button>'; }).join("");
+    +nominalCepat(harus).map(function(v){
+        return '<button data-act="cashchip" data-v="'+v+'"'+(v<harus?" disabled":"")+'>'+rp(v)+'</button>'; }).join("");
 }
 function perbaruiChipsUang(harus){
-  untukSemua('[data-uang-pas]', function(b){
-    if (b.dataset.v!==String(harus)) b.dataset.v=harus;
-    if (b.disabled===!!(harus>0)) b.disabled=!(harus>0);
+  untukSemua('[data-act="cashchip"]', function(b){
+    if (b.dataset.uangPas){
+      if (b.dataset.v!==String(harus)) b.dataset.v=harus;
+      b.disabled=!(harus>0);
+    } else {
+      b.disabled=(+b.dataset.v)<harus;
+    }
   });
 }
 function keadaanKembalian(harus){
@@ -500,7 +760,8 @@ function keadaanKembalian(harus){
 function htmlUangTunai(harus, label){
   return '<label class="f" for="cash">'+label+'</label>'
     +'<input class="inp" id="cash" type="text" inputmode="numeric" data-digit="1" autocomplete="off" placeholder="0" value="'+esc(fmtUang(ui.pay.cash))+'">'
-    +'<div class="money">'+htmlChipsUang(harus)+'</div>'
+    +'<div class="note" style="margin-top:10px;font-size:12px;font-weight:700">Nominal cepat</div>'
+    +'<div class="money" role="group" aria-label="Nominal cepat">'+htmlChipsUang(harus)+'</div>'
     +htmlKotak("kembalian", keadaanKembalian(harus));
 }
 function pesanHutangLama(){
@@ -536,7 +797,10 @@ function htmlBagianDibayar(dibayar){
   return htmlChipsMetode()+(ui.pay.method==="tunai"?htmlUangTunai(dibayar,"Uang yang diterima"):"");
 }
 function harusTunai(){
-  return ui.pay.mode==="hutang" ? Math.max(0,+ui.pay.paidNow||0) : hitungKeranjang().total;
+  if (ui.pay.mode==="hutang") return Math.max(0,+ui.pay.paidNow||0);
+  var total=hitungKeranjang().total;
+  /* Pembulatan hanya untuk tunai lunas. */
+  return ui.pay.method==="tunai" ? totalDibulatkan(total) : total;
 }
 /* Selagi uang tunai diketik, yang berubah cuma teks kotak kembalian. */
 function perbaruiTunai(){
@@ -558,7 +822,16 @@ function vBayar(){
   var k=hitungKeranjang(), p=ui.pay, total=k.total;
   var h='<div class="hd"><h2>Pembayaran</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>';
   h+='<div class="big-total"><div class="k">Total belanja</div><div class="v">'+rp(total)+'</div>'
-    +'<div class="note">'+k.n+' barang'+(k.discAmt?' · sudah dipotong diskon '+k.pct+"%":"")+'</div></div>';
+    +'<div class="note">'+k.jenis+' macam barang'+(k.discAmt?' · sudah dipotong diskon '+k.pct+"%":"")+'</div></div>';
+  var langkah=langkahPembulatan(), dibulatkan=totalDibulatkan(total);
+  if (langkah && p.mode==="lunas" && p.method==="tunai" && dibulatkan!==total)
+    h+='<div class="printbox" style="margin-top:6px">'
+      +'<div class="row"><span class="l">Pembulatan tunai ke '+rp(langkah)+' terdekat</span><span>'
+      +(dibulatkan>total?"+":"−")+rp(Math.abs(dibulatkan-total))+'</span></div>'
+      +'<div class="row total" style="font-size:15px"><span>Total dibayar</span><span>'+rp(dibulatkan)+'</span></div>'
+      +'<p class="note" style="margin:6px 0 0;font-size:12.5px">Pembulatan ini pilihan pemilik warung dan hanya berlaku untuk tunai. Selisihnya tercatat di struk dan laporan.</p></div>';
+  else if (langkah && p.mode==="lunas" && p.method!=="tunai")
+    h+='<p class="note" style="margin:8px 0 0">Pembulatan tunai tidak berlaku untuk '+namaMetode(p.method)+'; yang dibayar persis '+rp(total)+'.</p>';
   if (!hutangDiizinkan()) p.mode="lunas";
   if (hutangDiizinkan())
     h+='<div class="two" style="margin-top:12px">'
@@ -567,7 +840,7 @@ function vBayar(){
 
   if (p.mode==="lunas"){
     h+=htmlChipsMetode();
-    if (p.method==="tunai") h+=htmlUangTunai(total,"Uang yang diterima");
+    if (p.method==="tunai") h+=htmlUangTunai(harusTunai(),"Uang yang diterima");
   } else {
     var dibayar=Math.max(0,+p.paidNow||0);
     h+='<label class="f" for="customer">Nama pelanggan</label>'
@@ -592,7 +865,7 @@ function konfirmasiBayar(){
     jatuhTempo:p.tempo?new Date(p.tempo+"T00:00:00").getTime():null});
   if (r.error){ p.error=r.error; render(); return; }
   ui.cart={}; ui.disc=""; ui.pay=null; ui.modal="receipt"; ui.receipt=r.tx; ui.strukBaru=true;
-  ui.cetak={buka:false,kertas:ui.cetak.kertas,diunduh:false}; ui.salin=""; render();
+  ui.cetak={buka:false,kertas:ui.cetak.kertas,diunduh:false}; ui.salin=""; ui.wa={buka:false,nomor:""}; render();
 }
 /* Baris hutang di struk, sama untuk layar, salinan teks, dan PDF,
    seperti di aplikasi aslinya. [label, nilai, tebal] */
@@ -618,7 +891,7 @@ function teksStruk(t){
   L.push(garis());
   t.items.forEach(function(b){
     L.push(b.nm);
-    L.push(dua("  "+b.qty+" x "+rp(b.price), rp(b.price*b.qty)));
+    L.push(dua("  "+fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
   });
   L.push(garis());
   L.push(dua("Subtotal", rp(t.subtotal)));
@@ -628,7 +901,11 @@ function teksStruk(t){
     barisHutang(t).forEach(function(r){ L.push(dua(r[2]?r[0].toUpperCase():r[0], r[1])); });
     L.push("Jatuh tempo: "+tgl(t.hutang.jatuhTempo));
   } else {
-    L.push(dua("Bayar ("+namaMetode(t.method)+")", rp(t.cashGiven||t.total)));
+    if (t.pembulatan){
+      L.push(dua("Pembulatan tunai", (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
+      L.push(dua("Total dibayar", rp(t.totalDibayar)));
+    }
+    L.push(dua("Bayar ("+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
     if (t.change!=null) L.push(dua("Kembalian", rp(t.change)));
     if (t.method!=="tunai") L.push("(dicatat di kasir)");
   }
@@ -675,7 +952,7 @@ function barisStrukPdf(t, cols){
   ];
   t.items.forEach(function(b){
     bungkus(b.nm).forEach(function(text){ lines.push({text:text}); });
-    lines=lines.concat(pasangan(b.qty+" x "+rp(b.price), rp(b.price*b.qty)));
+    lines=lines.concat(pasangan(fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
   });
   lines.push(garis);
   lines=lines.concat(pasangan("Subtotal", rp(t.subtotal)));
@@ -686,7 +963,11 @@ function barisStrukPdf(t, cols){
     if (t.customer) bungkus("Pelanggan: "+t.customer).forEach(function(text){ lines.push({text:text}); });
     bungkus("Jatuh tempo: "+tgl(t.hutang.jatuhTempo)).forEach(function(text){ lines.push({text:text}); });
   } else {
-    lines=lines.concat(pasangan("Bayar ("+namaMetode(t.method)+")", rp(t.cashGiven||t.total)));
+    if (t.pembulatan){
+      lines=lines.concat(pasangan("Pembulatan tunai", (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
+      lines=lines.concat(pasangan("Total dibayar", rp(t.totalDibayar), true));
+    }
+    lines=lines.concat(pasangan("Bayar ("+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
     if (t.method==="tunai" && t.change!=null) lines=lines.concat(pasangan("Kembalian", rp(t.change), true));
     if (t.method!=="tunai") lines.push({text:"(dicatat di kasir)"});
   }
@@ -735,408 +1016,13 @@ function gulirKeCetak(){
   var kotak=document.getElementById("printbox");
   if (kotak) kotak.scrollIntoView({block:"nearest"});
 }
-function vStruk(){
-  var t=ui.receipt, baru=ui.strukBaru, c=ui.cetak;
-  var h='<div class="hd"><h2>'+(baru?(t.hutang?"Hutang tercatat":"Pembayaran beres"):"Struk transaksi #"+t.id)+'</h2>'
-    +'<button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
-    +(baru && t.change?'<div class="change" style="margin:12px 0"><span>Kembalian untuk pelanggan</span><b>'+rp(t.change)+'</b></div>':"")
-    +(baru && t.hutang?'<p class="note" style="margin:10px 0 12px">Sisa hutang '+esc(t.customer)+' <b style="color:var(--ink)">'+rp(t.hutang.sisa)+'</b>, jatuh tempo '+tgl(t.hutang.jatuhTempo)+'. Stok barangnya sudah berkurang.</p>':"")
-    +(!baru?'<p class="note" style="margin:8px 0 12px">'+tglJam(t.ts)+' · struk yang sama seperti saat transaksinya dibuat'+(t.hutang?", dengan sisa hutang terbaru":"")+'.</p>':"")
-    +'<div class="receipt">'+esc(teksStruk(t))+'</div>'
-    +(ui.salin?'<div class="okmsg">'+esc(ui.salin)+'</div>':"")
-    +'<div class="two" style="margin-top:14px">'
-    +'<button class="btn'+(c.buka?" on":"")+'" data-act="toggle-cetak" aria-expanded="'+c.buka+'">'+I.printer+' Cetak struk</button>'
-    +'<button class="btn" data-act="copy-receipt">Salin struk</button></div>';
-  if (c.buka)
-    h+='<div class="printbox" id="printbox"><p class="pt">Ukuran kertas thermal</p>'
-      +'<div class="paper" role="group" aria-label="Ukuran kertas thermal">'
-      +[58,80].map(function(mm){
-          return '<button data-act="kertas" data-v="'+mm+'" aria-pressed="'+(c.kertas===mm)+'">'+mm+' mm</button>';
-        }).join("")+'</div>'
-      +'<button class="btn primary wide" data-act="download-receipt">'+I.download+' Unduh PDF struk</button>'
-      +'<p class="note" role="status" style="margin:10px 0 0;font-size:12.5px">'
-      +(c.diunduh
-          ? "PDF struk "+c.kertas+" mm diunduh. Buka file-nya, lalu pilih Cetak di HP atau aplikasi printer kamu."
-          : "Demo ini tidak tersambung ke printer. PDF-nya hitam putih seukuran kertas yang dipilih; unduh, lalu cetak dari HP atau aplikasi printer kamu.")
-      +'</p></div>';
-  h+= baru
-    ? '<button class="btn primary wide" data-act="new-tx">Transaksi baru</button>'
-    : '<button class="btn wide" data-act="close">Tutup</button>';
-  return h;
+/* Struk WhatsApp manual: demo hanya menyiapkan pesannya. WhatsApp
+   terbuka dengan teks sudah terisi dan pengguna sendiri yang
+   menekan tombol kirim di sana; tidak ada yang terkirim sendiri,
+   dan nomornya tidak disimpan. */
+function tautanWhatsApp(t, nomor){
+  var teks="Halo, ini struk belanja di Warung Kelontong:\n\n"+teksStruk(t);
+  var digit=String(nomor||"").replace(/\D/g,"");
+  if (digit.indexOf("0")===0) digit="62"+digit.slice(1);
+  return "https://wa.me/"+digit+"?text="+encodeURIComponent(teks);
 }
-
-/* ----- hutang ----- */
-function statusHutang(t){
-  var hari=Math.round((awalHari(t.hutang.jatuhTempo)-awalHari(Date.now()))/86400000);
-  if (t.hutang.sisa<=0) return {k:"green",t:"Lunas",hari:hari};
-  if (hari<0) return {k:"red",t:"Telat "+(-hari)+" hari",hari:hari};
-  if (hari===0) return {k:"amber",t:"Jatuh tempo hari ini",hari:hari};
-  if (hari<=2) return {k:"amber",t:"Jatuh tempo "+hari+" hari lagi",hari:hari};
-  return {k:"blue",t:"Jatuh tempo "+tgl(t.hutang.jatuhTempo),hari:hari};
-}
-function vHutang(){
-  var aktif=hutangBelumLunas().sort(function(a,b){ return a.hutang.jatuhTempo-b.hutang.jatuhTempo; });
-  var lunas=DB.txs.filter(function(t){ return t.hutang && t.hutang.sisa<=0; }).sort(function(a,b){ return b.ts-a.ts; });
-  var total=aktif.reduce(function(s,t){ return s+t.hutang.sisa; },0);
-  var telat=aktif.filter(function(t){ return statusHutang(t).hari<0; });
-  var h='<h2 class="sec">Buku hutang</h2><p class="lede">Aturannya sederhana dan ditegakkan aplikasi: sekali hutang maksimal '+rp(HUTANG_MAX)+', dan satu pelanggan hanya boleh punya satu hutang yang belum lunas. Yang paling dekat jatuh tempo tampil paling atas.</p>';
-  if (!hutangDiizinkan() && aktif.length)
-    h+='<div class="err" style="margin:0 0 14px" role="status"><b>Hutang baru sedang dimatikan pemilik warung.</b> Sisa di bawah ini tetap bisa dicicil atau dilunasi, tapi belanja baru tidak bisa dihutangkan sampai pemilik menyalakannya lagi di Pengaturan demo.</div>';
-  h+='<div class="stats">'
-    +'<div class="stat hl"><div class="k">Belum lunas</div><div class="v">'+rp(total)+'</div><div class="s">'+aktif.length+' pelanggan</div></div>'
-    +'<div class="stat"><div class="k">Sudah telat</div><div class="v">'+telat.length+'</div><div class="s">'+(telat.length?rp(telat.reduce(function(s,t){return s+t.hutang.sisa;},0))+" lewat jatuh tempo":"Tidak ada yang lewat jatuh tempo")+'</div></div>'
-    +'<div class="stat"><div class="k">Batas sekali hutang</div><div class="v">'+rp(HUTANG_MAX)+'</div><div class="s">Lebih dari itu harus dibayar sebagian dulu</div></div></div>';
-  if (!aktif.length) h+='<div class="empty">Tidak ada hutang yang berjalan. Buku hutangnya bersih.</div>';
-  h+='<div class="list">'+aktif.map(function(t){
-    var s=statusHutang(t), dibayar=t.total-t.hutang.sisa, pct=Math.round(dibayar/t.total*100);
-    return '<article class="hcard'+(s.hari<0?" telat":"")+'"><div class="hd"><span class="who">'+esc(t.customer)+'</span>'
-      +'<span class="pill '+s.k+'">'+s.t+'</span><span class="amt" style="margin-left:auto">'+rp(t.hutang.sisa)+'</span></div>'
-      +'<div class="meta">Belanja '+tglJam(t.ts)+' · total '+rp(t.total)+(t.paidNow?' · dibayar di awal '+rp(t.paidNow):"")
-      +(t.hutang.payments.length?' · '+t.hutang.payments.length+' kali cicilan':"")+'</div>'
-      +'<div class="items-line">'+t.items.map(function(b){ return esc(b.nm)+" ×"+b.qty; }).join(", ")+'</div>'
-      +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
-      +'<div class="meta">Sudah dibayar '+rp(dibayar)+' dari '+rp(t.total)+' ('+pct+'%)</div>'
-      +(t.hutang.payments.length?'<div class="meta">'+t.hutang.payments.map(function(p){ return "Cicilan "+rp(p.amt)+" · "+namaMetode(p.method)+" · "+tgl(p.ts); }).join("<br>")+'</div>':"")
-      +'<div style="margin-top:12px"><button class="btn primary small" data-act="cicil" data-id="'+t.id+'">Terima pembayaran</button></div></article>';
-  }).join("")+'</div>';
-  if (lunas.length) h+='<h2 class="sec" style="font-size:16px">Sudah lunas</h2><div class="list" style="margin-top:10px">'+lunas.map(function(t){
-    return '<article class="hcard"><div class="hd"><span class="who">'+esc(t.customer)+'</span><span class="pill green">Lunas</span>'
-      +'<span style="margin-left:auto;font-weight:800">'+rp(t.total)+'</span></div>'
-      +'<div class="meta">Belanja '+tgl(t.ts)+(t.hutang.payments.length?' · '+t.hutang.payments.length+' kali pembayaran, terakhir '+tgl(t.hutang.payments[t.hutang.payments.length-1].ts):"")+'</div></article>';
-  }).join("")+'</div>';
-  h+='<div class="simnote">'+I.info+'<div>Di aplikasi aslinya ada pengingat WhatsApp yang dibuka dengan pesan sudah terisi, lalu pemilik warung sendiri yang menekan kirim. Demo ini tidak menyimpan nomor telepon siapa pun, jadi tombolnya sengaja tidak ada.</div></div>';
-  return h;
-}
-function txCicil(){
-  var t=null; DB.txs.forEach(function(x){ if (x.id===ui.cicil.id) t=x; }); return t;
-}
-function keadaanSisaCicilan(t){
-  var amt=+ui.cicil.amt||0;
-  if (!(amt>0)) return ["change kosong","Sisa sesudah dibayar","\u2014"];
-  if (amt>t.hutang.sisa) return ["change short","Melebihi sisa",rp(amt-t.hutang.sisa)];
-  if (amt===t.hutang.sisa) return ["change","Sesudah ini","Lunas"];
-  return ["change","Sisa sesudah dibayar",rp(t.hutang.sisa-amt)];
-}
-/* Selagi cicilan diketik, yang berubah cuma teks kotak sisa. */
-function perbaruiCicilan(){
-  var t=txCicil(); if (!t) return;
-  sembunyikanSalah("salah-cicil");
-  perbaruiKotak("sisa-cicilan", keadaanSisaCicilan(t));
-}
-function vCicil(){
-  var t=txCicil();
-  if (!t) return "";
-  var c=ui.cicil;
-  return '<div class="hd"><h2>Terima pembayaran</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
-    +'<p class="note" style="margin:6px 0 0">Hutang <b style="color:var(--ink)">'+esc(t.customer)+'</b> · sisa <b style="color:var(--ink)">'+rp(t.hutang.sisa)+'</b> · jatuh tempo '+tgl(t.hutang.jatuhTempo)+'</p>'
-    +'<label class="f" for="cicil-amt">Jumlah yang dibayar</label>'
-    +'<input class="inp" id="cicil-amt" type="text" inputmode="numeric" data-digit="1" autocomplete="off" placeholder="0" value="'+esc(fmtUang(c.amt))+'">'
-    +'<div class="money"><button data-act="cicil-chip" data-v="'+t.hutang.sisa+'">Lunasi semua · '+rp(t.hutang.sisa)+'</button>'
-    +(t.hutang.sisa>10000?'<button data-act="cicil-chip" data-v="10000">'+rp(10000)+'</button>':"")+'</div>'
-    +'<label class="f">Cara bayar</label><div class="chips">'+METODE.map(function(m){
-        return '<button class="chip" data-act="cicil-method" data-v="'+m[0]+'" aria-pressed="'+(c.method===m[0])+'">'+m[1]+'</button>'; }).join("")+'</div>'
-    +(c.method!=="tunai"?'<p class="note" style="margin:9px 0 0">Hanya dicatat di kasir, uangnya diterima lewat aplikasi pembayaran warung.</p>':"")
-    +htmlKotak("sisa-cicilan", keadaanSisaCicilan(t))
-    +htmlSalah("salah-cicil", c.error)
-    +'<button class="btn primary paybtn" data-act="confirm-cicil">Catat pembayaran</button>';
-}
-
-/* ----- riwayat ----- */
-function labelTx(t){
-  if (t.hutang && t.hutang.sisa>0) return '<span class="pill red">Hutang '+rp(t.hutang.sisa)+'</span>';
-  if (t.hutang) return '<span class="pill green">Hutang lunas</span>';
-  return '<span class="pill '+(t.method==="tunai"?"grey":"blue")+'">'+namaMetode(t.method)+(t.method==="tunai"?"":" · dicatat")+'</span>';
-}
-function vRiwayat(){
-  var txs=DB.txs.slice().sort(function(a,b){ return b.ts-a.ts; });
-  var h='<h2 class="sec">Riwayat transaksi</h2><p class="lede">'+txs.length+' transaksi contoh dalam dua minggu terakhir, ditambah yang baru kamu buat di demo ini. Ketuk satu baris untuk melihat isinya dan mencetak ulang struknya.</p><div class="list">';
-  var hariTerakhir=null;
-  txs.slice(0,60).forEach(function(t){
-    var d=awalHari(t.ts);
-    if (d!==hariTerakhir){
-      hariTerakhir=d;
-      var seHari=txs.filter(function(x){ return awalHari(x.ts)===d; });
-      var nama = d===awalHari(Date.now())?"Hari ini":d===awalHari(Date.now()-86400000)?"Kemarin":new Date(d).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
-      h+='<div class="row" style="margin-top:10px"><b style="font-size:13.5px">'+nama+'</b><span class="l" style="font-size:12.5px">'+seHari.length+' transaksi · '+rp(seHari.reduce(function(s,x){return s+x.total;},0))+'</span></div>';
-    }
-    var open=ui.openTx===t.id;
-    h+='<div class="tx'+(open?" open":"")+'"><button data-act="tx" data-id="'+t.id+'" aria-expanded="'+open+'">'
-      +'<span style="min-width:0"><span class="t1">#'+t.id+(t.customer?" · "+esc(t.customer):"")+'</span>'
-      +'<span class="t2" style="display:block">'+new Date(t.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":")+' · '+t.items.reduce(function(s,b){return s+b.qty;},0)+' barang</span></span>'
-      +labelTx(t)+'<span class="amt">'+rp(t.total)+'</span><span class="chev">'+I.chev+'</span></button>';
-    if (open){
-      h+='<div class="det">'+t.items.map(function(b){
-          return '<div class="row"><span>'+esc(b.nm)+' <span class="l">×'+b.qty+'</span></span><span>'+rp(b.price*b.qty)+'</span></div>'; }).join("")
-        +(t.discAmt?'<div class="row"><span class="l">Diskon '+t.discPct+'%</span><span>−'+rp(t.discAmt)+'</span></div>':"")
-        +'<div class="row total" style="font-size:15px"><span>Total</span><span>'+rp(t.total)+'</span></div>'
-        +(t.hutang
-          ? '<div class="row"><span class="l">Dibayar di awal</span><span>'+rp(t.paidNow)+'</span></div>'
-            +t.hutang.payments.map(function(p){ return '<div class="row"><span class="l">Cicilan '+tgl(p.ts)+' · '+namaMetode(p.method)+'</span><span>'+rp(p.amt)+'</span></div>'; }).join("")
-            +'<div class="row"><span class="l">Sisa hutang</span><b>'+(t.hutang.sisa?rp(t.hutang.sisa):"Lunas")+'</b></div>'
-          : (t.cashGiven?'<div class="row"><span class="l">Uang diterima</span><span>'+rp(t.cashGiven)+'</span></div><div class="row"><span class="l">Kembalian</span><span>'+rp(t.change)+'</span></div>'
-                        :'<div class="row"><span class="l">'+namaMetode(t.method)+'</span><span>Dicatat di kasir</span></div>'))
-        +'<div style="margin-top:12px"><button class="btn small" data-act="reprint" data-id="'+t.id+'">'+I.printer+' Cetak ulang struk</button></div>'
-        +'</div>';
-    }
-    h+='</div>';
-  });
-  return h+'</div>';
-}
-
-/* ----- laporan ----- */
-function txPeriode(){
-  var kini=Date.now();
-  if (ui.periode==="hari") return DB.txs.filter(function(t){ return awalHari(t.ts)===awalHari(kini); });
-  if (ui.periode==="7") return DB.txs.filter(function(t){ return t.ts>=awalHari(kini-6*86400000); });
-  return DB.txs.slice();
-}
-function vLaporan(){
-  var txs=txPeriode(), r=ringkas(txs);
-  var margin=r.omzet?Math.round(r.laba/r.omzet*1000)/10:0;
-  var hutang=hutangBelumLunas().reduce(function(s,t){ return s+t.hutang.sisa; },0);
-  var tampilHutang=hutangDiizinkan()||hutangBelumLunas().length>0;
-  var h='<h2 class="sec">Laporan</h2><p class="lede">Omzet dihitung pada hari barangnya terjual'+(tampilHutang?", termasuk yang hutang":"")+'. Modal diambil dari harga beli barangnya, jadi labanya bukan tebakan. Coba jual sesuatu di menu Kasir, lalu kembali ke sini.</p>';
-  h+='<div class="seg" role="group" aria-label="Periode laporan" style="margin-bottom:15px">'
-    +[["hari","Hari ini"],["7","7 hari terakhir"],["semua","Semua data demo"]].map(function(o){
-      return '<button data-act="periode" data-v="'+o[0]+'" aria-pressed="'+(ui.periode===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div>';
-  h+='<div class="stats">'
-    +'<div class="stat hl"><div class="k">Omzet</div><div class="v" id="st-omzet">'+rp(r.omzet)+'</div><div class="s">'+r.n+' transaksi</div></div>'
-    +'<div class="stat"><div class="k">Modal barang</div><div class="v">'+rp(r.modal)+'</div><div class="s">Harga beli barang yang terjual</div></div>'
-    +'<div class="stat"><div class="k">Laba kotor</div><div class="v" id="st-laba" style="color:var(--ok)">'+rp(r.laba)+'</div><div class="s">Margin '+String(margin).replace(".",",")+'% dari omzet</div></div>'
-    +(tampilHutang?'<div class="stat"><div class="k">Hutang berjalan</div><div class="v">'+rp(hutang)+'</div><div class="s">'+hutangBelumLunas().length+' pelanggan belum lunas</div></div>':"")+'</div>';
-
-  /* grafik 14 hari */
-  var hari=[];
-  for (var d=13; d>=0; d--){
-    var a=awalHari(Date.now()-d*86400000);
-    hari.push({a:a, v:DB.txs.filter(function(t){ return awalHari(t.ts)===a; }).reduce(function(s,t){ return s+t.total; },0)});
-  }
-  var maks=Math.max.apply(null, hari.map(function(x){ return x.v; }).concat([1]));
-  var chart='<div class="panel"><h3>Omzet 14 hari terakhir</h3><p class="hint">Batang merah muda itu hari ini. Tertinggi '+rp(maks)+' dalam sehari.</p><div class="chart">'
-    +hari.map(function(x,i){
-      var dt=new Date(x.a);
-      return '<div class="col'+(i===13?" today":"")+'" title="'+tgl(x.a)+' · '+rp(x.v)+'">'
-        +'<div class="b" style="height:'+Math.max(3,Math.round(x.v/maks*112))+'px"></div>'
-        +'<div class="d">'+(i%2===1||i===13?dt.getDate():"&nbsp;")+'</div></div>';
-    }).join("")+'</div></div>';
-
-  var hitung={};
-  txs.forEach(function(t){ t.items.forEach(function(b){
-    if (!hitung[b.nm]) hitung[b.nm]={nm:b.nm,qty:0,unit:b.unit,uang:0};
-    hitung[b.nm].qty+=b.qty; hitung[b.nm].uang+=b.price*b.qty;
-  }); });
-  var terlaris=Object.keys(hitung).map(function(k){ return hitung[k]; })
-    .sort(function(a,b){ return b.qty-a.qty; }).slice(0,6);
-  var rank='<div class="panel"><h3>Paling laris</h3><p class="hint">Menurut jumlah barang yang keluar pada periode ini.</p>'
-    +(terlaris.length?terlaris.map(function(b,i){
-        return '<div class="rank"><span class="no">'+(i+1)+'</span><span class="nm">'+esc(b.nm)+'</span>'
-          +'<span class="q">'+b.qty+' '+esc(b.unit)+' · '+rp(b.uang)+'</span></div>'; }).join("")
-      :'<p class="note">Belum ada penjualan pada periode ini.</p>')+'</div>';
-
-  var perMetode=METODE.map(function(m){
-    var s=txs.filter(function(t){ return !t.hutang && t.method===m[0]; });
-    return {nm:m[1],n:s.length,v:s.reduce(function(a,t){ return a+t.total; },0)};
-  });
-  var hutangPeriode=txs.filter(function(t){ return t.hutang; });
-  var metode='<div class="panel"><h3>Cara pelanggan membayar</h3><p class="hint">QRIS, e-wallet, dan transfer hanya dicatat di kasir.</p>'
-    +perMetode.map(function(m){
-        return '<div class="rank"><span class="nm">'+m.nm+'</span><span class="q">'+m.n+' transaksi</span><b style="white-space:nowrap">'+rp(m.v)+'</b></div>'; }).join("")
-    +'<div class="rank"><span class="nm">'+(hutangPeriode.some(function(t){return t.hutang.sisa>0;})?"Hutang":"Hutang lunas")+'</span><span class="q">'+hutangPeriode.length+' transaksi</span><b style="white-space:nowrap">'+rp(hutangPeriode.reduce(function(a,t){return a+t.total;},0))+'</b></div></div>';
-
-  var menipis=DB.produk.filter(function(p){ return p.stock<=8; }).sort(function(a,b){ return a.stock-b.stock; });
-  var stok='<div class="panel"><h3>Stok yang menipis</h3><p class="hint">Delapan satuan ke bawah. Di aplikasi aslinya ini lanjut ke rekomendasi belanja per dus, renteng, atau karung.</p>'
-    +(menipis.length?menipis.slice(0,7).map(function(p){
-        return '<div class="rank"><span class="nm">'+esc(p.nm)+'</span><span class="pill '+(p.stock<=0?"red":"amber")+'">'+(p.stock<=0?"Habis":p.stock+" "+esc(p.unit))+'</span></div>'; }).join("")
-      :'<p class="note">Semua stok masih aman.</p>')+'</div>';
-
-  h+='<div class="cols"><div style="display:flex;flex-direction:column;gap:14px">'+chart+metode+'</div>'
-    +'<div style="display:flex;flex-direction:column;gap:14px">'+rank+stok+'</div></div>';
-  h+='<div class="simnote">'+I.lock+'<div><b>Yang sengaja tidak ada di demo ini.</b> PIN pemilik, cadangan data terenkripsi kata sandi, ekspor Excel, label harga rak, supplier, dan koreksi stok hidup di aplikasi aslinya, dan sebagian ditegakkan server. Menirunya di browser akan terlihat aman padahal tidak, jadi lebih baik tidak ditampilkan sama sekali daripada dipalsukan.</div></div>';
-  return h;
-}
-
-function vPengaturan(){
-  var hidup=hutangDiizinkan(), sisa=hutangBelumLunas();
-  var totalSisa=sisa.reduce(function(s,t){return s+t.hutang.sisa;},0);
-  var h='<div class="hd"><h2>Pengaturan demo</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
-    +'<p class="note" style="margin:8px 0 0">Di aplikasi aslinya pengaturan ini khusus pemilik warung. Demo ini tidak memakai PIN, jadi siapa pun yang membuka demo bisa mengubahnya. Jangan anggap ini pengaman sungguhan.</p>'
-    +'<div class="setrow"><div class="tx2"><b>Hutang pelanggan</b>'
-    +'<p>'+(hidup
-        ? "Pelanggan boleh berhutang, sekali maksimal "+rp(HUTANG_MAX)+" dan satu hutang berjalan per pelanggan."
-        : "Mati secara bawaan. Pelanggan harus membayar lunas, dan pilihan hutang tidak muncul di kasir.")
-    +'</p><p class="setstate" style="color:'+(hidup?"var(--danger)":"var(--ok)")+'">'+(hidup?"Hidup":"Mati")+'</p></div>'
-    +'<button class="switch" role="switch" aria-checked="'+hidup+'" aria-label="Hutang pelanggan" data-act="toggle-hutang"><i></i></button></div>';
-  if (!hidup && sisa.length)
-    h+='<div class="err" role="status">Masih ada sisa hutang '+rp(totalSisa)+' dari '+sisa.length+' pelanggan. Sisa itu tetap bisa dicicil atau dilunasi di menu Hutang; yang dimatikan hanya hutang baru.</div>';
-  if (hidup)
-    h+='<p class="note" style="margin:12px 0 0">Batasnya tetap ditegakkan: sisa sekali hutang maksimal '+rp(HUTANG_MAX)+', boleh dibayar sebagian sekarang, dan pelanggan yang masih punya sisa belum bisa hutang lagi.</p>';
-  return h;
-}
-
-/* ---------- rangka ---------- */
-/* Lembar yang terakhir digambar, hanya untuk gulirannya: lembar yang
-   sama digambar ulang (mengganti cara bayar) tidak boleh melompat ke
-   atas. Animasinya sudah dimatikan total di CSS. */
-var modalTerakhir=null;
-function render(){
-  var fokus=document.activeElement, fid=fokus&&fokus.id, sel=null, digitKursor=null;
-  if (fid && fokus.selectionStart!=null){
-    sel=fokus.selectionStart;
-    /* Kolom digit: ingat berapa digit di depan kursor, karena titik
-       ribuan bisa bertambah atau hilang saat nilainya digambar ulang. */
-    if (fokus.dataset && fokus.dataset.digit)
-      digitKursor=(fokus.value.slice(0,sel).match(/\d/g)||[]).length;
-  }
-  var lembarLama=document.querySelector(".sheet");
-  var lembarSama=!!(ui.modal && ui.modal===modalTerakhir && lembarLama);
-  var gulirLembar=lembarSama?lembarLama.scrollTop:null;
-  var nHutang=hutangBelumLunas().length;
-  var tabHutang=hutangDiizinkan()||nHutang>0;
-  if (ui.tab==="hutang" && !tabHutang) ui.tab="kasir";
-  var tabs=[["kasir","Kasir",I.cart,0]];
-  if (tabHutang) tabs.push(["hutang","Hutang",I.book,nHutang]);
-  tabs.push(["riwayat","Riwayat",I.clock,0],["laporan","Laporan",I.chart,0]);
-  var h='<nav class="exitbar" aria-label="Kembali ke situs nalarlab"><div class="exit-in">'
-    +'<a class="exitlink" href="https://kasir.nalarlab.loc.cc/">'+I.back+'Kembali ke halaman produk</a>'
-    +'<a class="exitlink home" href="https://nalarlab.loc.cc/">Beranda nalarlab</a>'
-    +'</div></nav>'
-    +'<header class="top"><div class="top-in"><div class="brandrow">'
-    +'<span class="logo">'+I.store+'</span>'
-    +'<div><h1>Kasir Warung Kelontong</h1><div class="sub">Demo portofolio nalarlab · data contoh</div></div>'
-    +'<span class="demochip">DEMO</span><span class="spacer"></span>'
-    +'<button class="btn small" data-act="settings-ask">Pengaturan demo</button>'
-    +'<button class="btn small" data-act="reset-ask">'+I.reset+' Reset demo</button></div>'
-    +'<nav class="tabs" role="tablist">'+tabs.map(function(t){
-        return '<button class="tab" role="tab" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[2]+t[1]+(t[3]?'<span class="n">'+t[3]+'</span>':"")+'</button>';
-      }).join("")+'</nav></div></header>';
-  h+='<main class="wrap">';
-  if (ui.tab==="kasir")
-    h+='<div class="banner">'+I.info+'<div><b>Ini demo, silakan dicoba sebebasnya.</b> Barang, harga, dan pelanggannya data contoh. Semua yang kamu ubah tersimpan di browser ini saja, tidak dikirim ke mana-mana, dan tombol Reset demo mengembalikannya seperti semula. Hutang pelanggan mati secara bawaan; pemilik bisa menyalakannya di Pengaturan demo.</div></div>';
-  h+= ui.tab==="kasir"?vKasir():ui.tab==="hutang"?vHutang():ui.tab==="riwayat"?vRiwayat():vLaporan();
-  h+='<footer class="foot">Kasir Warung Kelontong adalah project portofolio Yanuar Ramadhan: aturan bisnis dan QA manual olehnya, kode dibangun dengan bantuan AI. Belum dipakai warung sungguhan. '
-    +'Ilustrasi kemasannya generik, tanpa merek asli. Source code-nya sedang tidak dibuka untuk umum '
-    +'(PolyForm Noncommercial: boleh dipelajari, tidak untuk dijual).'
-    +'<nav class="footnav" aria-label="Kembali ke situs nalarlab">'
-    +'<a href="https://kasir.nalarlab.loc.cc/">'+I.back+'Kembali ke halaman produk</a>'
-    +'<a href="https://nalarlab.loc.cc/">Beranda nalarlab</a></nav></footer></main>';
-
-  if (ui.modal){
-    var isi="";
-    if (ui.modal==="pay") isi=vBayar();
-    else if (ui.modal==="receipt") isi=vStruk();
-    else if (ui.modal==="cicil") isi=vCicil();
-    else if (ui.modal==="settings") isi=vPengaturan();
-    else if (ui.modal==="cart") isi='<div class="hd"><h2>Keranjang</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div><div class="cart as-sheet" style="margin:6px -20px -6px">'+vKeranjang().replace(/<div class="cart-h">.*?<\/div>/,"")+'</div>';
-    else if (ui.modal==="reset") isi='<div class="hd"><h2>Reset demo?</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
-      +'<p class="note" style="margin:10px 0 0;font-size:14px">Semua transaksi dan perubahan stok yang kamu buat di browser ini dihapus, data contohnya dimuat ulang dari awal, dan hutang pelanggan kembali mati. Tidak ada data orang lain yang tersentuh.</p>'
-      +'<div class="two" style="margin-top:18px"><button class="btn" data-act="close">Tidak jadi</button>'
-      +'<button class="btn pink" data-act="reset-yes">Ya, reset demo</button></div>';
-    h+='<div class="overlay" data-act="overlay"><div class="sheet" role="dialog" aria-modal="true">'+isi+'</div></div>';
-  }
-  var app=document.getElementById("app");
-  /* Kelas ini hanya berganti saat lembar dibuka atau ditutup, tidak
-     pernah selagi mengetik. Lihat catatan overlay di CSS. */
-  app.className=ui.modal?"ada-modal":"";
-  app.innerHTML=h;
-  modalTerakhir=ui.modal;
-  if (gulirLembar!=null){
-    var lembarBaru=document.querySelector(".sheet");
-    if (lembarBaru) lembarBaru.scrollTop=gulirLembar;
-  }
-  if (fid){
-    /* Keranjang bisa tampil dua kali (samping layar dan lembar di HP),
-       jadi id yang sama bisa ada dua. Pilih yang di dalam lembar kalau
-       ada, kalau tidak yang benar-benar kelihatan. */
-    var calon=document.querySelectorAll('[id="'+fid+'"]'), el=null, i;
-    for (i=0;i<calon.length;i++) if (calon[i].closest(".overlay")){ el=calon[i]; break; }
-    if (!el) for (i=0;i<calon.length;i++) if (calon[i].offsetParent!==null){ el=calon[i]; break; }
-    if (!el) el=calon[0];
-    if (el){
-      el.focus();
-      var pos = digitKursor!=null ? posisiSesudahDigit(el.value, digitKursor)
-              : sel!=null ? Math.min(sel, el.value.length) : null;
-      if (pos!=null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){}
-    }
-  }
-}
-
-document.addEventListener("click", function(e){
-  var el=e.target.closest("[data-act]"); if (!el) return;
-  var act=el.dataset.act, id=+el.dataset.id, v=el.dataset.v;
-  if (act==="overlay"){ if (e.target===el){ ui.modal=null; render(); } return; }
-  if (act==="tab"){ ui.tab=v; ui.modal=null; window.scrollTo(0,0); render(); }
-  else if (act==="cat"){ ui.cat=v; render(); }
-  else if (act==="add"||act==="inc") tambah(id,1);
-  else if (act==="dec") tambah(id,-1);
-  else if (act==="clear-cart"){ ui.cart={}; ui.disc=""; if (ui.modal==="cart") ui.modal=null; render(); }
-  else if (act==="open-cart"){ ui.modal="cart"; render(); }
-  else if (act==="pay") bukaBayar();
-  else if (act==="close"){ ui.modal=null; ui.pay=null; ui.cicil=null; render(); }
-  else if (act==="mode"){ if (v==="hutang" && !hutangDiizinkan()) return; ui.pay.mode=v; ui.pay.error=""; ui.pay.cash=""; render(); }
-  else if (act==="method"){ ui.pay.method=v; ui.pay.error=""; render(); }
-  else if (act==="cashchip"){
-    ui.pay.cash=v; ui.pay.error="";
-    var kolomTunai=document.getElementById("cash");
-    if (kolomTunai) kolomTunai.value=fmtUang(v);
-    perbaruiTunai();
-  }
-  else if (act==="confirm-pay") konfirmasiBayar();
-  else if (act==="new-tx"){ ui.modal=null; ui.receipt=null; ui.tab="kasir"; window.scrollTo(0,0); render(); }
-  else if (act==="toggle-cetak"){ ui.cetak.buka=!ui.cetak.buka; render(); gulirKeCetak(); }
-  else if (act==="kertas"){ ui.cetak.kertas=+v===80?80:58; ui.cetak.diunduh=false; render(); gulirKeCetak(); }
-  else if (act==="download-receipt"){ if (ui.receipt){ unduhPdfStruk(ui.receipt, ui.cetak.kertas); ui.cetak.diunduh=true; render(); gulirKeCetak(); } }
-  else if (act==="reprint"){
-    var txLama=null; DB.txs.forEach(function(t){ if (t.id===id) txLama=t; });
-    if (txLama){ ui.receipt=txLama; ui.strukBaru=false; ui.salin="";
-      ui.cetak={buka:true,kertas:ui.cetak.kertas,diunduh:false}; ui.modal="receipt"; render(); }
-  }
-  else if (act==="copy-receipt"){
-    var teks=teksStruk(ui.receipt);
-    var beres=function(){ ui.salin="Struknya sudah disalin. Tinggal tempel di mana saja."; render(); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(beres, function(){ ui.salin="Browser ini tidak mengizinkan salin otomatis. Tandai teks struknya lalu salin manual."; render(); });
-    else { ui.salin="Browser ini tidak mengizinkan salin otomatis. Tandai teks struknya lalu salin manual."; render(); }
-  }
-  else if (act==="cicil"){ ui.cicil={id:id,amt:"",method:"tunai",error:""}; ui.modal="cicil"; render(); }
-  else if (act==="cicil-chip"){
-    ui.cicil.amt=v; ui.cicil.error="";
-    var kolomCicil=document.getElementById("cicil-amt");
-    if (kolomCicil) kolomCicil.value=fmtUang(v);
-    perbaruiCicilan();
-  }
-  else if (act==="cicil-method"){ ui.cicil.method=v; render(); }
-  else if (act==="confirm-cicil"){
-    var r=bayarCicilan(ui.cicil.id, ui.cicil.amt, ui.cicil.method);
-    if (r.error){ ui.cicil.error=r.error; render(); }
-    else { ui.cicil=null; ui.modal=null; render(); }
-  }
-  else if (act==="tx"){ ui.openTx = ui.openTx===id?null:id; render(); }
-  else if (act==="periode"){ ui.periode=v; render(); }
-  else if (act==="settings-ask"){ ui.modal="settings"; render(); }
-  else if (act==="toggle-hutang"){ aturHutang(!hutangDiizinkan()); render(); }
-  else if (act==="reset-ask"){ ui.modal="reset"; render(); }
-  else if (act==="reset-yes"){ resetDemo(); ui.cart={}; ui.disc=""; ui.modal=null; ui.openTx=null; ui.tab="kasir"; ui.cat="Semua"; ui.q=""; window.scrollTo(0,0); render(); }
-});
-/* Mengetik tidak pernah menggambar ulang layar; lihat catatan
-   "perbarui di tempat selagi mengetik" di atas. Tiap kolom hanya
-   memperbarui slot turunannya sendiri. */
-document.addEventListener("input", function(e){
-  var id=e.target.id;
-  if (id==="q"){ ui.q=e.target.value; perbaruiCari(); }
-  else if (id==="disc"){ ui.disc=olahInputDigit(e, ui.disc, 3, false); perbaruiDiskon(e.target); }
-  else if (id==="cash"){ ui.pay.cash=olahInputDigit(e, ui.pay.cash, 12, true); ui.pay.error=""; perbaruiTunai(); }
-  else if (id==="customer"){ ui.pay.customer=e.target.value; ui.pay.error="";
-    sembunyikanSalah("salah-bayar"); perbaruiHutangLama(); }
-  else if (id==="paidNow"){ ui.pay.paidNow=olahInputDigit(e, ui.pay.paidNow, 12, true); ui.pay.error=""; perbaruiDibayar(); }
-  else if (id==="tempo"){ ui.pay.tempo=e.target.value; }
-  else if (id==="cicil-amt"){ ui.cicil.amt=olahInputDigit(e, ui.cicil.amt, 12, true); ui.cicil.error=""; perbaruiCicilan(); }
-});
-document.addEventListener("keydown", function(e){
-  if (e.key==="Escape" && ui.modal){ ui.modal=null; render(); }
-});
-render();
-
-/* Dibuka untuk pengujian otomatis: aturan yang sama persis dengan
-   yang dipakai tombol-tombol di layar. */
-window.KasirDemo={checkout:checkout,bayarCicilan:bayarCicilan,resetDemo:resetDemo,ringkas:ringkas,
-  hutangBelumLunas:hutangBelumLunas,hutangDiizinkan:hutangDiizinkan,aturHutang:aturHutang,db:function(){return DB;},render:render,teksStruk:teksStruk,
-  pdfStruk:pdfStruk,barisStrukPdf:barisStrukPdf,fmtUang:fmtUang,ui:function(){return ui;}};

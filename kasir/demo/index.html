@@ -236,6 +236,19 @@ label.f span{font-weight:500;color:var(--dim)}
 .switch[aria-checked="true"]{background:var(--pink);border-color:var(--pink)}
 .switch[aria-checked="true"] i{left:25px}
 .setstate{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+/* timbangan beras curah dan baris label/stok minimum */
+.preset{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.preset button{border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:9px 4px;min-height:58px;text-align:center}
+.preset button b{display:block;font-size:15px}
+.preset button span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+.preset button[aria-pressed="true"]{border-color:var(--blue);background:var(--tint);color:var(--blue-d)}
+.preset button:disabled{opacity:.4;cursor:not-allowed}
+.labelrow{display:flex;align-items:center;gap:11px;border:1px solid var(--border);border-radius:13px;padding:8px 12px;background:#fff}
+.labelrow .art{width:44px;flex:none;background:var(--tint);border-radius:8px;padding:3px 5px}
+.labelrow .art svg{width:100%;display:block}
+.labelrow .nm{font-size:13.5px;font-weight:600;line-height:1.3}
+.labelrow .un{font-size:12px;color:var(--dim);margin-top:1px}
+@media(max-width:420px){.preset{grid-template-columns:repeat(2,1fr)}}
 .foot{margin-top:34px;border-top:1px solid var(--border);padding-top:16px;font-size:12.5px;color:var(--dim);line-height:1.7}
 .foot a{color:var(--blue-d);font-weight:600}
 @media(min-width:640px){.overlay{align-items:center;padding:20px}.sheet{border-radius:20px}}
@@ -258,8 +271,9 @@ label.f span{font-weight:500;color:var(--dim)}
 </head>
 <body>
 <div id="app"></div>
-<script src="/demo/demo-20261221a.js"></script>
-<script src="/demo/demo-20261221b.js"></script>
-<script src="/demo/demo-20261222a.js"></script>
+<script src="/demo/demo-20261222b1.js" defer></script>
+<script src="/demo/demo-20261222b2.js" defer></script>
+<script src="/demo/demo-20261222b3.js" defer></script>
+<script src="/demo/demo-20261222b4.js" defer></script>
 </body>
 </html>

@@ -99,6 +99,22 @@ h3{margin:0 0 8px;font-size:1.18rem;letter-spacing:-.015em;line-height:1.25}
 .ledger li b{font-weight:700}
 .ledger li span{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;text-align:right;padding-top:3px}
 .ledger .total{background:#fdf6dd;margin:0 -18px -14px;padding:15px 18px;border-top:1px solid var(--ink)}
+.paypanel{border:1px solid var(--ink);background:var(--white);box-shadow:6px 6px 0 rgba(23,32,43,.10);max-width:440px;width:100%;margin:0 auto}
+.paypanel .head{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.paypanel .head .mono{color:var(--amber)}
+.paypanel .body{padding:16px 18px 18px}
+.pay-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.pay-total b{font-size:1.35rem;letter-spacing:-.02em}
+.pay-label{color:var(--faint);font-size:.88rem;margin:14px 0 8px}
+.cashgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cashchip{border:1px solid var(--ink);background:#fdf6dd;padding:10px 4px;text-align:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86rem;font-weight:600}
+.cashchip.exact{background:var(--amber)}
+.pay-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.95rem}
+.pay-row .sub{display:block;color:var(--faint);font-size:.86rem}
+.switch{flex:0 0 auto;width:46px;height:26px;border:1px solid var(--ink);border-radius:999px;background:#e3e7ec;position:relative}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--white);border:1px solid var(--ink)}
+.wa-btn{margin-top:16px;background:#128c4b;color:#fff;border:1px solid #0b5c31;padding:12px 14px;text-align:center;font-weight:800}
+.wa-btn .sub{display:block;font-weight:600;font-size:.85rem;color:#d8f3e2}
 .small-features{margin-top:26px}
 .small-features .card{border-top:4px solid var(--amber)}
 .steps .step{background:var(--ink);color:#fff;padding:26px}
@@ -180,11 +196,11 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
     <a class="btn" href="https://kasir.nalarlab.loc.cc/demo/" target="_blank" rel="noopener" data-t="tryDemo">Coba demo</a>
     <a class="btn ghost case-link" href="https://nalarlab.loc.cc/kasir-warung-kelontong-case?lang=id" target="_blank" rel="noopener" data-t="readCase">Baca cerita pembuatannya</a>
   </div>
-  <p class="note" data-t="heroNote">Demo jalan langsung di browser, dengan produk contoh.</p>
+  <p class="note" data-t="heroNote">Demo berjalan langsung di browser, memakai produk contoh.</p>
   <div class="proof" aria-label="Isi demonya" data-t-aria="ariaProof">
     <div><b>36</b><span data-t="proof1">produk contoh di rak, dari beras sampai LPG</span></div>
     <div><b>41</b><span data-t="proof2">test case terdokumentasi, dicek dengan angka pasti</span></div>
-    <div><b data-t="proof3b">Mati</b><span data-t="proof3">hutang pembeli secara bawaan. Hanya pemilik yang bisa menyalakannya</span></div>
+    <div><b data-t="proof3b">Mati</b><span data-t="proof3">hutang pembeli dari awal. Hanya pemilik yang bisa menyalakannya</span></div>
   </div>
   <figure class="shot hero-shot">
     <img src="assets/desktop-kasir.jpg" data-t-alt="altHero" alt="Layar kasir Kasir Warung Kelontong di desktop: daftar produk warung dengan harga dan jumlah stok, dan keranjang senilai Rp 36.500">
@@ -203,7 +219,7 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
       <h3 data-t="prob2h">Laba tidak pernah jelas</h3><p data-t="prob2p">Uang masuk tiap hari, tapi laba bersihnya berapa, tidak ada yang tahu pasti.</p>
     </article>
     <article class="card">
-      <h3 data-t="prob3h">Hutang menumpuk</h3><p data-t="prob3p">Hutang pembeli, yang "bayar nanti", terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.</p>
+      <h3 data-t="prob3h">Hutang menumpuk</h3><p data-t="prob3p">Hutang pembeli, yang “bayar nanti”, terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.</p>
     </article>
   </div>
 </div></section>
@@ -222,13 +238,65 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
     <figure class="phone"><img src="assets/mobile-kasir.jpg" data-t-alt="altF1" alt="Kasir di HP, dengan daftar produk, harga, dan jumlah stok" loading="lazy"><figcaption data-t="f1cap">Kasir yang sama, di HP.</figcaption></figure>
   </div>
 
+
+  <div class="feature">
+    <div class="paypanel" role="img" data-t-aria="ariaPaket" aria-label="Contoh panel Paket Cepat: total belanja Rp 36.500, tombol uang pas dan pecahan Rp 5.000 sampai Rp 100.000, pembulatan tunai dalam keadaan mati, dan tombol kirim struk via WhatsApp yang ditekan manual">
+      <div class="head"><strong data-t="paketHead">Paket Cepat</strong><span class="mono" data-t="exampleTag">Contoh</span></div>
+      <div class="body">
+        <div class="pay-total"><span data-t="payTotalLabel">Total belanja</span><b>Rp 36.500</b></div>
+        <p class="pay-label" data-t="payCashLabel">Uang dari pembeli</p>
+        <div class="cashgrid">
+          <span class="cashchip exact" data-t="cashExact">Uang pas</span>
+          <span class="cashchip" data-t="cash5">Rp 5.000</span>
+          <span class="cashchip" data-t="cash10">Rp 10.000</span>
+          <span class="cashchip" data-t="cash20">Rp 20.000</span>
+          <span class="cashchip" data-t="cash50">Rp 50.000</span>
+          <span class="cashchip" data-t="cash100">Rp 100.000</span>
+        </div>
+        <div class="pay-row">
+          <span><span data-t="roundLabel">Pembulatan tunai Rp 100 / Rp 500</span><span class="sub" data-t="roundState">Mati, kecuali pemilik menyalakannya</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </div>
+        <div class="wa-btn"><span data-t="waLabel">Kirim struk via WhatsApp</span><span class="sub" data-t="waSub">Ditekan manual oleh pemilik</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="mono tag" data-t="paketTag">Paket Cepat</p>
+      <h3 data-t="paketH">Bayar tunai, tanpa hitung lama</h3>
+      <p data-t="paketP1">Tombol uang cepat berisi pecahan yang biasa diserahkan pembeli, dari Rp 5.000 sampai Rp 100.000, plus tombol uang pas. Ketuk nominalnya, kembaliannya langsung terhitung.</p>
+      <p data-t="paketP2">Pembulatan tunai ke Rp 100 atau Rp 500 bisa dinyalakan pemilik kalau warungnya memang begitu. Bawaannya mati, jadi total belanja tidak berubah sendiri.</p>
+      <p data-t="paketP3">Struk WhatsApp juga manual. Aplikasi menyiapkan isi struknya, pemilik yang menekan kirim. Tidak ada struk yang terkirim sendiri.</p>
+    </div>
+  </div>
+
   <div class="feature">
     <figure class="phone"><img src="assets/mobile-stok-belanja.jpg" data-t-alt="altF2" alt="Layar stok dan belanja yang menunjukkan nilai stok di rak, per kategori" loading="lazy"><figcaption data-t="f2cap">Nilai stok per kategori, dan apa yang perlu dibeli berikutnya.</figcaption></figure>
     <div>
       <p class="mono tag" data-t="f2tag">Stok &amp; belanja</p>
       <h3 data-t="f2h">Tahu apa yang mulai habis</h3>
-      <p data-t="f2p1">Jumlah stok berubah sendiri setiap ada barang terjual. Barang yang menipis muncul di daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.</p>
-      <p data-t="f2p2">Rak warung juga ada angkanya: berapa nilai stok yang tersimpan di sana, per kategori.</p>
+      <p data-t="f2p1">Jumlah stok berubah sendiri setiap ada barang terjual. Tiap produk punya batas stok minimum sendiri, bawaannya 10. Begitu stok menyentuh batas itu, produknya masuk daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.</p>
+      <p data-t="f2p2">Nilai stok di rak juga kelihatan, per kategori.</p>
+    </div>
+  </div>
+
+
+  <div class="feature">
+    <div>
+      <p class="mono tag" data-t="curahTag">Beras curah</p>
+      <h3 data-t="curahH">Beras ditimbang, yang lain tetap kemasan</h3>
+      <p data-t="curahP1">Beras satu-satunya yang dijual curah. Pembeli bisa minta 1,5 kg atau 2,5 kg, harganya dihitung dari harga per kilo, dan stok berkurang sesuai timbangan.</p>
+      <p data-t="curahP2">Minyak, gula, dan tepung tetap dijual per kemasan. Tiap ukuran kemasan jadi produk sendiri, jadi stok dan harganya jelas per kemasan, tidak tercampur dengan timbangan.</p>
+    </div>
+    <div class="ledger" role="img" data-t-aria="ariaCurah" aria-label="Contoh daftar produk: beras curah 1,5 kg dan 2,5 kg ditimbang, sedangkan minyak, gula, dan tepung kemasan adalah produk sendiri. Hanya beras yang curah">
+      <div class="head"><strong data-t="curahHead">Curah &amp; kemasan</strong><span class="mono" data-t="exampleTag">Contoh</span></div>
+      <ul>
+        <li><b data-t="c1b">Beras curah 1,5 kg</b><span data-t="cWeighed">ditimbang</span></li>
+        <li><b data-t="c2b">Beras curah 2,5 kg</b><span data-t="cWeighed">ditimbang</span></li>
+        <li><b data-t="c3b">Minyak kemasan 1 L</b><span data-t="cOwn">produk sendiri</span></li>
+        <li><b data-t="c4b">Gula kemasan 1 kg</b><span data-t="cOwn">produk sendiri</span></li>
+        <li><b data-t="c5b">Tepung kemasan 1 kg</b><span data-t="cOwn">produk sendiri</span></li>
+        <li class="total"><b data-t="cTotal">Hanya beras yang curah</b><span data-t="cTotalSub">yang lain per kemasan</span></li>
+      </ul>
     </div>
   </div>
 
@@ -263,7 +331,7 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
   <div class="feature">
     <div>
       <p class="mono tag" data-t="f5tag">Hutang pembeli</p>
-      <h3 data-t="f5h">Hutang mati secara bawaan</h3>
+      <h3 data-t="f5h">Hutang mulai dalam keadaan mati</h3>
       <p data-t="f5p">Hutang tidak sehat untuk warung kecil, jadi fiturnya mulai dalam keadaan mati. Setiap penjualan dibayar lunas, sampai pemilik memutuskan lain.</p>
       <div class="rule"><p data-t="f5rule"><strong>Kalau pemilik menyalakannya:</strong> hanya pemilik yang bisa, batasnya <strong>Rp 50.000</strong>, dan hutang baru tidak bisa dibuka selama hutang lama belum lunas. Pengingatnya dikirim manual, tidak pernah otomatis.</p></div>
     </div>
@@ -271,8 +339,8 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
   </div>
 
   <div class="grid3 small-features">
-    <article class="card"><h3 data-t="s1h">Label harga</h3><p data-t="s1p">Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama.</p></article>
-    <article class="card"><h3 data-t="s2h">PIN karyawan</h3><p data-t="s2p">PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.</p></article>
+    <article class="card"><h3 data-t="s1h">Label harga</h3><p data-t="s1p">Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama. Jumlah label tiap produk bisa diatur, jadi produk yang dipajang lebih banyak dicetak lebih banyak.</p></article>
+    <article class="card"><h3 data-t="s2h">PIN pemilik</h3><p data-t="s2p">PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.</p></article>
     <article class="card"><h3 data-t="s3h">Ekspor &amp; backup</h3><p data-t="s3p">Data penjualan dan stok bisa diekspor dan di-backup, jadi catatan warung tidak pernah terkunci di satu layar.</p></article>
   </div>
 </div></section>
@@ -282,7 +350,7 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
   <h2 data-t="howH2">Dari barang masuk sampai kas ditutup</h2>
   <div class="grid3 steps">
     <article class="step"><p class="mono num" data-t="step1n">Pertama</p><h3 data-t="step1h">Masukkan barangnya</h3><p data-t="step1p">Pindai barcode atau ketuk produknya. Periksa keranjang sebelum pembayaran.</p></article>
-    <article class="step"><p class="mono num" data-t="step2n">Kedua</p><h3 data-t="step2h">Terima pembayaran</h3><p data-t="step2p">Tunai dihitung beserta kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.</p></article>
+    <article class="step"><p class="mono num" data-t="step2n">Kedua</p><h3 data-t="step2h">Terima pembayaran</h3><p data-t="step2p">Tombol uang cepat menghitung kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.</p></article>
     <article class="step"><p class="mono num" data-t="step3n">Terakhir</p><h3 data-t="step3h">Baca hasil harinya</h3><p data-t="step3p">Stok, laba, dan kas berubah bersamaan. Tutup kas, lalu lihat ringkasan hari itu dalam satu laporan.</p></article>
   </div>
 </div></section>
@@ -302,9 +370,11 @@ footer{padding:28px 0 34px;color:var(--faint);font-size:.92rem}
   <p class="mono eyebrow" data-t="faqEyebrow">FAQ</p>
   <h2 data-t="faqH2">Yang sering ditanyakan</h2>
   <details><summary><span data-t="q1">Bisa dipakai menjalankan warung sungguhan sekarang?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a1">Belum. Ini demo untuk dicoba, bukan produk yang dijual untuk menjalankan warung sungguhan. Demonya menunjukkan cara kasir ini bekerja, dengan produk dan penjualan contoh.</p></details>
-  <details><summary><span data-t="q2">Perlu internet?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a2">Demo ini jalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.</p></details>
+  <details><summary><span data-t="q2">Perlu internet?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a2">Demo ini berjalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.</p></details>
   <details><summary><span data-t="q3">Pembayaran QRIS, e-wallet, atau transfer diproses di sini?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a3">Tidak. Pembayaran itu dicatat, bukan diproses. Pembeli membayar lewat aplikasi atau banknya sendiri, Kasir hanya mencatat caranya supaya catatan hari itu cocok.</p></details>
   <details><summary><span data-t="q4">Hutang pembeli bekerja bagaimana?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a4">Bawaannya mati. Hanya pemilik yang bisa menyalakannya, batasnya Rp 50.000, dan hutang baru tidak bisa dibuka selama masih ada yang belum lunas. Pengingat dikirim manual oleh pemilik, tidak pernah otomatis.</p></details>
+  <details><summary><span data-t="q7">Beras bisa dibeli curah? Minyak dan gula bagaimana?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a7">Beras bisa, ditimbang per kilo, misalnya 1,5 kg atau 2,5 kg. Minyak, gula, dan tepung tidak curah. Ketiganya dijual per kemasan, dan tiap ukuran kemasan tercatat sebagai produk sendiri.</p></details>
+  <details><summary><span data-t="q8">Pembulatan tunai dan struk WhatsApp bekerja bagaimana?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a8">Pembulatan ke Rp 100 atau Rp 500 bawaannya mati dan hanya pemilik yang bisa menyalakannya. Struk WhatsApp disiapkan aplikasi, lalu pemilik menekan kirim sendiri. Tidak ada yang terkirim otomatis.</p></details>
   <details><summary><span data-t="q5">Data ini milik siapa?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a5">Milik warung. Produk, penjualan, dan stok bisa diekspor dan di-backup, jadi catatannya bisa dibawa keluar aplikasi kapan pun pemilik mau.</p></details>
   <details><summary><span data-t="q6">Berapa harganya?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p data-t="a6">Belum ada yang dijual, jadi belum ada harga yang bisa disebutkan. Kalau nanti berbayar, harganya akan ditulis jelas di sini sebelum siapa pun membayar.</p></details>
 </div></section>
@@ -338,24 +408,24 @@ id: {
   heroTitle:'Stok jelas. Laba kelihatan. <span class="hl">Kas rapi.</span>',
   heroLead:"Kasir Warung Kelontong mencatat penjualan, stok, laba, dan uang di laci kas dalam satu tempat. Pemilik jadi tahu persis bagaimana kondisi warungnya, tanpa menebak-nebak dari buku catatan.",
   heroStatus:"<strong>Status saat ini:</strong> ini demo untuk dicoba. Belum dijual untuk menjalankan warung sungguhan.",
-  heroNote:"Demo jalan langsung di browser, dengan produk contoh.",
+  heroNote:"Demo berjalan langsung di browser, memakai produk contoh.",
   proof1:"produk contoh di rak, dari beras sampai LPG",
   proof2:"test case terdokumentasi, dicek dengan angka pasti",
-  proof3b:"Mati", proof3:"hutang pembeli secara bawaan. Hanya pemilik yang bisa menyalakannya",
+  proof3b:"Mati", proof3:"hutang pembeli dari awal. Hanya pemilik yang bisa menyalakannya",
   heroCaption:"Layar kasirnya: pilih produk, periksa keranjang, lalu terima pembayaran.",
   altHero:"Layar kasir Kasir Warung Kelontong di desktop: daftar produk warung dengan harga dan jumlah stok, dan keranjang senilai Rp 36.500",
   probEyebrow:"Di warung", probH2:"Warung kecil, catatan gampang tercecer",
   prob1h:"Stok cuma tebakan", prob1p:"Barang habis tanpa ada yang sadar, lalu pembeli berikutnya pulang dengan tangan kosong.",
   prob2h:"Laba tidak pernah jelas", prob2p:"Uang masuk tiap hari, tapi laba bersihnya berapa, tidak ada yang tahu pasti.",
-  prob3h:"Hutang menumpuk", prob3p:'Hutang pembeli, yang "bayar nanti", terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.',
+  prob3h:"Hutang menumpuk", prob3p:'Hutang pembeli, yang “bayar nanti”, terus bertambah di buku catatan sampai total aslinya tidak jelas lagi.',
   featEyebrow:"Fiturnya", featH2:"Untuk meja kasir warung",
   f1tag:"Kasir &amp; barcode", f1h:"Pindai, periksa keranjang, terima pembayaran",
   f1p1:"Produk bisa ditambah lewat barcode atau diketuk dari daftar. Keranjang diperiksa dulu sebelum pembayaran, jadi kesalahan ketahuan selagi masih gampang diperbaiki.",
   f1p2:"Tunai, QRIS, e-wallet, dan transfer bank bisa dipilih saat pembayaran. Pembayaran QRIS, e-wallet, dan transfer <strong>hanya dicatat, tidak diproses</strong>. Aplikasi mencatat cara pembeli membayar, uangnya sendiri tidak lewat aplikasi ini.",
   f1cap:"Kasir yang sama, di HP.", altF1:"Kasir di HP, dengan daftar produk, harga, dan jumlah stok",
   f2tag:"Stok &amp; belanja", f2h:"Tahu apa yang mulai habis",
-  f2p1:"Jumlah stok berubah sendiri setiap ada barang terjual. Barang yang menipis muncul di daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.",
-  f2p2:"Rak warung juga ada angkanya: berapa nilai stok yang tersimpan di sana, per kategori.",
+  f2p1:"Jumlah stok berubah sendiri setiap ada barang terjual. Tiap produk punya batas stok minimum sendiri, bawaannya 10. Begitu stok menyentuh batas itu, produknya masuk daftar belanja, jadi belanja stok berangkat dari data, bukan dari ingatan.",
+  f2p2:"Nilai stok di rak juga kelihatan, per kategori.",
   f2cap:"Nilai stok per kategori, dan apa yang perlu dibeli berikutnya.",
   altF2:"Layar stok dan belanja yang menunjukkan nilai stok di rak, per kategori",
   f3tag:"Laporan laba", f3h:"Lihat berapa yang dihasilkan warung",
@@ -371,17 +441,39 @@ id: {
   l5b:"Selisih, kalau ada", l5s:"ditampilkan, tidak disembunyikan",
   f4tag:"Laci kas", f4h:"Buka dan tutup kas dengan rapi",
   f4p:"Setiap hari dimulai dan diakhiri dengan menghitung uang kas. Kalau isi laci dan catatan tidak cocok, selisihnya langsung kelihatan, selagi kejadiannya masih gampang diingat.",
-  f5tag:"Hutang pembeli", f5h:"Hutang mati secara bawaan",
+  f5tag:"Hutang pembeli", f5h:"Hutang mulai dalam keadaan mati",
   f5p:"Hutang tidak sehat untuk warung kecil, jadi fiturnya mulai dalam keadaan mati. Setiap penjualan dibayar lunas, sampai pemilik memutuskan lain.",
   f5rule:"<strong>Kalau pemilik menyalakannya:</strong> hanya pemilik yang bisa, batasnya <strong>Rp 50.000</strong>, dan hutang baru tidak bisa dibuka selama hutang lama belum lunas. Pengingatnya dikirim manual, tidak pernah otomatis.",
   f5cap:"Di sini hutang sedang dinyalakan pemilik. Bawaannya mati.",
   altF5:"Layar hutang pembeli, dalam keadaan menyala, dengan batas Rp 50.000 dan sisa hutang",
-  s1h:"Label harga", s1p:"Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama.",
-  s2h:"PIN karyawan", s2p:"PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.",
+  exampleTag:"Contoh",
+  ariaPaket:"Contoh panel Paket Cepat: total belanja Rp 36.500, tombol uang pas dan pecahan Rp 5.000 sampai Rp 100.000, pembulatan tunai dalam keadaan mati, dan tombol kirim struk via WhatsApp yang ditekan manual",
+  paketHead:"Paket Cepat", payTotalLabel:"Total belanja", payCashLabel:"Uang dari pembeli",
+  cashExact:"Uang pas", cash5:"Rp 5.000", cash10:"Rp 10.000", cash20:"Rp 20.000", cash50:"Rp 50.000", cash100:"Rp 100.000",
+  roundLabel:"Pembulatan tunai Rp 100 / Rp 500", roundState:"Mati, kecuali pemilik menyalakannya",
+  waLabel:"Kirim struk via WhatsApp", waSub:"Ditekan manual oleh pemilik",
+  paketTag:"Paket Cepat", paketH:"Bayar tunai, tanpa hitung lama",
+  paketP1:"Tombol uang cepat berisi pecahan yang biasa diserahkan pembeli, dari Rp 5.000 sampai Rp 100.000, plus tombol uang pas. Ketuk nominalnya, kembaliannya langsung terhitung.",
+  paketP2:"Pembulatan tunai ke Rp 100 atau Rp 500 bisa dinyalakan pemilik kalau warungnya memang begitu. Bawaannya mati, jadi total belanja tidak berubah sendiri.",
+  paketP3:"Struk WhatsApp juga manual. Aplikasi menyiapkan isi struknya, pemilik yang menekan kirim. Tidak ada struk yang terkirim sendiri.",
+  ariaCurah:"Contoh daftar produk: beras curah 1,5 kg dan 2,5 kg ditimbang, sedangkan minyak, gula, dan tepung kemasan adalah produk sendiri. Hanya beras yang curah",
+  curahTag:"Beras curah", curahH:"Beras ditimbang, yang lain tetap kemasan",
+  curahP1:"Beras satu-satunya yang dijual curah. Pembeli bisa minta 1,5 kg atau 2,5 kg, harganya dihitung dari harga per kilo, dan stok berkurang sesuai timbangan.",
+  curahP2:"Minyak, gula, dan tepung tetap dijual per kemasan. Tiap ukuran kemasan jadi produk sendiri, jadi stok dan harganya jelas per kemasan, tidak tercampur dengan timbangan.",
+  curahHead:"Curah &amp; kemasan",
+  c1b:"Beras curah 1,5 kg", c2b:"Beras curah 2,5 kg", cWeighed:"ditimbang",
+  c3b:"Minyak kemasan 1 L", c4b:"Gula kemasan 1 kg", c5b:"Tepung kemasan 1 kg", cOwn:"produk sendiri",
+  cTotal:"Hanya beras yang curah", cTotalSub:"yang lain per kemasan",
+  q7:"Beras bisa dibeli curah? Minyak dan gula bagaimana?",
+  a7:"Beras bisa, ditimbang per kilo, misalnya 1,5 kg atau 2,5 kg. Minyak, gula, dan tepung tidak curah. Ketiganya dijual per kemasan, dan tiap ukuran kemasan tercatat sebagai produk sendiri.",
+  q8:"Pembulatan tunai dan struk WhatsApp bekerja bagaimana?",
+  a8:"Pembulatan ke Rp 100 atau Rp 500 bawaannya mati dan hanya pemilik yang bisa menyalakannya. Struk WhatsApp disiapkan aplikasi, lalu pemilik menekan kirim sendiri. Tidak ada yang terkirim otomatis.",
+  s1h:"Label harga", s1p:"Cetak label rak dari daftar produk yang sama dengan yang dipakai kasir, jadi harga di rak dan di layar selalu sama. Jumlah label tiap produk bisa diatur, jadi produk yang dipajang lebih banyak dicetak lebih banyak.",
+  s2h:"PIN pemilik", s2p:"PIN membuat area khusus pemilik, yaitu laporan, pengaturan, dan hutang, tetap tertutup dari layar kasir sehari-hari.",
   s3h:"Ekspor &amp; backup", s3p:"Data penjualan dan stok bisa diekspor dan di-backup, jadi catatan warung tidak pernah terkunci di satu layar.",
   howEyebrow:"Di meja kasir", howH2:"Dari barang masuk sampai kas ditutup",
   step1n:"Pertama", step1h:"Masukkan barangnya", step1p:"Pindai barcode atau ketuk produknya. Periksa keranjang sebelum pembayaran.",
-  step2n:"Kedua", step2h:"Terima pembayaran", step2p:"Tunai dihitung beserta kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.",
+  step2n:"Kedua", step2h:"Terima pembayaran", step2p:"Tombol uang cepat menghitung kembaliannya. QRIS, e-wallet, dan transfer dicatat sebagai cara pembayaran.",
   step3n:"Terakhir", step3h:"Baca hasil harinya", step3p:"Stok, laba, dan kas berubah bersamaan. Tutup kas, lalu lihat ringkasan hari itu dalam satu laporan.",
   galEyebrow:"Layar aplikasi", galH2:"Layar-layarnya",
   g1:"Kasir di HP", g2:"Keranjang, diperiksa sebelum pembayaran", g3:"Laporan laba", g4:"Laporan tetap di balik PIN",
@@ -391,7 +483,7 @@ id: {
   q1:"Bisa dipakai menjalankan warung sungguhan sekarang?",
   a1:"Belum. Ini demo untuk dicoba, bukan produk yang dijual untuk menjalankan warung sungguhan. Demonya menunjukkan cara kasir ini bekerja, dengan produk dan penjualan contoh.",
   q2:"Perlu internet?",
-  a2:"Demo ini jalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.",
+  a2:"Demo ini berjalan di browser. Versi untuk dipakai warung tiap hari harus tetap bisa jualan saat koneksi putus. Itu salah satu hal yang masih harus dibuktikan sebelum rilis sungguhan.",
   q3:"Pembayaran QRIS, e-wallet, atau transfer diproses di sini?",
   a3:"Tidak. Pembayaran itu dicatat, bukan diproses. Pembeli membayar lewat aplikasi atau banknya sendiri, Kasir hanya mencatat caranya supaya catatan hari itu cocok.",
   q4:"Hutang pembeli bekerja bagaimana?",
@@ -405,7 +497,7 @@ id: {
   footer:"Kasir Warung Kelontong, proyek nalarlab, Desember 2026. Belum ada yang dijual."
 },
 en: {
-  _title:"Kasir Warung Kelontong, landing page",
+  _title:"Kasir Warung Kelontong: point of sale for Indonesian grocery stalls",
   _desc:"A point-of-sale demo for Indonesian grocery stalls: clear stock, visible profit, tidy cash.",
   ariaNav:"Main", ariaLang:"Choose language", ariaProof:"What is in the demo", ariaHome:"Back to the nalarlab homepage", footerHome:"Back to nalarlab",
   ariaLedger:"Diagram of a till closing: opening count plus cash sales gives the expected cash; the counted cash is compared with it, and any gap is shown",
@@ -431,8 +523,8 @@ en: {
   f1p2:"Cash, QRIS, e-wallet, and bank transfer can be chosen at checkout. QRIS, e-wallet, and transfer payments are <strong>recorded, not processed</strong>. The app notes how the customer paid; it does not move the money.",
   f1cap:"The same till, on a phone.", altF1:"The till on a phone, with product tiles, prices, and stock counts",
   f2tag:"Stock &amp; shopping", f2h:"Know what is running low",
-  f2p1:"Stock counts update as items sell. Low items surface on a shopping list, so restocking starts from facts instead of memory.",
-  f2p2:"The shelves have a number too: what the stock on them is worth, category by category.",
+  f2p1:"Stock counts update as items sell. Each product has its own minimum stock level, 10 by default. Once stock reaches that level, the product lands on the shopping list, so restocking starts from facts instead of memory.",
+  f2p2:"The stock on the shelves has a value too, shown category by category.",
   f2cap:"Stock value by category, and what to buy next.",
   altF2:"Stock and shopping screen showing the value of stock on the shelves, by category",
   f3tag:"Profit reports", f3h:"See what the shop earned",
@@ -451,16 +543,38 @@ en: {
   f5tag:"Customer credit", f5h:"Hutang is off by default",
   f5p:"Credit is unhealthy for a small shop, so <em>hutang</em> starts switched off. Every sale is paid in full until the owner decides otherwise.",
   f5rule:"<strong>If the owner switches it on:</strong> only the owner can, the limit is <strong>Rp 50,000</strong>, and no new credit opens while an old balance is still unpaid. Reminders are sent manually, never automatically.",
-  f5cap:"Shown switched on by the owner. It arrives off.",
+  f5cap:"Shown switched on by the owner. Off by default.",
   altF5:"Customer credit screen, shown switched on, with the Rp 50,000 limit and the outstanding balance",
-  s1h:"Price labels", s1p:"Print shelf labels from the same product list the till uses, so shelf and screen agree.",
-  s2h:"Staff PIN", s2p:"A PIN keeps owner-only areas (reports, settings, credit) away from the everyday till screen.",
+  exampleTag:"Example",
+  ariaPaket:"Example Paket Cepat panel: a Rp 36,500 total, exact-amount and Rp 5,000 to Rp 100,000 quick cash buttons, cash rounding switched off, and a WhatsApp receipt button pressed manually",
+  paketHead:"Paket Cepat", payTotalLabel:"Total", payCashLabel:"Cash from the customer",
+  cashExact:"Exact", cash5:"Rp 5,000", cash10:"Rp 10,000", cash20:"Rp 20,000", cash50:"Rp 50,000", cash100:"Rp 100,000",
+  roundLabel:"Cash rounding to Rp 100 / Rp 500", roundState:"Off, unless the owner switches it on",
+  waLabel:"Send receipt via WhatsApp", waSub:"Pressed manually by the owner",
+  paketTag:"Paket Cepat (quick checkout)", paketH:"Cash payment, without the slow counting",
+  paketP1:"Quick cash buttons carry the notes customers usually hand over, from Rp 5,000 to Rp 100,000, plus an exact-amount button. Tap the note, and the change is worked out straight away.",
+  paketP2:"Cash rounding to Rp 100 or Rp 500 can be switched on by the owner if that is how the shop trades. It is off by default, so totals never change on their own.",
+  paketP3:"The WhatsApp receipt is manual too. The app prepares the receipt, the owner presses send. Nothing is ever sent by itself.",
+  ariaCurah:"Example product list: loose rice at 1.5 kg and 2.5 kg is weighed, while packaged oil, sugar, and flour are their own products. Only rice is sold loose",
+  curahTag:"Loose rice (beras curah)", curahH:"Rice is weighed, the rest stays packaged",
+  curahP1:"Rice is the only thing sold loose, <em>curah</em>. A customer can ask for 1.5 kg or 2.5 kg; the price comes from the per-kilo rate, and stock falls by the amount weighed.",
+  curahP2:"Oil, sugar, and flour stay packaged. Each pack size is its own product, so its stock and price stay clear per pack, never mixed up with the scales.",
+  curahHead:"Loose &amp; packaged",
+  c1b:"Loose rice 1.5 kg", c2b:"Loose rice 2.5 kg", cWeighed:"weighed",
+  c3b:"Packaged oil 1 L", c4b:"Packaged sugar 1 kg", c5b:"Packaged flour 1 kg", cOwn:"its own product",
+  cTotal:"Only rice is sold loose", cTotalSub:"the rest is per pack",
+  q7:"Can rice be bought loose? What about oil and sugar?",
+  a7:"Rice can, weighed by the kilo, 1.5 kg or 2.5 kg for example. Oil, sugar, and flour are not sold loose. They are sold per pack, and each pack size is recorded as its own product.",
+  q8:"How do cash rounding and the WhatsApp receipt work?",
+  a8:"Rounding to Rp 100 or Rp 500 is off by default, and only the owner can switch it on. The WhatsApp receipt is prepared by the app, then the owner presses send. Nothing goes out automatically.",
+  s1h:"Price labels", s1p:"Print shelf labels from the same product list the till uses, so shelf and screen agree. How many labels each product gets can be set per item, so products displayed in greater numbers get more labels.",
+  s2h:"Owner PIN", s2p:"A PIN keeps owner-only areas (reports, settings, credit) away from the everyday till screen.",
   s3h:"Export &amp; backup", s3p:"Sales and stock data can be exported and backed up, so the shop’s records are never trapped in one screen.",
   howEyebrow:"At the counter", howH2:"From items in to till closed",
   step1n:"First", step1h:"Add the items", step1p:"Scan the barcode or tap the product. Check the cart before payment.",
-  step2n:"Then", step2h:"Take payment", step2p:"Cash is counted with change. QRIS, e-wallet, and transfer are recorded as the payment method.",
+  step2n:"Then", step2h:"Take payment", step2p:"Quick cash buttons work out the change. QRIS, e-wallet, and transfer are recorded as the payment method.",
   step3n:"At close", step3h:"Read the day", step3p:"Stock, profit, and cash update together. Close the till and see the day in one report.",
-  galEyebrow:"Layar aplikasis", galH2:"Screens from the app",
+  galEyebrow:"App screens", galH2:"Screens from the app",
   g1:"The till on a phone", g2:"The cart, checked before payment", g3:"Profit report", g4:"Reports stay behind the PIN",
   altG1:"Mobile till screen", altG2:"Cart review before payment, totalling Rp 36,500",
   altG3:"Profit report on a phone", altG4:"Locked report screen asking for the owner PIN",

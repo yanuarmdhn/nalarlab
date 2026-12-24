@@ -52,11 +52,14 @@ var KATALOG = [
 ["Minyak kayu putih 30 ml","Perawatan","botol",12000,9500,7,"kayu-putih"]
 ];
 var METODE = [["tunai","Tunai"],["qris","QRIS"],["ewallet","E-wallet"],["transfer","Transfer"]];
-function namaMetode(m){ if (m==="tunai") return L("Tunai","Cash"); for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return m; }
+function metodeValid(m){ for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return true; return false; }
+/* Daftar putih: metode di luar METODE tidak pernah ditampilkan apa
+   adanya, jadi string jahat di data tidak bisa jadi HTML. */
+function namaMetode(m){ if (m==="tunai") return L("Tunai","Cash"); for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return L("Lainnya","Other"); }
 function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function cleanName(v){ return String(v||"").trim().replace(/\s+/g," "); }
-function normName(v){ return cleanName(v).toLowerCase(); }
+function cleanName(v){ return String(v||"").trim().replace(/\s+/g," ").slice(0,60); }
+function normName(v){ return cleanName(v).toLowerCase().replace(/[.,\s]+$/,""); }
 function awalHari(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
 function tgl(ts){ return new Date(ts).toLocaleDateString(LANG==="en"?"en-GB":"id-ID",{day:"numeric",month:"short",year:"numeric"}); }
 function tglJam(ts){ return tgl(ts)+" · "+new Date(ts).toLocaleTimeString(LANG==="en"?"en-GB":"id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":"); }
@@ -77,7 +80,7 @@ function barisDari(p,qty){ return {pid:p.id,nm:p.nm,unit:p.unit,price:p.price,co
 
 
 "use strict";
-/* Kasir Warung Kelontong — demo statis.
+/* Kasir Warung Kelontong — demo statis, versi preview.
    Semua data contoh hidup di browser pengunjung. Tidak ada server,
    tidak ada pembayaran yang diproses. Aturan warungnya sama dengan
    aplikasi aslinya: hutang pelanggan mati secara bawaan dan hanya
@@ -85,13 +88,13 @@ function barisDari(p,qty){ return {pid:p.id,nm:p.nm,unit:p.unit,price:p.price,co
    maksimal Rp 50.000 dan satu hutang belum lunas per pelanggan.
    Diskon kasir maksimal 20%, keranjang
    dibatasi stok, dan transaksi yang sudah dibayar tidak dibatalkan.
-   Demo ini mencakup Paket Cepat (tombol nominal tunai,
+   Preview ini menambahkan Paket Cepat (tombol nominal tunai,
    pembulatan tunai pilihan pemilik yang mati secara bawaan, struk
    WhatsApp yang dikirim manual, stok minimum per barang), jumlah
    label harga per barang, dan beras curah yang ditimbang. Minyak,
    gula, dan tepung tetap dijual per kemasan sebagai barang terpisah. */
 
-var HUTANG_MAX = 50000, DISKON_MAX = 20, KUNCI = "kasir-warung-demo-v3";
+var HUTANG_MAX = 50000, DISKON_MAX = 20, KUNCI = "kasir-warung-demo-v4";
 var MIN_STOK_BAWAAN = 10, LABEL_MAKS = 500;
 
 /* Ilustrasi kemasan per ukuran: gambar dasarnya sama, tulisan
@@ -160,7 +163,10 @@ var KATALOG = [
 ["Minyak kayu putih 30 ml","Perawatan","botol",12000,9500,7,"kayu-putih"]
 ];
 var METODE = [["tunai","Tunai"],["qris","QRIS"],["ewallet","E-wallet"],["transfer","Transfer"]];
-function namaMetode(m){ if (m==="tunai") return L("Tunai","Cash"); for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return m; }
+function metodeValid(m){ for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return true; return false; }
+/* Daftar putih: metode di luar METODE tidak pernah ditampilkan apa
+   adanya, jadi string jahat di data tidak bisa jadi HTML. */
+function namaMetode(m){ if (m==="tunai") return L("Tunai","Cash"); for (var i=0;i<METODE.length;i++) if (METODE[i][0]===m) return METODE[i][1]; return L("Lainnya","Other"); }
 function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
 /* Jumlah barang: utuh untuk kemasan, pecahan kg untuk beras curah.
    Ditulis dengan koma desimal, misalnya 1,5. */
@@ -218,8 +224,8 @@ function olahInputDigit(e, lama, maks, uang){
   return digits;
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function cleanName(v){ return String(v||"").trim().replace(/\s+/g," "); }
-function normName(v){ return cleanName(v).toLowerCase(); }
+function cleanName(v){ return String(v||"").trim().replace(/\s+/g," ").slice(0,60); }
+function normName(v){ return cleanName(v).toLowerCase().replace(/[.,\s]+$/,""); }
 function awalHari(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
 function tgl(ts){ return new Date(ts).toLocaleDateString(LANG==="en"?"en-GB":"id-ID",{day:"numeric",month:"short",year:"numeric"}); }
 function tglJam(ts){ return tgl(ts)+" · "+new Date(ts).toLocaleTimeString(LANG==="en"?"en-GB":"id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":"); }
@@ -298,26 +304,135 @@ function dataContoh(){
 }
 
 /* ---------- simpan di browser pengunjung ---------- */
+/* Data di browser pengunjung tidak dipercaya begitu saja. Bentuk
+   tiap field diperiksa saat dimuat; satu saja meleset, seluruhnya
+   dibuang dan demo mulai lagi dari data contoh yang bersih, bukan
+   berhenti di tengah jalan sebelum tombol Reset sempat tampil.
+   Field lama yang belum ada (pengaturan, opname, stok minimum)
+   diisi bawaannya seperti migrasi sebelumnya. */
+var OPNAME_MAKS=100000, UANG_MAKS=1000000000000;
+function angkaDi(v,min,maks){ return typeof v==="number"&&isFinite(v)&&v>=min&&v<=maks; }
+function idValid(v){ return angkaDi(v,1,1000000000)&&Math.round(v)===v; }
+function teksDi(v,maks){ return typeof v==="string"&&v.length>0&&v.length<=maks; }
+function tsValid(v,maksDepan){ return angkaDi(v,946684800000,Date.now()+maksDepan); }
+function artValid(v){ return typeof v==="string"&&typeof ART!=="undefined"
+  &&Object.prototype.hasOwnProperty.call(ART,v)&&typeof ART[v]==="string"; }
+function dataBersih(d){
+  if (!d||typeof d!=="object"||Array.isArray(d)) return null;
+  if (!Array.isArray(d.produk)||!d.produk.length||d.produk.length>500) return null;
+  if (!Array.isArray(d.txs)||d.txs.length>10000) return null;
+  var produk=[], idProduk=new Set();
+  for (var i=0;i<d.produk.length;i++){
+    var pr=d.produk[i];
+    if (!pr||typeof pr!=="object"||!idValid(pr.id)||idProduk.has(pr.id)) return null;
+    if (!teksDi(pr.nm,120)||!teksDi(pr.cat,40)||!teksDi(pr.unit,30)) return null;
+    if (!angkaDi(pr.price,0,100000000)||!angkaDi(pr.cost,0,100000000)) return null;
+    if (!angkaDi(pr.stock,0,OPNAME_MAKS)) return null;
+    if (pr.minStok!=null&&!angkaDi(pr.minStok,0,999)) return null;
+    if (pr.curah!=null&&typeof pr.curah!=="boolean") return null;
+    idProduk.add(pr.id);
+    produk.push({id:pr.id,nm:pr.nm,cat:pr.cat,unit:pr.unit,price:pr.price,cost:pr.cost,
+      stock:pr.stock,art:artValid(pr.art)?pr.art:"paket",
+      minStok:pr.minStok==null?MIN_STOK_BAWAAN:Math.round(pr.minStok),
+      curah:pr.curah==null?(i===0):pr.curah,
+      kode:teksDi(pr.kode,30)?pr.kode:"WRG-"+String(pr.id).padStart(4,"0")});
+  }
+  var txs=[], idTx=new Set(), maksId=0;
+  for (var j=0;j<d.txs.length;j++){
+    var t=d.txs[j];
+    if (!t||typeof t!=="object"||!idValid(t.id)||idTx.has(t.id)) return null;
+    if (!tsValid(t.ts,366*86400000)||!metodeValid(t.method)) return null;
+    if (!Array.isArray(t.items)||!t.items.length||t.items.length>500) return null;
+    if (!angkaDi(t.subtotal,0,UANG_MAKS)||!angkaDi(t.discPct,0,DISKON_MAX)
+      ||!angkaDi(t.discAmt,0,UANG_MAKS)||!angkaDi(t.total,0,UANG_MAKS)
+      ||t.total>t.subtotal+1||!angkaDi(t.paidNow,0,UANG_MAKS)) return null;
+    if (t.customer!=null&&!(typeof t.customer==="string"&&t.customer.length<=60)) return null;
+    if (t.cashGiven!=null&&!angkaDi(t.cashGiven,0,UANG_MAKS)) return null;
+    if (t.change!=null&&!angkaDi(t.change,0,UANG_MAKS)) return null;
+    if (t.pembulatan!=null&&!angkaDi(t.pembulatan,-500,500)) return null;
+    if (t.totalDibayar!=null&&!angkaDi(t.totalDibayar,0,UANG_MAKS)) return null;
+    var items=[];
+    for (var k=0;k<t.items.length;k++){
+      var b=t.items[k];
+      if (!b||typeof b!=="object"||!idValid(b.pid)||!teksDi(b.nm,120)||!teksDi(b.unit,30)) return null;
+      if (!angkaDi(b.price,0,100000000)||!angkaDi(b.cost,0,100000000)
+        ||!angkaDi(b.qty,0.000001,OPNAME_MAKS)) return null;
+      if (b.curah!=null&&typeof b.curah!=="boolean") return null;
+      items.push({pid:b.pid,nm:b.nm,unit:b.unit,price:b.price,cost:b.cost,qty:b.qty,
+        art:artValid(b.art)?b.art:"paket",curah:!!b.curah});
+    }
+    var hutang=null;
+    if (t.hutang!=null){
+      var hu=t.hutang;
+      if (!hu||typeof hu!=="object"||!angkaDi(hu.awal,0,HUTANG_MAX)
+        ||!angkaDi(hu.sisa,0,HUTANG_MAX)||hu.sisa>hu.awal+1
+        ||!tsValid(hu.jatuhTempo,366*86400000)||!Array.isArray(hu.payments)
+        ||hu.payments.length>1000) return null;
+      var payments=[], dibayarCicil=0;
+      for (var m=0;m<hu.payments.length;m++){
+        var pay=hu.payments[m];
+        if (!pay||typeof pay!=="object"||!tsValid(pay.ts,366*86400000)
+          ||!angkaDi(pay.amt,0.000001,UANG_MAKS)||!metodeValid(pay.method)) return null;
+        dibayarCicil+=pay.amt;
+        payments.push({ts:pay.ts,amt:pay.amt,method:pay.method});
+      }
+      if (Math.abs(hu.awal-dibayarCicil-hu.sisa)>1) return null;
+      hutang={awal:hu.awal,sisa:hu.sisa,jatuhTempo:hu.jatuhTempo,payments:payments};
+    }
+    idTx.add(t.id); if (t.id>maksId) maksId=t.id;
+    txs.push({id:t.id,ts:t.ts,items:items,subtotal:t.subtotal,discPct:t.discPct,
+      discAmt:t.discAmt,total:t.total,method:t.method,paidNow:t.paidNow,
+      customer:t.customer==null?null:cleanName(t.customer),hutang:hutang,
+      cashGiven:t.cashGiven==null?null:t.cashGiven,
+      change:t.change==null?null:t.change,
+      pembulatan:t.pembulatan==null?0:t.pembulatan,
+      totalDibayar:t.totalDibayar==null?t.total:t.totalDibayar});
+  }
+  var opname=[], maksOp=0;
+  if (d.opname!=null){
+    if (!Array.isArray(d.opname)||d.opname.length>24) return null;
+    for (var n=0;n<d.opname.length;n++){
+      var o=d.opname[n];
+      if (!o||typeof o!=="object"||!idValid(o.id)||!tsValid(o.ts,366*86400000)) return null;
+      if (!Array.isArray(o.items)||o.items.length>500) return null;
+      if (!angkaDi(o.cocok,0,500)||!angkaDi(o.kurang,0,500)||!angkaDi(o.lebih,0,500)
+        ||!angkaDi(o.susut,0,UANG_MAKS)||!angkaDi(o.lebihNilai,0,UANG_MAKS)
+        ||!angkaDi(o.bersih,-UANG_MAKS,UANG_MAKS)) return null;
+      var oItems=[];
+      for (var q=0;q<o.items.length;q++){
+        var r=o.items[q];
+        if (!r||typeof r!=="object"||!idValid(r.pid)||!teksDi(r.nm,120)||!teksDi(r.unit,30)) return null;
+        if (!angkaDi(r.catatan,0,OPNAME_MAKS)||!angkaDi(r.fisik,0,OPNAME_MAKS)
+          ||!angkaDi(r.selisih,-OPNAME_MAKS,OPNAME_MAKS)
+          ||!angkaDi(r.modal,0,100000000)||!angkaDi(r.nilai,-UANG_MAKS,UANG_MAKS)) return null;
+        if (["cocok","kurang","lebih","belum"].indexOf(r.status)<0) return null;
+        oItems.push({pid:r.pid,nm:r.nm,unit:r.unit,curah:!!r.curah,catatan:r.catatan,
+          fisik:r.fisik,selisih:r.selisih,modal:r.modal,nilai:r.nilai,status:r.status});
+      }
+      if (o.id>maksOp) maksOp=o.id;
+      opname.push({id:o.id,ts:o.ts,items:oItems,cocok:o.cocok,kurang:o.kurang,
+        lebih:o.lebih,susut:o.susut,lebihNilai:o.lebihNilai,bersih:o.bersih});
+    }
+  }
+  var pengaturan={hutang:false,pembulatan:0};
+  if (d.pengaturan!=null){
+    if (typeof d.pengaturan!=="object") return null;
+    if (d.pengaturan.hutang!=null&&typeof d.pengaturan.hutang!=="boolean") return null;
+    pengaturan.hutang=!!d.pengaturan.hutang;
+    pengaturan.pembulatan=[0,100,500].indexOf(d.pengaturan.pembulatan)>=0?d.pengaturan.pembulatan:0;
+  }
+  return {produk:produk,txs:txs,
+    nextId:idValid(d.nextId)&&d.nextId>maksId?d.nextId:maksId+1,
+    opname:opname,
+    nextOpnameId:idValid(d.nextOpnameId)&&d.nextOpnameId>maksOp?d.nextOpnameId:maksOp+1,
+    pengaturan:pengaturan};
+}
 var memori=null;
 function muat(){
-  try{ var s=localStorage.getItem(KUNCI); if (s){ var d=JSON.parse(s);
-    if (d && d.produk && d.txs){
-      /* Data demo lama belum punya pengaturan: hutang dan pembulatan
-         dianggap mati. Sisa hutang lama tidak dihapus dan tetap
-         bisa ditagih. Stok minimum yang belum ada diisi bawaannya. */
-      if (!Array.isArray(d.opname)) d.opname=[];
-      if (!(d.nextOpnameId>=1)) d.nextOpnameId=d.opname.length+1;
-      if (!d.pengaturan) d.pengaturan={hutang:false,pembulatan:0};
-      if (typeof d.pengaturan.hutang!=="boolean") d.pengaturan.hutang=false;
-      if ([0,100,500].indexOf(d.pengaturan.pembulatan)<0) d.pengaturan.pembulatan=0;
-      d.produk.forEach(function(p,i){
-        if (typeof p.minStok!=="number") p.minStok=MIN_STOK_BAWAAN;
-        if (typeof p.curah!=="boolean") p.curah=(i===0);
-        if (!p.kode) p.kode="WRG-"+String(p.id).padStart(4,"0");
-      });
-      simpan(d);
-      return d;
-    } } }catch(e){}
+  try{ var s=localStorage.getItem(KUNCI);
+    if (s){ var bersih=dataBersih(JSON.parse(s));
+      if (bersih){ simpan(bersih); return bersih; } }
+  }catch(e){}
   if (memori) return memori;
   var d=dataContoh(); simpan(d); return d;
 }
@@ -352,8 +467,11 @@ function aturPembulatan(v){
 }
 function totalDibulatkan(total){
   var langkah=langkahPembulatan();
-  if (!langkah || !(total>0)) return total;
-  return Math.max(langkah, Math.round(total/langkah)*langkah);
+  if (!langkah || !isFinite(total) || !(total>0)) return total;
+  var hasil=Math.round(total/langkah)*langkah;
+  /* Terdekat sungguhan: total sangat kecil tidak melonjak satu
+     langkah penuh, dan tidak dibulatkan jadi gratis. */
+  return hasil>0?hasil:total;
 }
 function minStok(p){ return typeof p.minStok==="number"?p.minStok:MIN_STOK_BAWAAN; }
 function stokMenipis(p){ return p.stock<=minStok(p); }
@@ -371,10 +489,19 @@ function ringkas(txs){
 /* Satu pintu checkout. Kalau ada aturan yang dilanggar, tidak ada
    transaksi yang dibuat dan stok tidak berkurang. */
 function checkout(o){
+  if (!o||typeof o!=="object"||!o.cart||typeof o.cart!=="object")
+    return {error:trText("Keranjangnya masih kosong.")};
+  if (!metodeValid(o.method))
+    return {error:trText("Cara bayar itu tidak dikenal. Pilih Tunai, QRIS, E-wallet, atau Transfer.")};
+  if (o.mode!=="lunas"&&o.mode!=="hutang")
+    return {error:trText("Cara bayar itu tidak dikenal. Pilih Tunai, QRIS, E-wallet, atau Transfer.")};
   var baris=[];
   for (var pid in o.cart){
     var p=produk(+pid), qty=o.cart[pid];
-    if (!p || qty<=0) continue;
+    if (!p) continue;
+    if (!isFinite(qty)||qty>OPNAME_MAKS)
+      return {error:trText("Jumlah barang di keranjang tidak masuk akal. Periksa lagi jumlahnya.")};
+    if (qty<=0) continue;
     if (p.curah){
       qty=bulatkan2(qty);
       if (qty<0.1) return {error:trText(p.nm+" ditimbang mulai 0,1 kg. Tambah sedikit lagi, atau keluarkan dari keranjang.")};
@@ -385,7 +512,7 @@ function checkout(o){
     baris.push(barisDari(p,qty));
   }
   if (!baris.length) return {error:trText("Keranjangnya masih kosong.")};
-  if (!(o.discPct>=0) || o.discPct>DISKON_MAX)
+  if (!isFinite(o.discPct) || !(o.discPct>=0) || o.discPct>DISKON_MAX)
     return {error:trText("Diskon kasir maksimal "+DISKON_MAX+"%. Diskon lebih besar butuh PIN pemilik di aplikasi aslinya.")};
   var tx=buatTx(DB.nextId, Date.now(), baris, o.discPct||0, {method:o.method});
   if (tx.total<=0) return {error:trText("Total belanja tidak boleh nol.")};
@@ -395,6 +522,7 @@ function checkout(o){
       return {error:trText("Hutang pelanggan sedang dimatikan. Pemilik warung bisa menyalakannya di Pengaturan demo; selama mati, belanja harus dibayar lunas.")};
     var nama=cleanName(o.customer);
     if (!nama) return {error:trText("Isi dulu nama pelanggannya, supaya hutangnya tercatat atas nama siapa.")};
+    if (o.paidNow!=null&&!isFinite(o.paidNow)) return {error:trText("Jumlah yang dibayar sekarang tidak masuk akal. Periksa lagi angkanya.")};
     var dibayar=Math.max(0, Math.round(o.paidNow||0));
     if (dibayar>=tx.total) return {error:trText("Yang dibayar sekarang sudah menutup total belanja. Pakai Bayar lunas saja.")};
     var sisa=tx.total-dibayar;
@@ -403,10 +531,15 @@ function checkout(o){
     var lama=hutangAktif(nama);
     if (lama)
       return {error:trText(nama+" masih punya hutang "+rp(lama.hutang.sisa)+" yang belum lunas (jatuh tempo "+tgl(lama.hutang.jatuhTempo)+"). Lunasi dulu yang lama, baru bisa hutang lagi.")};
-    if (!o.jatuhTempo) return {error:trText("Pilih dulu tanggal jatuh temponya.")};
+    if (!o.jatuhTempo||!isFinite(o.jatuhTempo)) return {error:trText("Pilih dulu tanggal jatuh temponya.")};
+    if (awalHari(o.jatuhTempo)<awalHari(Date.now()))
+      return {error:trText("Tanggal jatuh temponya sudah lewat. Pilih tanggal hari ini atau sesudahnya.")};
+    if (awalHari(o.jatuhTempo)>awalHari(Date.now()+90*86400000))
+      return {error:trText("Jatuh tempo hutang paling jauh 90 hari. Pilih tanggal yang lebih dekat.")};
     tx.customer=nama; tx.paidNow=dibayar;
     tx.hutang={awal:sisa,sisa:sisa,jatuhTempo:awalHari(o.jatuhTempo),payments:[]};
     if (dibayar>0 && o.method==="tunai" && o.cashGiven!=null && o.cashGiven!==""){
+      if (!isFinite(+o.cashGiven)||+o.cashGiven>UANG_MAKS) return {error:trText("Uang yang diterima tidak masuk akal. Periksa lagi angkanya.")};
       if (+o.cashGiven<dibayar) return {error:trText("Uang yang diterima kurang dari yang dibayar sekarang ("+rp(dibayar)+").")};
       tx.cashGiven=+o.cashGiven; tx.change=tx.cashGiven-dibayar;
     }
@@ -420,6 +553,8 @@ function checkout(o){
       tx.pembulatan=tx.totalDibayar-tx.total;
       tx.paidNow=tx.totalDibayar;
       var g=+o.cashGiven;
+      if (!isFinite(g)||g>UANG_MAKS)
+        return {error:trText("Uang yang diterima tidak masuk akal. Periksa lagi angkanya.")};
       if (!g || g<tx.totalDibayar)
         return {error:trText("Uang yang diterima masih kurang. Yang harus dibayar "+rp(tx.totalDibayar)
           +(tx.pembulatan?" (total "+rp(tx.total)+" dibulatkan tunai)":"")+".")};
@@ -431,6 +566,10 @@ function checkout(o){
   return {tx:tx};
 }
 function bayarCicilan(txId, amt, method){
+  if (!metodeValid(method))
+    return {error:trText("Cara bayar itu tidak dikenal. Pilih Tunai, QRIS, E-wallet, atau Transfer.")};
+  if (!isFinite(+amt)||+amt>UANG_MAKS)
+    return {error:trText("Jumlah pembayarannya tidak masuk akal. Periksa lagi angkanya.")};
   var tx=null; DB.txs.forEach(function(t){ if (t.id===txId) tx=t; });
   if (!tx || !tx.hutang || tx.hutang.sisa<=0) return {error:trText("Hutang ini sudah lunas.")};
   amt=Math.round(+amt||0);
@@ -476,11 +615,20 @@ function selisihOpname(hitung){
   });
   return t;
 }
+/* Angka fisik yang jauh melampaui catatan hampir selalu salah
+   ketik (nol kebanyakan). Bukan dilarang, tapi persetujuannya
+   minta ketukan kedua sesudah peringatan, supaya stok tidak
+   tertimpa angka yang tidak disengaja. */
+function opnameJanggal(t){
+  return t.rows.filter(function(r){ return isFinite(r.fisik)&&r.fisik>50&&r.fisik>r.catatan*5+50; });
+}
 function setujuiOpname(hitung){
   for (var i=0;i<DB.produk.length;i++){
     var p=DB.produk[i], v=hitung?hitung[p.id]:null;
     if (v===""||v==null||!isFinite(+v)||+v<0)
       return {error:trText(p.nm+" belum terhitung. Selesaikan dulu hitungan raknya.")};
+    if (+v>OPNAME_MAKS)
+      return {error:trText(p.nm+" terhitung "+fmtQty(+v)+" "+p.unit+", itu di luar batas wajar rak warung. Periksa lagi hitungannya.")};
     if (!p.curah && +v!==Math.round(+v))
       return {error:trText(p.nm+" dihitung per "+p.unit+" utuh, tidak bisa pecahan.")};
   }
@@ -648,6 +796,23 @@ var TR={
 "Kembali ke situs nalarlab":"Back to the nalarlab site",
 "Demo portofolio nalarlab":"nalarlab portfolio demo",
 "Pengaturan demo":"Demo settings",
+"Cara bayar itu tidak dikenal. Pilih Tunai, QRIS, E-wallet, atau Transfer.":
+"That way of paying is not one of the choices. Pick Cash, QRIS, E-wallet, or Transfer.",
+"Jumlah barang di keranjang tidak masuk akal. Periksa lagi jumlahnya.":
+"A quantity in the cart does not make sense. Check the amounts again.",
+"Jumlah yang dibayar sekarang tidak masuk akal. Periksa lagi angkanya.":
+"The amount being paid now does not make sense. Check the number again.",
+"Tanggal jatuh temponya sudah lewat. Pilih tanggal hari ini atau sesudahnya.":
+"That due date has already passed. Pick today or a later date.",
+"Jatuh tempo hutang paling jauh 90 hari. Pilih tanggal yang lebih dekat.":
+"Hutang can be due at most 90 days out. Pick a nearer date.",
+"Uang yang diterima tidak masuk akal. Periksa lagi angkanya.":
+"The cash handed over does not make sense. Check the number again.",
+"Jumlah pembayarannya tidak masuk akal. Periksa lagi angkanya.":
+"That payment amount does not make sense. Check the number again.",
+"Angkanya jauh dari catatan, ketuk lagi kalau yakin":
+"Those numbers are far from the records, tap again if you are sure",
+"Lainnya":"Other",
 "Kasir":"Checkout","Riwayat":"History","Produk":"Products","Laporan":"Reports",
 "Ini demo, silakan dicoba sebebasnya.":"This is a demo. Poke around as much as you like.",
 "Barang, harga, dan nama pelanggan di sini hanya untuk demo. Perubahanmu tersimpan di browser ini saja, tidak dikirim ke mana pun, dan tombol Reset demo mengembalikan semuanya seperti awal. Yang bisa dicoba di demo ini: tombol nominal tunai cepat, pembulatan tunai pilihan pemilik, struk WhatsApp manual, stok minimum per barang, jumlah label harga per barang, beras curah yang ditimbang, dan stok opname hitung buta di menu Produk yang membaca stok demo yang sama. Hutang pelanggan dan pembulatan tunai mati secara bawaan; pemilik bisa menyalakannya di Pengaturan demo.":

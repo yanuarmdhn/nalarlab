@@ -1,3 +1,109 @@
+function barisHutang(t){
+  if (!t.hutang) return [];
+  var rows=[], cicil=t.hutang.payments.reduce(function(s,p){ return s+p.amt; },0);
+  if (t.paidNow>0) rows.push([L("Dibayar (","Paid (")+namaMetode(t.method)+")", rp(t.paidNow), false]);
+  if (t.cashGiven){ rows.push([L("Uang diterima","Cash handed over"), rp(t.cashGiven), false]); rows.push([L("Kembalian","Change"), rp(t.change), false]); }
+  rows.push(["Hutang", rp(t.hutang.awal), false]);
+  if (cicil>0) rows.push([L("Sudah dicicil","Instalments paid"), rp(cicil), false]);
+  rows.push([t.hutang.sisa===0?L("Hutang lunas","Hutang settled"):L("Sisa hutang","Hutang left"), rp(t.hutang.sisa), true]);
+  return rows;
+}
+function teksStruk(t){
+  var S=[], w=32;
+  function garis(c){ return new Array(w+1).join(c||"-"); }
+  function dua(a,b){ a=String(a); b=String(b); var s=w-a.length-b.length; return s>0?a+new Array(s+1).join(" ")+b:a+"\n"+new Array(Math.max(w-b.length,0)+1).join(" ")+b; }
+  S.push("      WARUNG KELONTONG");
+  S.push(L("        struk demo","       demo receipt"));
+  S.push(garis("="));
+  S.push(dua("No. #"+t.id, tglJam(t.ts).replace(" · "," ")));
+  if (t.customer) S.push(L("Pelanggan: ","Customer: ")+t.customer);
+  S.push(garis());
+  t.items.forEach(function(b){
+    S.push(namaTampil(b.nm));
+    S.push(dua("  "+fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
+  });
+  S.push(garis());
+  S.push(dua("Subtotal", rp(t.subtotal)));
+  if (t.discAmt) S.push(dua(L("Diskon ","Discount ")+t.discPct+"%", "-"+rp(t.discAmt)));
+  S.push(dua("TOTAL", rp(t.total)));
+  if (t.hutang){
+    barisHutang(t).forEach(function(r){ S.push(dua(r[2]?r[0].toUpperCase():r[0], r[1])); });
+    S.push(L("Jatuh tempo: ","Due: ")+tgl(t.hutang.jatuhTempo));
+  } else {
+    if (t.pembulatan){
+      S.push(dua(L("Pembulatan tunai","Cash rounding"), (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
+      S.push(dua(L("Total dibayar","Total paid"), rp(t.totalDibayar)));
+    }
+    S.push(dua(L("Bayar (","Paid (")+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
+    if (t.change!=null) S.push(dua(L("Kembalian","Change"), rp(t.change)));
+    if (t.method!=="tunai") S.push(L("(dicatat di kasir)","(recorded at checkout)"));
+  }
+  S.push(garis("="));
+  S.push(L("   Terima kasih, sehat selalu.","     Thank you, stay well."));
+  return S.join("\n");
+}
+
+/* Struk PDF seukuran kertas thermal, hitam putih, dibuat langsung di
+   browser pengunjung: teks Courier tanpa pustaka, sama caranya dengan
+   aplikasi aslinya. Demo ini tidak tersambung ke printer, jadi
+   file-nya dicetak dari HP atau aplikasi printer pemilik warung. */
+function asciiStruk(v){
+  return String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/×/g,"x").replace(/·/g,"-").replace(/[−–—]/g,"-")
+    .replace(/[^\x20-\x7e]/g,"");
+}
+function barisStrukPdf(t, cols){
+  var garis={text:new Array(cols+1).join("-")};
+  function bungkus(v){
+    var kata=asciiStruk(v).split(/\s+/).filter(Boolean), out=[], cur="";
+    kata.forEach(function(w){
+      if (!cur) cur=w;
+      else if (cur.length+1+w.length<=cols) cur+=" "+w;
+      else { out.push(cur); cur=w; }
+      while (cur.length>cols){ out.push(cur.slice(0,cols)); cur=cur.slice(cols); }
+    });
+    if (cur) out.push(cur);
+    return out.length?out:[""];
+  }
+  function pasangan(kiri, kanan, tebal){
+    var l=asciiStruk(kiri), r=asciiStruk(kanan);
+    if (l.length+r.length+1<=cols)
+      return [{text:l+new Array(cols-l.length-r.length+1).join(" ")+r, bold:!!tebal}];
+    return bungkus(l).map(function(text){ return {text:text, bold:!!tebal}; })
+      .concat([{text:new Array(Math.max(0,cols-r.length)+1).join(" ")+r, bold:!!tebal}]);
+  }
+  var lines=[
+    {text:"WARUNG KELONTONG", bold:true, center:true},
+    {text:L("struk demo","demo receipt"), center:true},
+    {text:"No. #"+t.id, center:true},
+    {text:asciiStruk(tglJam(t.ts).replace(" · "," - ")), center:true},
+    garis
+  ];
+  t.items.forEach(function(b){
+    bungkus(namaTampil(b.nm)).forEach(function(text){ lines.push({text:text}); });
+    lines=lines.concat(pasangan(fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
+  });
+  lines.push(garis);
+  lines=lines.concat(pasangan("Subtotal", rp(t.subtotal)));
+  if (t.discAmt) lines=lines.concat(pasangan(L("Diskon ","Discount ")+t.discPct+"%", "-"+rp(t.discAmt)));
+  lines=lines.concat(pasangan("Total", rp(t.total), true));
+  if (t.hutang){
+    barisHutang(t).forEach(function(r){ lines=lines.concat(pasangan(r[0], r[1], r[2])); });
+    if (t.customer) bungkus(L("Pelanggan: ","Customer: ")+t.customer).forEach(function(text){ lines.push({text:text}); });
+    bungkus(L("Jatuh tempo: ","Due: ")+tgl(t.hutang.jatuhTempo)).forEach(function(text){ lines.push({text:text}); });
+  } else {
+    if (t.pembulatan){
+      lines=lines.concat(pasangan(L("Pembulatan tunai","Cash rounding"), (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
+      lines=lines.concat(pasangan(L("Total dibayar","Total paid"), rp(t.totalDibayar), true));
+    }
+    lines=lines.concat(pasangan(L("Bayar (","Paid (")+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
+    if (t.method==="tunai" && t.change!=null) lines=lines.concat(pasangan(L("Kembalian","Change"), rp(t.change), true));
+    if (t.method!=="tunai") lines.push({text:L("(dicatat di kasir)","(recorded at checkout)")});
+  }
+  lines.push(garis);
+  bungkus(L("Terima kasih, sehat selalu.","Thank you, stay well.")).forEach(function(text){ lines.push({text:text, center:true}); });
+  return lines;
+}
 function pdfStruk(t, mm){
   mm = mm===80 ? 80 : 58;
   var lebar=mm*72/25.4, margin=mm===58?8:10, font=mm===58?8:9;
@@ -117,7 +223,7 @@ function vHutang(){
       +'<div class="items-line">'+t.items.map(function(b){ return esc(b.nm)+" ×"+fmtQty(b.qty)+(b.curah?" kg":""); }).join(", ")+'</div>'
       +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
       +'<div class="meta">Sudah dibayar '+rp(dibayar)+' dari '+rp(t.total)+' ('+pct+'%)</div>'
-      +(t.hutang.payments.length?'<div class="meta">'+t.hutang.payments.map(function(p){ return "Cicilan "+rp(p.amt)+" · "+namaMetode(p.method)+" · "+tgl(p.ts); }).join("<br>")+'</div>':"")
+      +(t.hutang.payments.length?'<div class="meta">'+t.hutang.payments.map(function(p){ return "Cicilan "+rp(p.amt)+" · "+esc(namaMetode(p.method))+" · "+tgl(p.ts); }).join("<br>")+'</div>':"")
       +'<div style="margin-top:12px"><button class="btn primary small" data-act="cicil" data-id="'+t.id+'">Terima pembayaran</button></div></article>';
   }).join("")+'</div>';
   if (lunas.length) h+='<h2 class="sec" style="font-size:16px">Sudah lunas</h2><div class="list" style="margin-top:10px">'+lunas.map(function(t){
@@ -155,7 +261,7 @@ function vCicil(){
     +'<div class="money"><button data-act="cicil-chip" data-v="'+t.hutang.sisa+'">Lunasi semua · '+rp(t.hutang.sisa)+'</button>'
     +(t.hutang.sisa>10000?'<button data-act="cicil-chip" data-v="10000">'+rp(10000)+'</button>':"")+'</div>'
     +'<label class="f">Cara bayar</label><div class="chips">'+METODE.map(function(m){
-        return '<button class="chip" data-act="cicil-method" data-v="'+m[0]+'" aria-pressed="'+(c.method===m[0])+'">'+namaMetode(m[0])+'</button>'; }).join("")+'</div>'
+        return '<button class="chip" data-act="cicil-method" data-v="'+m[0]+'" aria-pressed="'+(c.method===m[0])+'">'+esc(namaMetode(m[0]))+'</button>'; }).join("")+'</div>'
     +(c.method!=="tunai"?'<p class="note" style="margin:9px 0 0">Hanya dicatat di kasir, uangnya diterima lewat aplikasi pembayaran warung.</p>':"")
     +htmlKotak("sisa-cicilan", keadaanSisaCicilan(t))
     +htmlSalah("salah-cicil", c.error)
@@ -166,7 +272,7 @@ function vCicil(){
 function labelTx(t){
   if (t.hutang && t.hutang.sisa>0) return '<span class="pill red">Hutang '+rp(t.hutang.sisa)+'</span>';
   if (t.hutang) return '<span class="pill green">Hutang lunas</span>';
-  return '<span class="pill '+(t.method==="tunai"?"grey":"blue")+'">'+namaMetode(t.method)+(t.method==="tunai"?"":" · dicatat")+'</span>';
+  return '<span class="pill '+(t.method==="tunai"?"grey":"blue")+'">' +esc(namaMetode(t.method))+(t.method==="tunai"?"":" · dicatat")+'</span>';
 }
 function vRiwayat(){
   var txs=DB.txs.slice().sort(function(a,b){ return b.ts-a.ts; });
@@ -194,10 +300,10 @@ function vRiwayat(){
           +'<div class="row"><span class="l">Total dibayar</span><b>'+rp(t.totalDibayar)+'</b></div>':"")
         +(t.hutang
           ? '<div class="row"><span class="l">Dibayar di awal</span><span>'+rp(t.paidNow)+'</span></div>'
-            +t.hutang.payments.map(function(p){ return '<div class="row"><span class="l">Cicilan '+tgl(p.ts)+' · '+namaMetode(p.method)+'</span><span>'+rp(p.amt)+'</span></div>'; }).join("")
+            +t.hutang.payments.map(function(p){ return '<div class="row"><span class="l">Cicilan '+tgl(p.ts)+' · '+esc(namaMetode(p.method))+'</span><span>'+rp(p.amt)+'</span></div>'; }).join("")
             +'<div class="row"><span class="l">Sisa hutang</span><b>'+(t.hutang.sisa?rp(t.hutang.sisa):"Lunas")+'</b></div>'
           : (t.cashGiven?'<div class="row"><span class="l">Uang diterima</span><span>'+rp(t.cashGiven)+'</span></div><div class="row"><span class="l">Kembalian</span><span>'+rp(t.change)+'</span></div>'
-                        :'<div class="row"><span class="l">'+namaMetode(t.method)+'</span><span>Dicatat di kasir</span></div>'))
+                        :'<div class="row"><span class="l">'+esc(namaMetode(t.method))+'</span><span>Dicatat di kasir</span></div>'))
         +'<div style="margin-top:12px"><button class="btn small" data-act="reprint" data-id="'+t.id+'">'+I.printer+' Cetak ulang struk</button></div>'
         +'</div>';
     }
@@ -252,12 +358,12 @@ function vLaporan(){
         +'<div class="d">'+(i%2===1||i===13?dt.getDate():"&nbsp;")+'</div></div>';
     }).join("")+'</div></div>';
 
-  var hitung={};
+  var hitung=new Map();
   txs.forEach(function(t){ t.items.forEach(function(b){
-    if (!hitung[b.nm]) hitung[b.nm]={nm:b.nm,qty:0,unit:b.unit,uang:0};
-    hitung[b.nm].qty+=b.qty; hitung[b.nm].uang+=b.price*b.qty;
+    if (!hitung.has(b.nm)) hitung.set(b.nm,{nm:b.nm,qty:0,unit:b.unit,uang:0});
+    var agg=hitung.get(b.nm); agg.qty+=b.qty; agg.uang+=b.price*b.qty;
   }); });
-  var terlaris=Object.keys(hitung).map(function(k){ return hitung[k]; })
+  var terlaris=Array.from(hitung.values())
     .sort(function(a,b){ return b.qty-a.qty; }).slice(0,6);
   var rank='<div class="panel"><h3>Paling laris</h3><p class="hint">Menurut jumlah barang yang keluar pada periode ini.</p>'
     +(terlaris.length?terlaris.map(function(b,i){
@@ -272,7 +378,7 @@ function vLaporan(){
   var hutangPeriode=txs.filter(function(t){ return t.hutang; });
   var metode='<div class="panel"><h3>Cara pelanggan membayar</h3><p class="hint">QRIS, e-wallet, dan transfer hanya dicatat di kasir.</p>'
     +perMetode.map(function(m){
-        return '<div class="rank"><span class="nm">'+m.nm+'</span><span class="q">'+m.n+' transaksi</span><b style="white-space:nowrap">'+rp(m.v)+'</b></div>'; }).join("")
+        return '<div class="rank"><span class="nm">'+esc(m.nm)+'</span><span class="q">'+m.n+' transaksi</span><b style="white-space:nowrap">'+rp(m.v)+'</b></div>'; }).join("")
     +'<div class="rank"><span class="nm">'+(hutangPeriode.some(function(t){return t.hutang.sisa>0;})?"Hutang":"Hutang lunas")+'</span><span class="q">'+hutangPeriode.length+' transaksi</span><b style="white-space:nowrap">'+rp(hutangPeriode.reduce(function(a,t){return a+t.total;},0))+'</b></div></div>';
 
   var menipis=DB.produk.filter(stokMenipis).sort(function(a,b){ return (a.stock-minStok(a))-(b.stock-minStok(b)); });
@@ -450,6 +556,11 @@ function vOpnameSelisih(selesai){
     +'<div class="stat"><div class="k">Lebih</div><div class="v" id="op-st-lebih">'+t.lebih+' barang</div><div class="s">Nilainya <span id="op-st-lebihnilai">'+rp(t.lebihNilai)+'</span></div></div>'
     +'<div class="stat hl"><div class="k">Susut bersih</div><div class="v" id="op-st-bersih">'+(t.bersih<0?"−":"")+rp(Math.abs(t.bersih))+'</div><div class="s">Susut dikurangi yang lebih</div></div></div>';
   h+='<div class="list">'+t.rows.map(function(r){ return opBarisSelisih(r,selesai); }).join("")+'</div>';
+  var janggal=selesai?[]:opnameJanggal(t);
+  if (janggal.length&&!o.yakinBesar)
+    h+='<div class="err" role="alert" id="op-janggal" style="margin-top:12px">Ada hitungan yang jauh melampaui catatan: '
+      +janggal.map(function(r){ return esc(r.nm)+' terhitung '+fmtQty(r.fisik)+' '+esc(unitLabel(r.unit))+', catatannya '+fmtQty(r.catatan); }).join('; ')
+      +'. Periksa lagi, jangan-jangan nolnya kebanyakan. Kalau memang segitu, ketuk tombol persetujuan sekali lagi.</div>';
   if (o.salin) h+='<div class="okmsg" style="margin-top:12px">'+esc(o.salin)+'</div>';
   if (selesai){
     h+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">'
@@ -460,7 +571,8 @@ function vOpnameSelisih(selesai){
   } else {
     h+='<div class="opbar"><div><div class="t" id="op-bar-t">Susut bersih '+(t.bersih<0?"−":"")+rp(Math.abs(t.bersih))+'</div>'
       +'<div class="s" id="op-bar-s">Disetujui berarti stok Kasir diganti mengikuti fisik.</div></div>'
-      +'<button class="btn primary" data-act="op-setujui" id="op-setujui"'+(t.belum?" disabled":"")+'>Setujui, perbarui stok Kasir</button></div>'
+      +'<button class="btn primary" data-act="op-setujui" id="op-setujui"'+(t.belum?" disabled":"")+'>'
+      +(janggal.length&&!o.yakinBesar?"Angkanya jauh dari catatan, ketuk lagi kalau yakin":"Setujui, perbarui stok Kasir")+'</button></div>'
       +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">'
       +'<button class="btn small" data-act="op-kembali-hitung">Perbaiki hitungan</button>'
       +'<button class="btn small" data-act="op-salin">Salin ringkasan WhatsApp</button></div>';
@@ -482,171 +594,4 @@ function perbaruiOpnameHitung(){
     :"Semua terhitung. Selisihnya siap dibuka.");
   var buka=document.getElementById("op-buka");
   if (buka) buka.disabled=n<total;
-}
-function tandaiOpnameBaris(p){
-  var sudah=opTerhitung(p), row=document.getElementById("op-row-"+p.id),
-      pill=document.getElementById("op-pill-"+p.id);
-  if (row) row.className="oprow"+(sudah?" sudah":"");
-  if (pill){ pill.className="pill "+(sudah?"green":"grey"); pill.textContent=sudah?L("Terhitung","Counted"):L("Belum","Not yet"); }
-}
-function perbaruiSelisih(){
-  var t=selisihOpname(ui.opname.hitung);
-  setTeks(document.getElementById("op-st-cocok"), t.cocok+" barang");
-  setTeks(document.getElementById("op-st-kurang"), t.kurang+" barang");
-  setTeks(document.getElementById("op-st-lebih"), t.lebih+" barang");
-  setTeks(document.getElementById("op-st-susut"), rp(t.susut));
-  setTeks(document.getElementById("op-st-lebihnilai"), rp(t.lebihNilai));
-  setTeks(document.getElementById("op-st-bersih"), (t.bersih<0?"−":"")+rp(Math.abs(t.bersih)));
-  setTeks(document.getElementById("op-bar-t"), "Susut bersih "+(t.bersih<0?"−":"")+rp(Math.abs(t.bersih)));
-  setTeks(document.getElementById("op-bar-s"), t.belum
-    ?t.belum+" barang belum terhitung, persetujuan terkunci."
-    :"Disetujui berarti stok Kasir diganti mengikuti fisik.");
-  var setujui=document.getElementById("op-setujui");
-  if (setujui) setujui.disabled=!!t.belum;
-  t.rows.forEach(function(r){
-    var det=document.getElementById("op-ddet-"+r.pid),
-        pill=document.getElementById("op-dpill-"+r.pid),
-        nilai=document.getElementById("op-dnilai-"+r.pid);
-    if (det) det.textContent=trText("Catatan "+fmtQty(r.catatan)+" "+unitLabel(r.unit)+" · fisik "
-      +(isFinite(r.fisik)?fmtQty(r.fisik):"—")+" "+unitLabel(r.unit)
-      +(r.status==="kurang"||r.status==="lebih"?" · selisih "+fmtQty(Math.abs(r.selisih))+" "+unitLabel(r.unit):"")
-      +" · modal "+rp(r.modal)+"/"+unitLabel(r.unit));
-    if (pill) pill.innerHTML=r.status==="cocok"?'<span class="pill green">'+L("Cocok","Matches")+'</span>'
-      :r.status==="kurang"?'<span class="pill red">'+L("Kurang","Short")+'</span>'
-      :r.status==="lebih"?'<span class="pill amber">'+L("Lebih","Over")+'</span>'
-      :'<span class="pill grey">'+L("Belum terhitung","Not counted yet")+'</span>';
-    if (nilai) nilai.textContent=r.status==="cocok"||!isFinite(r.nilai)?"":(r.nilai<0?"−":"+")+rp(Math.abs(r.nilai));
-  });
-}
-function opAturHitungan(p, nilai, kolomId){
-  if (nilai===""||nilai==null||!isFinite(+nilai)) delete ui.opname.hitung[p.id];
-  else ui.opname.hitung[p.id]=p.curah?bulatkan2(Math.max(0,+nilai)):Math.max(0,Math.round(+nilai));
-  var kolom=document.getElementById(kolomId);
-  if (kolom) kolom.value=ui.opname.hitung[p.id]===undefined?"":fmtQty(ui.opname.hitung[p.id]);
-}
-function opLangkah(id, arah, ulang){
-  var p=produk(id); if (!p) return;
-  var langkah=p.curah?0.5:1, kini=ui.opname.hitung[id];
-  var baru=kini===undefined||kini===""?(arah>0?langkah:0):bulatkan2(+kini+arah*langkah);
-  opAturHitungan(p, Math.max(0,baru), (ulang?"op-ulan-":"op-in-")+id);
-  ui.opname.salin="";
-  if (ulang) perbaruiSelisih(); else { tandaiOpnameBaris(p); perbaruiOpnameHitung(); }
-}
-function salinOpname(){
-  var o=ui.opname, selesai=o.fase==="selesai"&&o.hasil;
-  var t=selesai?{rows:o.hasil.items,cocok:o.hasil.cocok,kurang:o.hasil.kurang,lebih:o.hasil.lebih,
-      susut:o.hasil.susut,lebihNilai:o.hasil.lebihNilai,bersih:o.hasil.bersih}
-    :selisihOpname(o.hitung);
-  var teks=teksOpnameWA(t, !!selesai, selesai?o.hasil.ts:Date.now());
-  var beres=function(){ o.salin=L("Ringkasan opname sudah disalin. Tinggal tempel di WhatsApp.","Stock-count summary copied. Paste it into WhatsApp."); render(); };
-  var gagal=function(){ o.salin=L("Browser ini tidak mengizinkan salin otomatis. Ringkasannya belum tersalin.","This browser will not copy automatically. The summary has not been copied."); render(); };
-  if (navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(beres,gagal);
-  else gagal();
-}
-
-/* ----- label harga rak -----
-   Jumlah label diatur per barang (beras dua, gula tiga, dan
-   seterusnya), jalan pintasnya semua ×1/×2/×3/×5. PDF A4 dibuat di
-   browser: label besar 8 per halaman, kecil 24 per halaman, label
-   yang sama berurutan per barang, maksimal 500 label sekali unduh. */
-function bukaLabel(){
-  if (!ui.label){
-    var jumlah={};
-    DB.produk.forEach(function(p){ jumlah[p.id]=1; });
-    ui.label={ukuran:"kecil",jumlah:jumlah,diunduh:false};
-  }
-  ui.modal="label"; render();
-}
-function totalLabel(){
-  var n=0;
-  DB.produk.forEach(function(p){ n+=ui.label.jumlah[p.id]||0; });
-  return n;
-}
-function perHalamanLabel(){ return ui.label.ukuran==="besar"?8:24; }
-function vLabel(){
-  var total=totalLabel(), per=perHalamanLabel(), halaman=Math.ceil(total/per);
-  var h='<div class="hd"><h2>Label harga rak</h2><button class="x" data-act="close" aria-label="Tutup">'+I.x+'</button></div>'
-    +'<p class="note" style="margin:8px 0 0">Tentukan berapa label untuk tiap barang. Barang yang tidak perlu label dikosongkan saja jumlahnya.</p>'
-    +'<label class="f">Ukuran label</label><div class="seg" role="group" aria-label="Ukuran label">'
-    +[["besar","Besar · 8 per A4"],["kecil","Kecil · 24 per A4"]].map(function(o){
-        return '<button data-act="label-ukuran" data-v="'+o[0]+'" aria-pressed="'+(ui.label.ukuran===o[0])+'">'+o[1]+'</button>'; }).join("")
-    +'</div>'
-    +'<label class="f">Isi semua barang sekaligus</label><div class="chips">'
-    +[1,2,3,5].map(function(n){
-        return '<button class="chip" data-act="label-semua" data-v="'+n+'">Semua ×'+n+'</button>'; }).join("")
-    +'<button class="chip" data-act="label-semua" data-v="0">Kosongkan</button></div>'
-    +'<div class="printbox"><div class="row"><span class="l">Total label</span><b>'+total+' label</b></div>'
-    +'<div class="row"><span class="l">Perkiraan kertas A4</span><b>'+(total?halaman+" halaman":"—")+'</b></div>'
-    +(total>LABEL_MAKS?'<p class="note" style="margin:8px 0 0;color:var(--danger);font-weight:700">Sekali unduh maksimal '+LABEL_MAKS+' label. Kurangi dulu jumlahnya.</p>':"")
-    +'<button class="btn primary wide" data-act="label-unduh" '+(!total||total>LABEL_MAKS?"disabled":"")+'>'+I.download+' Unduh PDF label A4</button>'
-    +(ui.label.diunduh?'<p class="note" role="status" style="margin:10px 0 0;font-size:12.5px">PDF labelnya diunduh. Cetak di kertas A4, lalu gunting mengikuti garisnya.</p>':"")
-    +'</div>'
-    +'<label class="f">Jumlah label per barang</label><div class="list" style="gap:8px">'
-    +DB.produk.map(function(p){
-        var q=ui.label.jumlah[p.id]||0;
-        return '<div class="labelrow"><div class="art">'+art(p.art)+'</div>'
-          +'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.nm)+'</div>'
-          +'<div class="un">'+rp(p.price)+' / '+esc(unitLabel(p.unit))+' · '+esc(p.kode)+'</div></div>'
-          +'<div class="stepper" style="margin-top:0"><button data-act="label-kurang" data-id="'+p.id+'" aria-label="Kurangi label '+esc(p.nm)+'" '+(q<=0?'disabled style="opacity:.35"':"")+'>−</button>'
-          +'<span class="q" aria-label="Jumlah label '+esc(p.nm)+'">'+q+'</span>'
-          +'<button data-act="label-tambah" data-id="'+p.id+'" aria-label="Tambah label '+esc(p.nm)+'">+</button></div></div>';
-      }).join("")
-    +'</div>';
-  return h;
-}
-function pdfLabel(){
-  var besar=ui.label.ukuran==="besar";
-  var kolom=besar?2:4, baris=besar?4:6;
-  var lebarHal=595, tinggiHal=842, margin=28;
-  var lebarSel=(lebarHal-margin*2)/kolom, tinggiSel=(tinggiHal-margin*2)/baris;
-  var daftar=[];
-  DB.produk.forEach(function(p){
-    var q=ui.label.jumlah[p.id]||0;
-    for (var i=0;i<q;i++) daftar.push(p);
-  });
-  function escPdf(v){ return asciiStruk(v).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)"); }
-  function teks(x,y,ukuran,tebal,isi){
-    return "BT /"+(tebal?"FB":"F")+" "+ukuran+" Tf "+x.toFixed(1)+" "+y.toFixed(1)+" Td ("+escPdf(isi)+") Tj ET";
-  }
-  var halaman=[];
-  for (var awal=0; awal<daftar.length; awal+=kolom*baris){
-    var isi=[];
-    daftar.slice(awal,awal+kolom*baris).forEach(function(p,idx){
-      var cx=margin+(idx%kolom)*lebarSel, cy=tinggiHal-margin-Math.floor(idx/kolom)*tinggiSel;
-      isi.push("0.75 g "+cx.toFixed(1)+" "+(cy-tinggiSel).toFixed(1)+" "+lebarSel.toFixed(1)+" "+tinggiSel.toFixed(1)+" re S 0 g");
-      var nama=asciiStruk(namaTampil(p.nm)), maksHuruf=besar?26:17;
-      var barisNama=[];
-      while (nama.length>maksHuruf && barisNama.length<2){
-        var potong=nama.lastIndexOf(" ",maksHuruf);
-        if (potong<6) potong=maksHuruf;
-        barisNama.push(nama.slice(0,potong)); nama=nama.slice(potong).trim();
-      }
-      barisNama.push(nama);
-      barisNama.slice(0,2).forEach(function(b,n){
-        isi.push(teks(cx+10, cy-(besar?30:20)-n*(besar?16:12), besar?13:9.5, true, b));
-      });
-      isi.push(teks(cx+10, cy-tinggiSel+(besar?44:30), besar?22:15, true, rp(p.price)));
-      isi.push(teks(cx+10, cy-tinggiSel+(besar?24:16), besar?10:8, false,
-        "per "+unitLabel(p.unit)+(p.curah?L(" - ditimbang"," - loose"):"")+"  ·  "+p.kode));
-    });
-    halaman.push(isi.join("\n"));
-  }
-  if (!halaman.length) halaman.push("");
-  var objek=["<< /Type /Catalog /Pages 2 0 R >>"];
-  var kids=halaman.map(function(_,n){ return (3+n*2)+" 0 R"; }).join(" ");
-  objek.push("<< /Type /Pages /Kids ["+kids+"] /Count "+halaman.length+" >>");
-  halaman.forEach(function(isi,n){
-    objek.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+lebarHal+" "+tinggiHal+"] /Contents "+(4+n*2)
-      +" 0 R /Resources << /Font << /F "+(3+halaman.length*2)+" 0 R /FB "+(4+halaman.length*2)+" 0 R >> >> >>");
-    objek.push("<< /Length "+isi.length+" >>\nstream\n"+isi+"\nendstream");
-  });
-  objek.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  objek.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-  var pdf="%PDF-1.4\n", offsets=[];
-  objek.forEach(function(body,n){ offsets.push(pdf.length); pdf+=(n+1)+" 0 obj\n"+body+"\nendobj\n"; });
-  var xref=pdf.length;
-  pdf+="xref\n0 "+(objek.length+1)+"\n0000000000 65535 f \n";
-  offsets.forEach(function(o){ pdf+=String(o).padStart(10,"0")+" 00000 n \n"; });
-  pdf+="trailer\n<< /Size "+(objek.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
-  return pdf;
 }

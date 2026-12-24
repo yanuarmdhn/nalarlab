@@ -65,6 +65,12 @@ var TR_RE=[
  "That payment is more than the hutang left ($1)."],
 [/^(.+) belum terhitung\. Selesaikan dulu hitungan raknya\.$/,
  "$1 has not been counted yet. Finish counting the shelf first."],
+[/^(.+) terhitung ([\d,]+) (\S+), itu di luar batas wajar rak warung\. Periksa lagi hitungannya\.$/,
+ function(m,nm,q,u){ return nm+" counted "+q+" "+unitPlural(u,2)+", beyond what a warung shelf plausibly holds. Check that count again."; }],
+[/^Ada hitungan yang jauh melampaui catatan: (.+)\. Periksa lagi, jangan-jangan nolnya kebanyakan\. Kalau memang segitu, ketuk tombol persetujuan sekali lagi\.$/,
+ "Some counts are far beyond the records: $1. Check them again, in case of an extra zero. If they really are that high, tap the approval button once more."],
+[/^(.+) terhitung ([\d,]+) (\S+), catatannya ([\d,]+)$/,
+ function(m,nm,q,u,c){ return nm+" counted "+q+" "+unitPlural(u,2)+", records say "+c; }],
 [/^(.+) dihitung per (\S+) utuh, tidak bisa pecahan\.$/,
  function(m,nm,u){ return nm+" is counted in whole "+unitPlural(u,2)+", no fractions."; }],
 [/^Struk transaksi #(\d+)$/,"Receipt for sale #$1"],
@@ -222,7 +228,7 @@ function terjemahkanLayar(akar){
 var ui={tab:"kasir",cat:"Semua",q:"",cart:{},disc:"",modal:null,pay:null,cicil:null,openTx:null,periode:"7",salin:"",
   receipt:null,strukBaru:true,cetak:{buka:false,kertas:58,diunduh:false},
   curah:null,label:null,wa:{buka:false,nomor:""},produkTab:"opname",
-  opname:{fase:"mulai",hitung:{},q:"",cat:"Semua",salin:"",hasil:null,buang:false}};
+  opname:{fase:"mulai",hitung:{},q:"",cat:"Semua",salin:"",hasil:null,buang:false,yakinBesar:false}};
 var I={
  cart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>',
  book:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
@@ -241,7 +247,7 @@ var I={
  box:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>'
 };
-function art(k){ return ART[k]||ART.paket||""; }
+function art(k){ return (typeof k==="string"&&Object.prototype.hasOwnProperty.call(ART,k)&&typeof ART[k]==="string")?ART[k]:(ART.paket||""); }
 function isiKeranjang(){
   var baris=[];
   for (var pid in ui.cart){ var p=produk(+pid); if (p && ui.cart[pid]>0) baris.push({p:p,qty:ui.cart[pid]}); }
@@ -272,7 +278,7 @@ function hitungKeranjang(){
    perubahan bentuk: barang baru masuk atau barang keluar dari
    keranjang, dan render() menyimpan guliran serta fokus untuk itu. */
 function tambah(id,delta){
-  var p=produk(id); if (!p) return;
+  var p=produk(id); if (!p || !isFinite(delta)) return;
   var sebelum=ui.cart[id]||0, q=bulatkan2(sebelum+delta);
   if (q>p.stock) q=p.stock;
   if (q<=0) delete ui.cart[id]; else ui.cart[id]=q;
@@ -314,7 +320,7 @@ function perbaruiBarisKeranjang(p,q){
 /* Beras curah masuk keranjang lewat timbangan, bukan ketukan kartu.
    Jumlahnya menambah yang sudah ada, dibatasi stok. */
 function masukCurah(id, kg){
-  var p=produk(id); if (!p) return;
+  var p=produk(id); if (!p || !isFinite(kg) || kg<=0) return;
   var q=bulatkan2((ui.cart[id]||0)+kg);
   if (q>p.stock) q=p.stock;
   ui.cart[id]=q;
@@ -545,9 +551,9 @@ function perbaruiDiskon(sumber){
 function htmlChipsMetode(){
   var p=ui.pay;
   return '<label class="f">Cara bayar</label><div class="chips">'+METODE.map(function(m){
-    return '<button class="chip" data-act="method" data-v="'+m[0]+'" aria-pressed="'+(p.method===m[0])+'">'+namaMetode(m[0])+'</button>';
+    return '<button class="chip" data-act="method" data-v="'+m[0]+'" aria-pressed="'+(p.method===m[0])+'">'+esc(namaMetode(m[0]))+'</button>';
   }).join("")+'</div>'
-  +(p.method!=="tunai"?'<p class="note" style="margin:9px 0 0">Pembayaran '+namaMetode(p.method)+' hanya dicatat di kasir. Uangnya tetap diterima lewat aplikasi pembayaran warung, demo ini tidak memproses pembayaran apa pun.</p>':"");
+  +(p.method!=="tunai"?'<p class="note" style="margin:9px 0 0">Pembayaran '+esc(namaMetode(p.method))+' hanya dicatat di kasir. Uangnya tetap diterima lewat aplikasi pembayaran warung, demo ini tidak memproses pembayaran apa pun.</p>':"");
 }
 /* Paket Cepat: tombol nominal tunai. Uang pas mengikuti yang harus
    dibayar; nominal di bawahnya mati, tidak bisa diketuk. Total di
@@ -658,7 +664,7 @@ function vBayar(){
       +'<div class="row total" style="font-size:15px"><span>Yang dibayar</span><span>'+rp(dibulatkan)+'</span></div>'
       +'<p class="note" style="margin:6px 0 0;font-size:12.5px">Pembulatan ini pilihan pemilik warung dan hanya berlaku untuk tunai. Selisihnya tercatat di struk dan laporan.</p></div>';
   else if (langkah && p.mode==="lunas" && p.method!=="tunai")
-    h+='<p class="note" style="margin:8px 0 0">Pembulatan tunai tidak berlaku untuk '+namaMetode(p.method)+'; yang dibayar persis '+rp(total)+'.</p>';
+    h+='<p class="note" style="margin:8px 0 0">Pembulatan tunai tidak berlaku untuk '+esc(namaMetode(p.method))+'; yang dibayar persis '+rp(total)+'.</p>';
   if (!hutangDiizinkan()) p.mode="lunas";
   if (hutangDiizinkan())
     h+='<div class="two" style="margin-top:12px">'
@@ -671,14 +677,14 @@ function vBayar(){
   } else {
     var dibayar=Math.max(0,+p.paidNow||0);
     h+='<label class="f" for="customer">Nama pelanggan</label>'
-      +'<input class="inp" id="customer" type="text" placeholder="Misalnya Bu Sari" value="'+esc(p.customer)+'" autocomplete="off">'
+      +'<input class="inp" id="customer" type="text" maxlength="60" placeholder="Misalnya Bu Sari" value="'+esc(p.customer)+'" autocomplete="off">'
       +'<div class="err" data-live="hutang-lama"'+(pesanHutangLama()?"":" hidden")+'>'+esc(pesanHutangLama())+'</div>';
     h+='<label class="f" for="paidNow">Dibayar sekarang <span>— kosongkan kalau hutang penuh</span></label>'
       +'<input class="inp" id="paidNow" type="text" inputmode="numeric" data-digit="1" autocomplete="off" placeholder="0" value="'+esc(fmtUang(p.paidNow))+'">';
     h+=htmlKotak("sisa-hutang", keadaanSisaHutang(total, dibayar));
     h+=htmlPesan("pesan-hutang", keadaanPesanHutang(total, dibayar));
     h+=htmlBagianDibayar(dibayar);
-    h+='<label class="f" for="tempo">Jatuh tempo</label><input class="inp" id="tempo" type="date" value="'+esc(p.tempo)+'">';
+    h+='<label class="f" for="tempo">Jatuh tempo</label><input class="inp" id="tempo" type="date" min="'+isoHari(Date.now())+'" max="'+isoHari(Date.now()+90*86400000)+'" value="'+esc(p.tempo)+'">';
   }
   h+=htmlSalah("salah-bayar", p.error);
   h+='<button class="btn '+(p.mode==="hutang"?"pink":"primary")+' paybtn" data-act="confirm-pay">'
@@ -696,109 +702,3 @@ function konfirmasiBayar(){
 }
 /* Baris hutang di struk, sama untuk layar, salinan teks, dan PDF,
    seperti di aplikasi aslinya. [label, nilai, tebal] */
-function barisHutang(t){
-  if (!t.hutang) return [];
-  var rows=[], cicil=t.hutang.payments.reduce(function(s,p){ return s+p.amt; },0);
-  if (t.paidNow>0) rows.push([L("Dibayar (","Paid (")+namaMetode(t.method)+")", rp(t.paidNow), false]);
-  if (t.cashGiven){ rows.push([L("Uang diterima","Cash handed over"), rp(t.cashGiven), false]); rows.push([L("Kembalian","Change"), rp(t.change), false]); }
-  rows.push(["Hutang", rp(t.hutang.awal), false]);
-  if (cicil>0) rows.push([L("Sudah dicicil","Instalments paid"), rp(cicil), false]);
-  rows.push([t.hutang.sisa===0?L("Hutang lunas","Hutang settled"):L("Sisa hutang","Hutang left"), rp(t.hutang.sisa), true]);
-  return rows;
-}
-function teksStruk(t){
-  var S=[], w=32;
-  function garis(c){ return new Array(w+1).join(c||"-"); }
-  function dua(a,b){ a=String(a); b=String(b); var s=w-a.length-b.length; return s>0?a+new Array(s+1).join(" ")+b:a+"\n"+new Array(Math.max(w-b.length,0)+1).join(" ")+b; }
-  S.push("      WARUNG KELONTONG");
-  S.push(L("        struk demo","       demo receipt"));
-  S.push(garis("="));
-  S.push(dua("No. #"+t.id, tglJam(t.ts).replace(" · "," ")));
-  if (t.customer) S.push(L("Pelanggan: ","Customer: ")+t.customer);
-  S.push(garis());
-  t.items.forEach(function(b){
-    S.push(namaTampil(b.nm));
-    S.push(dua("  "+fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
-  });
-  S.push(garis());
-  S.push(dua("Subtotal", rp(t.subtotal)));
-  if (t.discAmt) S.push(dua(L("Diskon ","Discount ")+t.discPct+"%", "-"+rp(t.discAmt)));
-  S.push(dua("TOTAL", rp(t.total)));
-  if (t.hutang){
-    barisHutang(t).forEach(function(r){ S.push(dua(r[2]?r[0].toUpperCase():r[0], r[1])); });
-    S.push(L("Jatuh tempo: ","Due: ")+tgl(t.hutang.jatuhTempo));
-  } else {
-    if (t.pembulatan){
-      S.push(dua(L("Pembulatan tunai","Cash rounding"), (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
-      S.push(dua(L("Total dibayar","Total paid"), rp(t.totalDibayar)));
-    }
-    S.push(dua(L("Bayar (","Paid (")+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
-    if (t.change!=null) S.push(dua(L("Kembalian","Change"), rp(t.change)));
-    if (t.method!=="tunai") S.push(L("(dicatat di kasir)","(recorded at checkout)"));
-  }
-  S.push(garis("="));
-  S.push(L("   Terima kasih, sehat selalu.","     Thank you, stay well."));
-  return S.join("\n");
-}
-
-/* Struk PDF seukuran kertas thermal, hitam putih, dibuat langsung di
-   browser pengunjung: teks Courier tanpa pustaka, sama caranya dengan
-   aplikasi aslinya. Demo ini tidak tersambung ke printer, jadi
-   file-nya dicetak dari HP atau aplikasi printer pemilik warung. */
-function asciiStruk(v){
-  return String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/×/g,"x").replace(/·/g,"-").replace(/[−–—]/g,"-")
-    .replace(/[^\x20-\x7e]/g,"");
-}
-function barisStrukPdf(t, cols){
-  var garis={text:new Array(cols+1).join("-")};
-  function bungkus(v){
-    var kata=asciiStruk(v).split(/\s+/).filter(Boolean), out=[], cur="";
-    kata.forEach(function(w){
-      if (!cur) cur=w;
-      else if (cur.length+1+w.length<=cols) cur+=" "+w;
-      else { out.push(cur); cur=w; }
-      while (cur.length>cols){ out.push(cur.slice(0,cols)); cur=cur.slice(cols); }
-    });
-    if (cur) out.push(cur);
-    return out.length?out:[""];
-  }
-  function pasangan(kiri, kanan, tebal){
-    var l=asciiStruk(kiri), r=asciiStruk(kanan);
-    if (l.length+r.length+1<=cols)
-      return [{text:l+new Array(cols-l.length-r.length+1).join(" ")+r, bold:!!tebal}];
-    return bungkus(l).map(function(text){ return {text:text, bold:!!tebal}; })
-      .concat([{text:new Array(Math.max(0,cols-r.length)+1).join(" ")+r, bold:!!tebal}]);
-  }
-  var lines=[
-    {text:"WARUNG KELONTONG", bold:true, center:true},
-    {text:L("struk demo","demo receipt"), center:true},
-    {text:"No. #"+t.id, center:true},
-    {text:asciiStruk(tglJam(t.ts).replace(" · "," - ")), center:true},
-    garis
-  ];
-  t.items.forEach(function(b){
-    bungkus(namaTampil(b.nm)).forEach(function(text){ lines.push({text:text}); });
-    lines=lines.concat(pasangan(fmtQty(b.qty)+(b.curah?" kg":"")+" x "+rp(b.price), rp(b.price*b.qty)));
-  });
-  lines.push(garis);
-  lines=lines.concat(pasangan("Subtotal", rp(t.subtotal)));
-  if (t.discAmt) lines=lines.concat(pasangan(L("Diskon ","Discount ")+t.discPct+"%", "-"+rp(t.discAmt)));
-  lines=lines.concat(pasangan("Total", rp(t.total), true));
-  if (t.hutang){
-    barisHutang(t).forEach(function(r){ lines=lines.concat(pasangan(r[0], r[1], r[2])); });
-    if (t.customer) bungkus(L("Pelanggan: ","Customer: ")+t.customer).forEach(function(text){ lines.push({text:text}); });
-    bungkus(L("Jatuh tempo: ","Due: ")+tgl(t.hutang.jatuhTempo)).forEach(function(text){ lines.push({text:text}); });
-  } else {
-    if (t.pembulatan){
-      lines=lines.concat(pasangan(L("Pembulatan tunai","Cash rounding"), (t.pembulatan>0?"+":"-")+rp(Math.abs(t.pembulatan))));
-      lines=lines.concat(pasangan(L("Total dibayar","Total paid"), rp(t.totalDibayar), true));
-    }
-    lines=lines.concat(pasangan(L("Bayar (","Paid (")+namaMetode(t.method)+")", rp(t.cashGiven||t.totalDibayar||t.total)));
-    if (t.method==="tunai" && t.change!=null) lines=lines.concat(pasangan(L("Kembalian","Change"), rp(t.change), true));
-    if (t.method!=="tunai") lines.push({text:L("(dicatat di kasir)","(recorded at checkout)")});
-  }
-  lines.push(garis);
-  bungkus(L("Terima kasih, sehat selalu.","Thank you, stay well.")).forEach(function(text){ lines.push({text:text, center:true}); });
-  return lines;
-}
